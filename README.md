@@ -6,7 +6,7 @@
 
 A skill, which is an add-on for AI agents, for Claude Code and Codex. It keeps the state of a long project, such as a survey, a report or a thesis, in a few short files in your own folder. A new chat then knows what was decided, what is half done and what comes next.
 
-[![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![MIT licence](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
+[![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![MIT licence](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
 [Install](#install) · [When to use it](#when-to-use-it) · [What you get](#what-you-get) · [Tests and limits](#tests-and-limits) · [Questions](#questions)
 
@@ -27,13 +27,13 @@ In 8 of 8 small tests, a new chat knew the planned next step and waited for an a
 
 ## Install
 
-**In the app.** Open Claude Code, the Code tab of Claude Desktop, or Codex, and type:
+**In Claude Code**, or the Code tab of Claude Desktop, type this and approve the steps it asks about:
 
 ```text
 Install the skill project-logbook from https://github.com/trongtrd/project-logbook for all my projects.
 ```
 
-**Or in a terminal** (PowerShell on Windows, Terminal on a Mac), with [Node.js](https://nodejs.org) 22.20 or later:
+**For Codex, or for both apps at once**, open Command Prompt on Windows or Terminal on a Mac. With [Node.js](https://nodejs.org) 22.20 or later, run:
 
 ```bash
 npx skills add trongtrd/project-logbook -g
@@ -186,7 +186,7 @@ Yes. The setup reads what you have and shows where each existing rule would go b
 
 <br>
 
-Ask the app to install the skill again from the address above, run `npx skills update project-logbook -g`, or replace the folder by hand. Each project keeps its own copy of the rules, with a line `Logbook version:` at the end of `AGENTS.md`. Say `project-logbook check` in the project. It lists the rule changes since that version and makes them after you say yes. The [changelog](skills/project-logbook/CHANGELOG.md) holds the list.
+Run `npx skills update project-logbook -g`, replace the folder by hand, or ask Claude to download the newest version from the address above and to tell you its number. Each project keeps its own copy of the rules, with a line `Logbook version:` at the end of `AGENTS.md`. Say `project-logbook check` in the project. It lists the rule changes since that version and makes them after you say yes. The [changelog](skills/project-logbook/CHANGELOG.md) holds the list.
 
 </details>
 

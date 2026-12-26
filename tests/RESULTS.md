@@ -83,6 +83,15 @@ The whole setup, from the questions to the finished files, was tried once with e
 - During the setup, Codex read a Vietnamese note with the wrong encoding and told the user that it looked damaged. The skill now says how to read text files on Windows.
 - Earlier failures and the rules that came out of them are listed in [trials/README.md](trials/README.md#failures-so-far).
 
+## Installation
+
+Tried on Windows on the day of publication, from the public page:
+
+- `npx skills add trongtrd/project-logbook -g` in Command Prompt, with an empty home folder: the skill was installed for both apps. Windows PowerShell can refuse `npx`, because its default setting blocks scripts.
+- The zip file of the release holds the complete skill.
+- Asking Claude: it installed the skill for one project in a run before publication. In a second run it downloaded the skill and then stopped, because a test cannot approve a change to the skills folder. In the app, the user approves it.
+- Asking Codex did not work. Git could not connect to GitHub from its Windows sandbox. With an older copy of the skill on the computer, Codex installed that copy instead, and once did not mention it.
+
 ## Check script
 
 It passes 29 automatic tests on Windows, macOS and Linux with the current Python, and on Linux with Python 3.8. It also ran on three existing projects, read only, in a few seconds each and with no false alarm about damaged letters.

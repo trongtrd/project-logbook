@@ -6,7 +6,7 @@
 
 Một skill, tức phần bổ sung cho AI agent, dùng với Claude Code và Codex. Skill giữ lại tình hình của một dự án dài, như khảo sát, báo cáo hay luận văn, trong vài file ngắn ngay ở thư mục của bạn. Nhờ vậy, khi bạn mở cuộc trò chuyện mới, agent vẫn biết điều gì đã được quyết định, việc gì còn dang dở và bước tiếp theo là gì.
 
-[![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![Giấy phép MIT](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
+[![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![Giấy phép MIT](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
 [Cài đặt](#cài-đặt) · [Khi nào nên dùng](#khi-nào-nên-dùng) · [Bạn nhận được gì](#bạn-nhận-được-gì) · [Kiểm thử và giới hạn](#kiểm-thử-và-giới-hạn) · [Hỏi đáp](#hỏi-đáp)
 
@@ -27,13 +27,13 @@ Trong cả 8 lần thử nhỏ, cuộc trò chuyện mới đều biết bước
 
 ## Cài đặt
 
-**Ngay trong ứng dụng.** Mở Claude Code, tab Code của Claude Desktop hoặc Codex, rồi gõ vào khung chat:
+**Với Claude Code** hoặc tab Code của Claude Desktop, gõ câu này vào khung chat, rồi đồng ý với những bước mà ứng dụng xin phép:
 
 ```text
 Cài skill project-logbook từ https://github.com/trongtrd/project-logbook để dùng cho mọi dự án của tôi.
 ```
 
-**Hoặc bằng dòng lệnh** (PowerShell trên Windows, Terminal trên Mac), khi máy có [Node.js](https://nodejs.org) 22.20 trở lên. Nếu chưa quen dòng lệnh, chỉ cần dùng cách trên.
+**Với Codex, hoặc cho cả hai ứng dụng cùng lúc**, mở Command Prompt trên Windows hoặc Terminal trên Mac. Máy cần có [Node.js](https://nodejs.org) 22.20 trở lên. Gõ:
 
 ```bash
 npx skills add trongtrd/project-logbook -g
@@ -186,7 +186,7 @@ Bất cứ ngôn ngữ nào agent viết được. Khi thiết lập, agent dự
 
 <br>
 
-Nhắn ứng dụng cài lại skill từ địa chỉ ở phần Cài đặt, hoặc chạy `npx skills update project-logbook -g`, hoặc tải file zip mới rồi thay thư mục `project-logbook` cũ. Mỗi dự án giữ một bản quy tắc riêng, có dòng `Logbook version:` ở cuối `AGENTS.md`. Trong dự án, hãy nói `project-logbook check`. Agent liệt kê các quy tắc đã đổi kể từ phiên bản đó và sửa sau khi bạn đồng ý. Danh sách nằm trong [changelog](skills/project-logbook/CHANGELOG.md) (tiếng Anh).
+Chạy `npx skills update project-logbook -g`, hoặc tải file zip mới rồi thay thư mục `project-logbook` cũ, hoặc nhờ Claude tải bản mới nhất từ địa chỉ ở phần Cài đặt và cho bạn biết số phiên bản. Mỗi dự án giữ một bản quy tắc riêng, có dòng `Logbook version:` ở cuối `AGENTS.md`. Trong dự án, hãy nói `project-logbook check`. Agent liệt kê các quy tắc đã đổi kể từ phiên bản đó và sửa sau khi bạn đồng ý. Danh sách nằm trong [changelog](skills/project-logbook/CHANGELOG.md) (tiếng Anh).
 
 </details>
 
