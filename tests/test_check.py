@@ -1,0 +1,243 @@
+"""Run with: python -m unittest discover tests"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import zipfile
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parent.parent / "skills/project-logbook"
+SCRIPT = SKILL / "scripts/check.py"
+VERSION = re.search(r'^VERSION = "(.+?)"', SCRIPT.read_text(encoding="utf-8"), re.M).group(1)
+NOTE = "2026-01-05_0900_first-draft.md"
+
+
+class CheckTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp()).resolve() / "Dự án thử"
+        admin = self.root / "00_admin"
+        (admin / "sessions").mkdir(parents=True)
+        (self.root / "01_report").mkdir()
+        self.write("01_report/draft_1.docx", "x", age=3600)
+        self.write("AGENTS.md", "# P\nCheck skips: none\nLogbook version: %s\n" % VERSION, age=3600)
+        shutil.copy(SKILL / "assets/CLAUDE.md", self.root / "CLAUDE.md")
+        shutil.copy(SCRIPT, admin / "check.py")
+        self.write("00_admin/DECISIONS.md", "# Decisions\n")
+        self.write("00_admin/STATUS.md", "Latest session note: sessions/%s\n| Report | `01_report/draft_1.docx` |\n" % NOTE)
+        self.write("00_admin/sessions/_template.md", "Status: open\n")
+        self.write("00_admin/sessions/" + NOTE, "# T\n\nStatus: closed\n", age=1800)
+
+    def tearDown(self):
+        shutil.rmtree(self.root.parent)
+
+    def write(self, name, text, age=0):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        os.utime(path, (time.time() - age,) * 2)
+
+    def check(self, *args, script=None, cwd=None):
+        command = [sys.executable, str(script or self.root / "00_admin/check.py"), *args]
+        done = subprocess.run(command, capture_output=True, encoding="utf-8", cwd=cwd or self.root)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stdout
+
+    def test_healthy_project_has_nothing_to_look_at(self):
+        self.assertIn("Nothing to look at.", self.check())
+
+    def test_works_from_another_folder_and_from_the_skill(self):
+        self.assertIn("Nothing to look at.", self.check(cwd=self.root.parent))
+        self.assertIn("Nothing to look at.", self.check(str(self.root), script=SCRIPT, cwd=self.root.parent))
+
+    def test_open_note(self):
+        self.write("00_admin/sessions/" + NOTE, "- **Status:** open\n", age=1800)
+        self.assertIn("is open", self.check())
+
+    def test_damaged_accents(self):
+        text = "# Quyết định\n\nBáo cáo tiếng Việt, «cá» và «lá», ĐÃ DUYỆT Ở HÀ NỘI, Â, ÃO.\n"
+        self.write("00_admin/DECISIONS.md", text)
+        self.assertIn("Nothing to look at.", self.check())
+        self.write("00_admin/DECISIONS.md", text.encode("utf-8").decode("cp1252", errors="replace"))
+        self.assertIn("Damaged accented letters in: 00_admin/DECISIONS.md", self.check())
+
+    def test_question_marks_in_a_word_file(self):
+        def word(text):
+            with zipfile.ZipFile(self.root / "01_report/draft_1.docx", "w") as package:
+                package.writestr("word/document.xml", "<w:p><w:r><w:t>%s</w:t></w:r></w:p>" % text)
+            os.utime(self.root / "01_report/draft_1.docx", (time.time() - 3600,) * 2)
+
+        text = "Hạn chế của dữ liệu là gì? Mẫu được chọn ngẫu nhiên. https://a.vn/x?y=1 https://a.vn/x?z=1 https://a.vn/x?t=1"
+        word(text)
+        self.assertIn("Nothing to look at.", self.check())
+        word(text.encode("ascii", errors="replace").decode("ascii"))
+        self.assertIn("Damaged accented letters in: 01_report/draft_1.docx", self.check())
+
+    def test_correct_text_that_looks_unusual(self):
+        texts = (
+            "«está» «será» «mamá» “café” «là» «đã» „Spaß“ “TÊN XÃ” “MÃ” “BÃ” «XÃ» «ESPAÑA» 25 °C\n",
+            "你好吗?我很好 你去吗?不去 是吗?好的\n",
+            "/search?q=a /items?page=2 www.a.vn/x?y=1 ![a](x.png?raw=true) ![b](y.png?raw=true)\n",
+            "`colou?r` `favou?r` `labou?r`\n\n```\na?b c?d e?f\n```\n",
+            "ĐÃ\u00a0DUYỆT, ĐÃ\u00a0GỬI, ĐÃ\u00a0NỘP – XÃ… – MÃ…\n",
+            "Là gì? Vì sao? Really?Yes. What?No. Why?Because.\n",
+        )
+        for text in texts:
+            self.write("01_report/notes.md", text, age=3600)
+            self.assertIn("Nothing to look at.", self.check(), text)
+
+    def test_damaged_letters_in_other_languages(self):
+        languages = {
+            "Russian": "Решение принято: отчёт готов, данные проверены, срок не меняется.",
+            "Greek": "Η απόφαση ισχύει και η έκθεση είναι έτοιμη για τον διευθυντή.",
+            "Chinese": "报告已经完成,数据已经检查,期限不变。请阅读状态文件。",
+            "French": "Décision arrêtée : le rapport été révisé, les données vérifiées, « échéance » inchangée.",
+        }
+        for language, text in languages.items():
+            self.write("01_report/notes.md", text, age=3600)
+            self.assertIn("Nothing to look at.", self.check(), language)
+            self.write("01_report/notes.md", text.encode("utf-8").decode("cp1252", errors="replace"), age=3600)
+            self.assertIn("Damaged accented letters in: 01_report/notes.md", self.check(), language)
+        self.write("01_report/notes.md", languages["Russian"].encode("ascii", errors="replace").decode("ascii"), age=3600)
+        self.assertIn("Damaged accented letters in: 01_report/notes.md", self.check())
+        (self.root / "00_admin/DECISIONS.md").write_text("# Decisions\n", encoding="utf-16")
+        self.assertIn("00_admin/DECISIONS.md", self.check())
+
+    def test_damaged_word_file_does_not_stop_the_check(self):
+        path = self.root / "01_report/draft_1.docx"
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as package:
+            package.writestr("word/document.xml", "<w:p><w:t>%s</w:t></w:p>" % " ".join(map(str, range(5000))))
+        whole = path.read_bytes()
+        for place in range(60, len(whole) - 200, len(whole) // 40):
+            path.write_bytes(whole[:place] + bytes([whole[place] ^ 0xFF]) + whole[place + 1:])
+            os.utime(path, (time.time() - 3600,) * 2)
+            self.assertIn("Checked:", self.check())
+
+    def test_empty_record(self):
+        self.write("00_admin/STATUS.md", "")
+        self.assertIn("00_admin/STATUS.md is empty or cannot be opened", self.check())
+
+    def test_templates_that_were_never_filled_in(self):
+        for name in ("AGENTS.md", "STATUS.md", "DECISIONS.md"):
+            self.write(name if name == "AGENTS.md" else "00_admin/" + name, (SKILL / "assets" / name).read_text(encoding="utf-8"), age=3600)
+        out = self.check()
+        for name in ("AGENTS.md", "00_admin/STATUS.md", "00_admin/DECISIONS.md"):
+            self.assertIn(name + " still holds text from the template", out)
+
+    def test_status_names_a_note_that_is_gone(self):
+        (self.root / "00_admin/sessions" / NOTE).unlink()
+        self.assertIn("but the newest one is missing", self.check())
+
+    def test_other_ways_to_write_a_label(self):
+        self.write("00_admin/sessions/" + NOTE, "**Status**: closed\n", age=1800)
+        self.write("00_admin/STATUS.md", "**Latest session note**: [first draft](sessions/%s)\n" % NOTE)
+        self.assertIn("Nothing to look at.", self.check())
+
+    def test_version(self):
+        for line, expected in (("Logbook version: 0.9", "bring the project up to date"), ("Logbook version: 99.0", "This copy of the script is older"), ("", "has no line 'Logbook version")):
+            self.write("AGENTS.md", "# P\n%s\n" % line, age=3600)
+            self.assertIn(expected, self.check())
+
+    def test_the_version_is_the_same_everywhere(self):
+        self.assertIn("\nLogbook version: %s\n" % VERSION, (SKILL / "assets/AGENTS.md").read_text(encoding="utf-8"))
+        newest = re.search(r"^## (\S+)", (SKILL / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
+        self.assertEqual(newest, VERSION)
+
+    def test_note_without_status(self):
+        self.write("00_admin/sessions/" + NOTE, "# T\n", age=1800)
+        self.assertIn("without a clear Status line", self.check())
+
+    def test_status_names_an_older_note(self):
+        self.write("00_admin/sessions/2026-01-06_0900_second.md", "Status: closed\n", age=1700)
+        self.assertIn("the newest one is 2026-01-06_0900_second.md", self.check())
+
+    def test_file_changed_after_the_note(self):
+        self.write("01_report/draft_1.docx", "edited in Word", age=600)
+        self.assertIn("1 file(s) changed after the latest session note was saved: 01_report/draft_1.docx", self.check())
+
+    def test_skipped_folder_is_not_scanned(self):
+        self.write("AGENTS.md", "Check skips: `02_raw/`, 03_big, ./04_data/large, 04_data\\old\nLogbook version: %s\n" % VERSION, age=3600)
+        for name in ("02_raw", "03_big", "04_data/large", "04_data/old", "05_code/node_modules", "05_code/python"):
+            self.write(name + "/a.csv", "x")
+        self.write("05_code/python/pyvenv.cfg", "x")
+        self.assertIn("Nothing to look at.", self.check())
+        self.write("04_data/env/a.csv", "x")
+        self.assertIn("04_data/env/a.csv", self.check())
+
+    def test_linked_folder_is_named_and_not_followed(self):
+        try:
+            if os.name == "nt":
+                subprocess.run(["cmd", "/c", "mklink", "/J", str(self.root / "loop"), str(self.root)], check=True, capture_output=True)
+            else:
+                (self.root / "loop").symlink_to(self.root, target_is_directory=True)
+        except (OSError, subprocess.CalledProcessError):
+            self.skipTest("this computer does not allow links")
+        self.write("01_report/draft_1.docx", "edited in Word", age=600)
+        out = self.check()
+        os.rmdir(self.root / "loop") if os.name == "nt" else (self.root / "loop").unlink()
+        self.assertIn("1 file(s) changed", out)
+        self.assertIn("Not scanned, because it is a link", out)
+
+    def test_impossible_dates(self):
+        self.write("01_report/draft_1.docx", "x", age=-40_000_000_000)
+        self.assertIn("1 file(s) changed", self.check())
+        self.write("00_admin/sessions/" + NOTE, "Status: closed\n", age=-400_000)
+        self.assertIn("which is in the future", self.check())
+
+    def test_second_copies(self):
+        self.write("01_report/draft (Ann's conflicted copy 2026-01-05).docx", "x", age=3600)
+        self.write("00_admin/STATUS (1).md", "x", age=3600)
+        self.write("01_report/draft_1-DESKTOP-AB12CD3.docx", "x", age=3600)
+        self.write("AGENTS-LAPTOP.md", "x", age=3600)
+        for name in ("conflict_survey.csv", "land case conflicts.md", "draft_1-final.docx", "agents_of_change.md"):
+            self.write("01_report/" + name, "x", age=3600)
+        out = self.check()
+        self.assertIn("4 file(s) look like second copies", out)
+        self.assertIn("AB12CD3", out)
+        self.assertIn("AGENTS-LAPTOP.md", out)
+        self.assertIn("conflicted copy 2026-01-05", out)
+        self.assertIn("STATUS (1).md", out)
+
+    def test_oversized_record(self):
+        self.write("00_admin/STATUS.md", "Latest session note: sessions/%s\n" % NOTE + "x" * 5000)
+        self.assertIn("00_admin/STATUS.md has 5061 characters and the limit is 4000", self.check())
+
+    def test_size_is_the_same_in_every_alphabet(self):
+        self.write("00_admin/DECISIONS.md", "Решение " * 1400)
+        self.assertIn("Nothing to look at.", self.check())
+
+    def test_missing_file_named_in_status(self):
+        (self.root / "01_report/draft_1.docx").unlink()
+        self.assertIn("`01_report/draft_1.docx`, which does not exist", self.check())
+
+    def test_slashes_that_are_not_paths(self):
+        self.write("00_admin/STATUS.md", "Latest session note: sessions/%s\nDue `30/06/2027`, `n/a`, run `python 00_admin/check.py`.\n" % NOTE)
+        self.assertIn("Nothing to look at.", self.check())
+
+    def test_claude_file_with_its_own_rules(self):
+        self.write("CLAUDE.md", "@AGENTS.md\nAlways use R.\n", age=3600)
+        self.assertIn("holds more than the line", self.check())
+
+    def test_claude_file_in_a_folder_above(self):
+        (self.root / "CLAUDE.md").unlink()
+        (self.root.parent / "CLAUDE.md").write_text("other", encoding="utf-8")
+        self.assertIn("hides this project's AGENTS.md", self.check())
+
+    def test_project_that_was_never_set_up(self):
+        shutil.rmtree(self.root / "00_admin")
+        out = self.check(str(self.root), script=SCRIPT)
+        self.assertIn("Missing: 00_admin/STATUS.md, 00_admin/DECISIONS.md, 00_admin/sessions.", out)
+
+    def test_it_changes_nothing(self):
+        def state():
+            return {p: (p.stat().st_mtime, p.read_bytes()) for p in self.root.rglob("*") if p.is_file()}
+        before = state()
+        self.check()
+        self.assertEqual(before, state())
+
+
+if __name__ == "__main__":
+    unittest.main()

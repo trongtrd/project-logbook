@@ -1,0 +1,25 @@
+# Changes to the logbook rules
+
+The newest version comes first. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`.
+
+## 1.1 (2026-12-27)
+
+First public version.
+
+- **Languages:** the values `open`, `closed` and `none` after the four labels also stay in English. The check takes a translated `closed` for a session that was cut off.
+- **Start of a session, step 1:** the check always prints a line that starts with `Checked:`. If that line is missing, the check did not run. Codex had called it with a command that its sandbox does not have, saw no output, and reported that nothing was wrong.
+- **Start of a session, last paragraph before "If the check found a problem":** an agent that works on a part of another agent's task leaves the session steps out.
+- **During a session:** the note lists the files that the check reported as changed; a small correction needs no new note; program code and files that Git tracks are edited in place.
+- **Size limits:** counted in characters, no longer in KB, so that every alphabet has the same room.
+- **Check script:** it reports an empty record, text left over from the template and a session note that is gone. It no longer takes correct Spanish, Chinese or links for damaged letters, it recognises damaged Russian, Greek and Chinese, and a damaged Word file does not stop it.
+
+## 1.0 (2026-12-27)
+
+First installed version. Changes since the trial version 0.9:
+
+- **Accented letters on Windows:** new section, placed before "Start of a session". Windows PowerShell had turned Vietnamese letters into `?` in a Word file.
+- **Start of a session, step 5:** with a named task the agent goes on, and stops only for an open note or a conflict copy that concerns the files. "Continue" names no task, so the agent suggests a step and waits.
+- **Start of a session, "An open note":** ask the user whether that session is still running before changing any file it names.
+- **End of a session, first paragraph:** close the records when the task is finished, without waiting to be told.
+- **End of a session, step 4:** a closing answer of four fixed lines, one of them for files changed outside a session. `00_admin/sessions/_template.md` has a line for the same files.
+- **Check script:** looks for damaged accented letters and compares version numbers.

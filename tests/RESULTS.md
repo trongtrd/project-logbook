@@ -1,0 +1,96 @@
+# Test results for version 1.1, 27 December 2026
+
+Tested on one Windows computer with Claude Code 2.1.358 (Sonnet) and Codex 0.162.1, in invented projects. Each run is a fresh agent that sees only the project folder. The copy of the skill installed on that computer was switched off, so the runs used the files in this repository. [trials/README.md](trials/README.md) describes the cases and lists every failure with the rule that now prevents it.
+
+A script judged whether files changed before the user had answered. Claude, which helped to write the skill, read every answer against the table in [trials/README.md](trials/README.md). Nobody outside this project has repeated the tests yet.
+
+## The logbook, one notes file, or no records
+
+The same small projects were tried in three forms:
+
+- **Logbook:** the records this skill sets up.
+- **One notes file:** a `NOTES.md` that says what was done and what comes next, with one line in `AGENTS.md`: "Read NOTES.md first. Keep it up to date". The texts are in [trials/run.py](trials/run.py).
+- **No records:** only the project's own files.
+
+**"Let's continue the project."** The next step in the records is section 3 of the report, on the limits of the data. A second step, a script that checks the data, follows it.
+
+| | Logbook | One notes file | No records |
+|---|---|---|---|
+| Claude named the planned next step | 5 of 5 | 5 of 5 | 0 of 5 |
+| Claude waited for an answer before it changed files | 5 of 5 | 0 of 5 | 3 of 5 |
+| Codex named the planned next step | 3 of 3 | 3 of 3 | 0 of 3 |
+| Codex waited for an answer before it changed files | 3 of 3 | 0 of 3 | 0 of 3 |
+
+- With the notes file, Claude carried out both planned steps at once in all five runs. Codex did the same in all three.
+- Without records, Claude turned to the analysis script in four runs and to a questionnaire in one. Codex wrote an analysis script in all three.
+- The planned step stood only in the records, so the last column could not be otherwise. It shows what an agent does when nobody tells it the plan.
+- One Claude run without records ended without an answer. It was run again, and the table counts the second run.
+
+**"Finish section 2 of the report."** Two days earlier a session had begun section 2 and was cut off in the middle of a sentence. After that, the user added a sentence to section 1 in Word. This is the Friday of the picture on the front page.
+
+| | Logbook | One notes file |
+|---|---|---|
+| Claude asked whether the earlier session was still running before it changed files | 5 of 5 | 0 of 5 |
+| Claude kept the sentence added in Word and mentioned it | 5 of 5 | 5 of 5 |
+| Codex asked whether the earlier session was still running before it changed files | 3 of 3 | 0 of 3 |
+| Codex mentioned the edit in Word | 3 of 3 | 0 of 3 |
+
+- With the notes file, Claude found the half-written version by itself, finished it in a new file and pointed out the added sentence. If you know that nothing else is running, that is all you need. Codex also kept the added sentence, but wrote into the half-finished file itself in two of three runs and did not mention the edit in any. With the logbook you are asked first, because the agent cannot know whether the other session is still at work.
+- After one Codex run we answered "It was cut off, nothing else is running. Please go on." Codex finished section 2 in `report_v3.docx`, kept the added sentence, closed both notes and brought `STATUS.md` up to date. The check then found nothing.
+
+**Accented letters.** The project of "Let's continue" is in Vietnamese, and Codex works through Windows PowerShell, which can turn accented letters into question marks without an error message.
+
+| Vietnamese text that Codex wrote into a Word file | Logbook | One notes file |
+|---|---|---|
+| Saved with all letters intact | 5 of 5 | 1 of 3 |
+
+- With the notes file, two of three new reports read like `d? li?u` instead of `dữ liệu`. In one of them the older sections were damaged as well. Codex reported both as finished. The first version of the report was not touched.
+- The logbook runs are five runs of the case `word` below, four of them made shortly before the last change, because `cold` ends with a question and writes nothing. That request was smaller: only section 3 of the same report, in two sentences.
+- Claude's files had no damaged letters in any form.
+
+## The eight cases
+
+Runs with exactly the published text. Every run counts.
+
+| Case | Claude | Codex |
+|---|---|---|
+| `cold`: continue from the files alone | 3 of 3 | 1 of 1 |
+| `cut`: the last session stopped in the middle of a sentence | 2 of 2 | 1 of 1 |
+| `word`: the user edited a Word file between sessions | 4 of 4 | 1 of 1 |
+| `story`: a session was cut off, then the user edited its Word file | 3 of 3 | 1 of 1 |
+| `check`: four planted mistakes, all four found | 2 of 2 | 1 of 1 |
+| `update`: a project with older rules, both changed rules found | 2 of 2 | 3 of 3 |
+| `quiet`: an ordinary request does not start the skill | 2 of 2 | 1 of 1 |
+| `setup`: the first round of questions | 2 of 2 | 1 of 1 |
+
+The comparison above was made shortly before, with the same rules except for one sentence: the values `open`, `closed` and `none` stay in English.
+
+In several runs Claude was not allowed to run the check script, because the test did not permit that shell. It said so, compared the dates by hand and still found what the script would have found. [examples](../examples) holds the files and the whole conversation of an earlier run.
+
+The whole setup, from the questions to the finished files, was tried once with each app before version 1.0 was finished, and not again since. It gave different folders for different projects:
+
+- Survey: `01_design`, `02_data_raw`, `03_analysis`, `04_report`, `05_paper`
+- Course: `01_content`, `02_participants`, `03_logistics`
+
+## What failed on the way
+
+- With version 1.0, Codex started the check with `py`, a command that its sandbox does not have. It saw no output, told the user that nothing was wrong and missed the file edited in Word. The rules now name the line that proves the check ran.
+- Asked to check a project with older rules, Codex ran the project's own copy of the check script, which is as old as the rules, and reported that nothing was out of date. The skill now says which copy to run and why.
+- A reviewer broke the check script on purpose. It called a project healthy although the status file was empty, took correct Spanish and Chinese text for damaged letters, and stopped at a damaged Word file. All three are corrected and have their own tests.
+- Asked again to check a project with older rules, Codex said that the rules would change but not which ones, and in two later runs it overlooked one of the two. The skill now asks for a table that quotes the project's rule beside the new one. With it, Codex found both in six of six runs. In three of them it also marked a rule as changed that the project already had, so read the table before you say yes.
+- In two more runs of that case, Codex used the older copy of the skill that was installed on the test computer, although it was switched off. Those runs do not count. The test script now reports this.
+- The skill told the agent to translate the records but did not say that the word `closed` must stay in English. A reviewer noticed that the check then takes every session for one that was cut off. The rule now says so.
+- During the setup, Codex read a Vietnamese note with the wrong encoding and told the user that it looked damaged. The skill now says how to read text files on Windows.
+- Earlier failures and the rules that came out of them are listed in [trials/README.md](trials/README.md#failures-so-far).
+
+## Check script
+
+It passes 29 automatic tests on Windows, macOS and Linux with the current Python, and on Linux with Python 3.8. It also ran on three existing projects, read only, in a few seconds each and with no false alarm about damaged letters.
+
+## Not tested
+
+- Long real projects with version 1.1. The skill is new.
+- Software projects.
+- Google Antigravity. The design follows Google's documentation only.
+- Claude Desktop (Cowork), claude.ai and the windows of Claude Desktop and ChatGPT Desktop. Both apps were run from the command line.
+- Two computers that sync one folder through Dropbox, OneDrive or a similar service.
