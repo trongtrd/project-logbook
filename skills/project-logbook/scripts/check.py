@@ -192,9 +192,14 @@ def check_text(root, notes, files, problems, deadline):
 
 
 def check_version(root, problems):
-    if not (root / "00_admin").is_dir() and not label(read(root / "AGENTS.md"), "Logbook version"):
+    if not (root / "00_admin/check.py").is_file() and not values(read(root / "AGENTS.md"), "Logbook version"):
         return  # not set up with project-logbook
-    found = re.fullmatch(r"\d+(\.\d+)+", label(read(root / "AGENTS.md"), "Logbook version"))
+    found = re.fullmatch(r"[0-9]{1,6}(\.[0-9]{1,6}){1,3}", label(read(root / "AGENTS.md"), "Logbook version"))
+    script = root / "00_admin/check.py"
+    if found and script.is_file():
+        version = re.search(r'^VERSION = "([^"]+)"', read(script), re.M)
+        if not version or version.group(1) != found.group():
+            problems.append("The project checker version is missing or differs from AGENTS.md. Review the upgrade before relying on it.")
     if not found:
         problems.append("AGENTS.md has no line 'Logbook version: <number>', so nobody can tell which rules this project follows.")
     elif found.group() != VERSION:
@@ -215,6 +220,19 @@ def check_claude_file(root, problems):
             return
 
 
+def check_reference(root, text, problems):
+    for base in (root, root / "00_admin"):
+        candidate = base
+        for part in Path(text).parts:
+            candidate = candidate / part
+            if linked(candidate):
+                problems.append("Not scanned: linked STATUS.md reference %s." % text)
+                return
+        if candidate.exists():
+            return
+    problems.append("STATUS.md points to `%s`, which does not exist. Correct the path, unless the file is still to be made." % text)
+
+
 def check_status(root, notes, problems):
     status = read(root / "00_admin/STATUS.md")
     if not status.strip():
@@ -233,22 +251,8 @@ def check_status(root, notes, problems):
         first = text.split("/")[0]
         looks_like_path = "/" in text and not re.search(r"[{}*<>|]", text) and (
             re.match(r"\d\d_", first) or (first and ((root / first).is_dir() or (root / "00_admin" / first).is_dir())))
-        if not looks_like_path:
-            continue
-        for base in (root, root / "00_admin"):
-            candidate = base
-            for part in Path(text).parts:
-                candidate = candidate / part
-                if linked(candidate):
-                    problems.append("Not scanned: linked STATUS.md reference %s." % text)
-                    break
-            else:
-                if candidate.exists():
-                    break
-                continue
-            break
-        else:
-            problems.append("STATUS.md points to `%s`, which does not exist. Correct the path, unless the file is still to be made." % text)
+        if looks_like_path:
+            check_reference(root, text, problems)
 
 
 def check_notes(root, problems, records, deadline):
@@ -276,9 +280,9 @@ def check_files(root, notes, problems, records=(), deadline=None, show=SHOW):
     skips = label(read(root / "AGENTS.md"), "Check skips")
     skips = {re.sub(r"^(\./)+", "", s.strip(" `").replace("\\", "/")).strip("/").lower() for s in skips.split(",")} - {"", "none"}
     files, unread = scan(root, skips, deadline)
-    copies = [name for name in [f[0] for f in files] + list(records) if CONFLICT.search(Path(name).name)]
+    names = [name for name, _ in files] + list(records)
     own = re.compile(r"(AGENTS|00_admin/STATUS|00_admin/DECISIONS)[ (_-].*\.md", re.I)
-    copies += [n for n in [f[0] for f in files] + list(records) if own.fullmatch(n) and n not in copies]
+    copies = [n for n in names if CONFLICT.search(Path(n).name) or own.fullmatch(n)]
     if copies:
         more = "" if len(copies) <= show else " and %d more (use --all)" % (len(copies) - show)
         problems.append("%d file(s) look like second copies made by a sync program: %s%s. Compare each with its original and let the user choose." % (len(copies), "; ".join(copies[:show]), more))
@@ -309,17 +313,20 @@ def run(root, show=SHOW):
     deadline = time.monotonic() + SCAN_SECONDS
     admin = root / "00_admin"
     template = "00_admin/sessions/_template.md"
-    required = [*LIMITS, "00_admin/sessions", template, "00_admin/check.py", "CLAUDE.md"]
+    core = [*LIMITS, "00_admin/sessions"]
+    required = [*core, template, "00_admin/check.py", "CLAUDE.md"]
     for name in ["00_admin", *required]:
         if linked(root / name):
             return [], ["Not scanned: linked or inaccessible record %s. Check it manually." % name]
     configured = bool(label(read(root / "AGENTS.md"), "Logbook version")) or (admin / "check.py").is_file()
-    files = required if configured else required[:4]
+    files = required if configured else core
     missing = [n for n in files if not ((root / n).is_dir() if n == "00_admin/sessions" else (root / n).is_file())]
     if missing:
         problems.append("Missing: %s." % ", ".join(missing))
     if len(values(read(root / "AGENTS.md"), "Check skips")) > 1:
         return [], ["Duplicate Check skips labels. Resolve the intended exclusions before scanning."]
+    if configured and not label(read(root / "AGENTS.md"), "Check skips"):
+        problems.append("AGENTS.md needs a Check skips line. Specify exclusions or none.")
     if configured and template not in missing and label(read(root / template), "Status") != "open":
         problems.append("%s needs a single Status: open line." % template)
     records = []

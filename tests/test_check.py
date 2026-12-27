@@ -310,6 +310,14 @@ class CheckTest(unittest.TestCase):
         with patch.dict(check.__globals__, SCAN_SECONDS=-1):
             self.assertIn("Not scanned", " ".join(check(self.root)[1]))
 
+    def test_mismatched_project_checker(self):
+        self.write("00_admin/check.py", 'VERSION = "1.0"')
+        self.assertIn("checker version", self.check(str(self.root), script=SCRIPT))
+
+    def test_duplicate_skips(self):
+        self.write("AGENTS.md", "Check skips: 02_raw\nCheck skips: none\nLogbook version: " + VERSION)
+        self.assertIn("Duplicate Check skips", self.check())
+
     def test_note_disappears(self):
         check = runpy.run_path(str(SCRIPT))["check_files"]
         problems = []
