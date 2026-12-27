@@ -232,6 +232,7 @@ class CheckTest(unittest.TestCase):
         self.assertIn("hides this project's AGENTS.md", self.check())
 
     def test_project_that_was_never_set_up(self):
+        self.write("AGENTS.md", "# Ordinary project", age=3600)
         shutil.rmtree(self.root / "00_admin")
         out = self.check(str(self.root), script=SCRIPT)
         self.assertIn("Missing: 00_admin/STATUS.md, 00_admin/DECISIONS.md, 00_admin/sessions.", out)

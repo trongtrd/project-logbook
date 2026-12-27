@@ -177,6 +177,8 @@ def check_text(root, notes, files, problems, deadline):
         if time.monotonic() > deadline:
             problems.append("Not scanned: remaining text samples (time limit reached).")
             break
+        if not path.exists():
+            continue
         if linked(path):
             problems.append("Not scanned: linked file %s." % path.relative_to(root))
             continue
@@ -231,7 +233,21 @@ def check_status(root, notes, problems):
         first = text.split("/")[0]
         looks_like_path = "/" in text and not re.search(r"[{}*<>|]", text) and (
             re.match(r"\d\d_", first) or (first and ((root / first).is_dir() or (root / "00_admin" / first).is_dir())))
-        if looks_like_path and not ((root / text).exists() or (root / "00_admin" / text).exists()):
+        if not looks_like_path:
+            continue
+        for base in (root, root / "00_admin"):
+            candidate = base
+            for part in Path(text).parts:
+                candidate = candidate / part
+                if linked(candidate):
+                    problems.append("Not scanned: linked STATUS.md reference %s." % text)
+                    break
+            else:
+                if candidate.exists():
+                    break
+                continue
+            break
+        else:
             problems.append("STATUS.md points to `%s`, which does not exist. Correct the path, unless the file is still to be made." % text)
 
 
@@ -302,6 +318,8 @@ def run(root, show=SHOW):
     missing = [n for n in files if not ((root / n).is_dir() if n == "00_admin/sessions" else (root / n).is_file())]
     if missing:
         problems.append("Missing: %s." % ", ".join(missing))
+    if len(values(read(root / "AGENTS.md"), "Check skips")) > 1:
+        return [], ["Duplicate Check skips labels. Resolve the intended exclusions before scanning."]
     if configured and template not in missing and label(read(root / template), "Status") != "open":
         problems.append("%s needs a single Status: open line." % template)
     records = []
@@ -311,6 +329,8 @@ def run(root, show=SHOW):
         if unread:
             problems.append("Not scanned in 00_admin: %s" % ", ".join(unread[:show]))
     notes = check_notes(root, problems, records, deadline)
+    if len(notes) > 1 and notes[-1].name[:15] == notes[-2].name[:15]:
+        problems.append("Two latest notes share a minute. Confirm their order and check outside edits manually.")
     if configured and not notes:
         problems.append("No session notes found. Check the setup or recover missing notes.")
     check_records(root, notes, problems, deadline)

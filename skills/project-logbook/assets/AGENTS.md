@@ -37,21 +37,21 @@ Check skips: {folders too large to scan, separated by commas, or none}
 
 ## Accented letters on Windows
 
-All records are UTF-8 text. Windows PowerShell damages accented letters without any error message, so:
+All records are UTF-8 text. Some Windows PowerShell configurations can silently damage accented letters, so:
 
 - Read a text file with `Get-Content -Raw -Encoding UTF8`.
-- Write with your editing tool. If you need a script, save it as a file with that tool, run the file, and delete it when nobody will need it again. Never send text through a PowerShell pipe (`'...' | python -`) or `Set-Content`: `dữ liệu` becomes `d? li?u`.
+- Write with your editing tool. If you need a script, save it as a file with that tool, run the file, and follow the project’s approval rules for cleanup. Never send text through a PowerShell pipe (`'...' | python -`) or `Set-Content`: `dữ liệu` becomes `d? li?u`.
 - After you write a text or Word file, read the saved file back and look for `?` inside words. A comparison made through the same pipe proves nothing.
 
 ## Start of a session
 
 Follow this order before you open any other file.
 
-1. Run `python 00_admin/check.py` in this folder (use `python3` or `py` if `python` is not found). It only reads, and it always prints a line that starts with `Checked:`. Without that line the check did not run, and silence does not mean that all is well: try the other command names. If none of them works, look yourself for session notes with `Status: open`, for files changed after the latest note, and for conflict copies.
+1. In a familiar project, run `python 00_admin/check.py --all` here. In a new or shared folder, inspect the script first or use a trusted skill copy against this folder. If uncertain, skip execution and use the manual fallback below. For older scripts, omit `--all` (use `python3` or `py` if `python` is not found). It only reads, and it always prints a line that starts with `Checked:`. Without that line the check did not run, and silence does not mean that all is well: try the other command names. If none of them works, tell the user the check is partial. Look manually for open or unclear notes, recent changes and conflict copies.
 2. Read `00_admin/STATUS.md`: where the work stands.
 3. Read `00_admin/DECISIONS.md`: decisions in force.
 4. Read the session note named after `Latest session note:` in `STATUS.md`. Also read any note that the check reports as open or newer.
-5. Tell the user in a few lines where the work stands, what the check found and which step you suggest. If the user has named a task, go on with it, and stop to ask only when an open note or a conflict copy concerns its files. If not, stop here and wait for the answer. "Continue" or "go on" names no task.
+5. Tell the user in a few lines where the work stands, what the check found and which step you suggest. Project limits and required approvals always apply. For a named task, proceed unless an open or unclear note, a conflict or an incomplete check leaves its files in doubt. Resolve that uncertainty first. If not, stop here and wait for the answer. "Continue" or "go on" names no task.
 6. Read the files that `STATUS.md` lists for the chosen task, and no others until the task needs them.
 
 A question that changes no file needs only the reading that answers it, and no session note.
@@ -60,19 +60,18 @@ If another agent gave you a part of its task, leave out the steps for sessions. 
 
 If the check found a problem:
 
-- **An open note:** that session was cut off, or it is still running in another app or on another computer. Ask the user which before you change any file it names. If it was cut off, compare the note with the real files, complete it, set `Status: closed` and correct `STATUS.md`.
-- **Files changed after the latest note:** someone worked outside a session. Treat the changed file as the newest version, tell the user, and read it before you build on it. Never replace it with an older version.
+- **An open note:** that session was cut off, or it is still running in another app or on another computer. Ask the user which before you change any file it names. If it was cut off, compare the note with the files. Open your own note before repairs, then complete the old note, set `Status: closed` and correct `STATUS.md`.
+- **Possible outside edits:** a save time alone cannot tell who edited a file. Compare the current contents before using it and preserve any edits. Git and sync can reset times. If a scan is incomplete, check the affected files manually.
 - **A conflict copy:** show the user both versions and let them choose.
 
 ## During a session
 
-- Before the first change to any file, copy `00_admin/sessions/_template.md` to `00_admin/sessions/YYYY-MM-DD_HHMM_short-topic.md`, fill in the top part, and put its name after `Latest session note:` in `STATUS.md`. Take the time from the computer's clock. Name in the top part every file that the check reported as changed: the check stops listing them once this note is saved.
-- A small correction, such as a typo, needs no new note. After the change, add one line about it to the latest closed note.
+- Before the first change in this session, even a small correction, copy `00_admin/sessions/_template.md` to `00_admin/sessions/YYYY-MM-DD_HHMM_short-topic.md`, fill in the top part, and put its name after `Latest session note:` in `STATUS.md`. Use the project time zone and a unique name. Never overwrite a note. Record outside edits before the new note advances the comparison time. If there are many, group paths by folder and describe exceptions. Carry unresolved items into `STATUS.md`.
 - After each finished result, update the session note and `STATUS.md` at once. A session can stop at any moment.
 - One session at a time works on a product. If an open note names the files you need, ask the user first.
 - Only the user makes decisions. Write one in `DECISIONS.md` when it will still matter in later sessions. The approval of a single draft goes in the session note.
 - Write each fact in one place and point to it from elsewhere. Call a decision or a session by its name, not by a code.
-- Save a new version of a document as a new file. Older versions keep their names. Edit program code and other files that Git tracks in place.
+- Save each new document version as a new file. Keep earlier versions intact. Edit code and project records in place. Follow explicit project rules for Git-tracked documents.
 
 ## End of a session
 
@@ -80,7 +79,7 @@ Do this when the user says so, and also when the task they gave is finished. If 
 
 1. Complete the session note: what was done, what was checked and how, what was not checked, what failed, and the next step. Set `Status: closed`.
 2. Rewrite `STATUS.md` so that it is true now. Remove finished steps and answered questions.
-3. Run the check again and correct the records it names.
+3. Repeat the start check. Investigate findings within your permissions. Keep unresolved questions in `STATUS.md` and report them.
 4. End your answer to the user with these four lines, in the conversation language, and write "none" where nothing applies: **Done**, **Not checked**, **Changed outside a session** (which file, and what you did with it), **Next**.
 
 ## Size limits
