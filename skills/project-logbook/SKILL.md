@@ -67,20 +67,26 @@ Done when every question has an answer from the user or from a file.
 
 ### 3. Show the draft
 
-Fill in `assets/AGENTS.md` from this skill's folder with the answers and show the user the whole text. Then list every folder and file you will create. List each move, replacement and how existing content will be preserved. Explain which folders are deferred. Ask for approval in a paragraph of its own.
+Start from `assets/AGENTS.md` in this skill's folder and fill in the answers. If the records are not in English, translate it sentence by sentence:
+
+- Keep every heading, bullet and numbered step, in the same order and just as strict: "never" stays "never". Do not summarise, merge or reword a rule. Leave out only the section "Accented letters on Windows", and only if no Windows computer works on the project.
+- Do not translate file names, paths, the pattern for note names, or the four labels that the check script reads: `Status:`, `Latest session note:`, `Check skips:` and `Logbook version:`, with the values `open`, `closed` and `none` after them.
+- Compare the draft with the template line by line and restore every rule that is missing or weaker.
+
+Show the user the whole text. Then list every folder and file you will create. List each move, replacement and how existing content will be preserved. Explain which folders are deferred. Ask for approval in a paragraph of its own.
 
 Done when the user has said yes to this draft.
 
 ### 4. Write
 
 1. After approval, create the admin and sessions directories and the translated template. Immediately open the first setup note from that template, naming every planned change. If setup stops here, resume from this note after confirming the interruption.
-2. Write `AGENTS.md` in the top folder, in the records language. Translate everything except file names, paths and the four labels that the check script reads: `Status:`, `Latest session note:`, `Check skips:` and `Logbook version:`, with the values `open`, `closed` and `none` after them. The same holds for the other records.
+2. Write the approved `AGENTS.md` in the top folder. Translate the other records by the same rules.
 3. Copy `assets/CLAUDE.md` to the top folder. It holds the single line `@AGENTS.md`.
 4. Populate `00_admin/` with `STATUS.md` and `DECISIONS.md` from `assets/` and an exact copy of `scripts/check.py`. Point status at the open note immediately.
 5. Create only the other folders that receive a file now. `AGENTS.md` lists the rest, and an agent creates each one when its first file arrives.
 6. Record the setup results in the note and fill in `STATUS.md` with the first next step. In `DECISIONS.md`, record only lasting decisions that `AGENTS.md` does not already state; often there are none yet.
 
-Remove every `{placeholder}` and every row that does not apply, except in `_template.md`. Leave out the section "Accented letters on Windows" if no Windows computer works on the project.
+Remove every `{placeholder}` and every row that does not apply, except in `_template.md`.
 
 Close the setup note and run `python 00_admin/check.py --all`. Resolve findings within the approved scope. Explain any remaining limitations.
 

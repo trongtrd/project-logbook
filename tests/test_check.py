@@ -218,6 +218,18 @@ class CheckTest(unittest.TestCase):
         (self.root / "01_report/draft_1.docx").unlink()
         self.assertIn("`01_report/draft_1.docx`, which does not exist", self.check())
 
+    def test_planned_folder_named_in_status(self):
+        self.write("AGENTS.md", "# P\n| Folder | Content |\n|---|---|\n| `02_datos` | Data |\n| `03_analisis/` | Code |\n"
+                                "Check skips: none\nLogbook version: %s\n" % VERSION, age=3600)
+        status = "Latest session note: sessions/%s\nSave the first file in `02_datos/` or `03_analisis/`.\n" % NOTE
+        self.write("00_admin/STATUS.md", status)
+        self.assertIn("Nothing to look at.", self.check())
+        self.write("00_admin/STATUS.md", status + "Read `02_datos/survey.csv` and `04_typo/`.\n")
+        out = self.check()
+        self.assertIn("2 thing(s) to look at", out)
+        self.assertIn("`02_datos/survey.csv`, which does not exist", out)
+        self.assertIn("`04_typo/`, which does not exist", out)
+
     def test_slashes_that_are_not_paths(self):
         self.write("00_admin/STATUS.md", "Latest session note: sessions/%s\nDue `30/06/2027`, `n/a`, run `python 00_admin/check.py`.\n" % NOTE)
         self.assertIn("Nothing to look at.", self.check())

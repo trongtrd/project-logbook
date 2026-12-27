@@ -220,6 +220,12 @@ def check_claude_file(root, problems):
             return
 
 
+def planned_folders(root):
+    """The folders in the table of AGENTS.md. Each one is created when its first file arrives."""
+    rows = re.findall(r"^\|\s*`([^`.\n]+)`\s*\|", read(root / "AGENTS.md"), re.M)
+    return {row.replace("\\", "/").strip("/") for row in rows}
+
+
 def check_reference(root, text, problems):
     for base in (root, root / "00_admin"):
         candidate = base
@@ -230,6 +236,8 @@ def check_reference(root, text, problems):
                 return
         if candidate.exists():
             return
+    if text.strip("/") in planned_folders(root):
+        return
     problems.append("STATUS.md points to `%s`, which does not exist. Correct the path, unless the file is still to be made." % text)
 
 
