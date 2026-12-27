@@ -25,7 +25,7 @@
 <rect x="26" y="276" width="308" height="78" rx="8" fill="#2b1b14" stroke="#ff996e" stroke-width="1.5"/>
 <text x="40" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#ff996e">01  Open &amp; check</text>
 <text x="40" y="322" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">Read rules, status, and decisions. Spot manual</text>
-<text x="40" y="339" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">edits or open notes; confirm before acting.</text>
+<text x="40" y="339" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">edits or open notes; ask first if in doubt.</text>
 <rect x="26" y="376" width="308" height="78" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
 <text x="40" y="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#edf2f7">02  Work &amp; log</text>
 <text x="40" y="422" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">Start a session note before editing. Keep</text>

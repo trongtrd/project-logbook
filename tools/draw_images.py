@@ -184,12 +184,12 @@ SESSION_COPY = {
         "zone_tag_narrow": "EVERYDAY WORK - CHAT NORMALLY",
         "entry_pill": "Outside edits / unfinished chat",
         "steps": [
-            ("01", "Open & check", "Read rules, status, and\ndecisions. Spot manual\nedits or open notes.\nConfirm before acting."),
+            ("01", "Open & check", "Read rules, status, and\ndecisions. Spot manual\nedits or open notes.\nAsk first if in doubt."),
             ("02", "Work & log", "Start a session note\nbefore editing. Keep\nearlier draft versions\nuntouched."),
             ("03", "Close & hand off", "Close when done or\nwhen chat gets long.\nUpdate next step and\nunchecked items."),
         ],
         "steps_narrow": [
-            ("01", "Open & check", "Read rules, status, and decisions. Spot manual\nedits or open notes; confirm before acting."),
+            ("01", "Open & check", "Read rules, status, and decisions. Spot manual\nedits or open notes; ask first if in doubt."),
             ("02", "Work & log", "Start a session note before editing. Keep\nearlier draft versions untouched."),
             ("03", "Close & hand off", "Close when done or when chat gets long.\nUpdate next step and unchecked items."),
         ],
@@ -218,12 +218,12 @@ SESSION_COPY = {
         "zone_tag_narrow": "LÀM VIỆC HẰNG NGÀY - CHAT TỰ NHIÊN",
         "entry_pill": "Tệp bạn tự sửa / phiên chưa đóng",
         "steps": [
-            ("01", "Mở & nắm bối cảnh", "Đọc quy tắc, tiến độ &\nquyết định. Soát tệp tự\nsửa & phiên còn mở.\nXác nhận trước khi làm."),
+            ("01", "Mở & nắm bối cảnh", "Đọc quy tắc, tiến độ &\nquyết định. Soát tệp tự\nsửa & phiên còn mở.\nHỏi lại nếu chưa rõ."),
             ("02", "Làm & ghi chép", "Mở nhật ký phiên trước\nkhi sửa tệp. Lưu bản\nthảo mới, không ghi đè\nbản cũ."),
             ("03", "Đóng & bàn giao", "Đóng phiên khi xong\nhoặc khi chat đã dài.\nCập nhật bước tiếp &\nphần chưa kiểm tra."),
         ],
         "steps_narrow": [
-            ("01", "Mở & nắm bối cảnh", "Đọc quy tắc, tiến độ & quyết định. Soát tệp\ntự sửa & phiên mở; xác nhận trước khi làm."),
+            ("01", "Mở & nắm bối cảnh", "Đọc quy tắc, tiến độ & quyết định. Soát tệp\ntự sửa & phiên mở; hỏi lại nếu chưa rõ."),
             ("02", "Làm & ghi chép", "Mở nhật ký phiên trước khi sửa tệp. Lưu\nbản thảo mới, không ghi đè bản cũ."),
             ("03", "Đóng & bàn giao", "Đóng phiên khi xong hoặc khi chat đã dài.\nCập nhật bước tiếp và phần chưa kiểm tra."),
         ],
