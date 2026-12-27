@@ -26,6 +26,8 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 
 When the agent has asked a question, answer in the same conversation with `python tests/trials/run.py <case> <app> --reply="your answer"`. The script prints the new actions, the answer and the files that changed.
 
+Lines that start with `says` are messages the agent sent during the work. Antigravity puts such messages at the start of its final answer instead; its own record shows when they were sent. Everything the app reported is saved in a `.log` file beside the project.
+
 An app can bring its own copy of a command. Put its path in `CLAUDE_CODE_EXECPATH`, `CODEX_EXECPATH` or `ANTIGRAVITY_EXECPATH` to use that one. Antigravity runs with its terminal sandbox and refuses what needs an approval that nobody can give during a trial.
 
 ## Prepare without using any AI allowance

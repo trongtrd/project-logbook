@@ -51,7 +51,7 @@ Follow this order before you open any other file.
 2. Read `00_admin/STATUS.md`: where the work stands.
 3. Read `00_admin/DECISIONS.md`: decisions in force.
 4. Read the session note named after `Latest session note:` in `STATUS.md`. Also read any note that the check reports as open or newer.
-5. Before any other work, give the user this summary in the conversation language, one or two short sentences per line, and write "none" where nothing applies: **Project** (goal and main limits), **Where it stands** (progress and current files), **Check** (what it found), **Open** (remaining steps, questions for the user, work that waits for others), **Suggested next step**.
+5. Now send the user this summary as a message of its own, before you open or change any other file. Do this also when the user has named a task: in the final answer it comes too late. Use the conversation language, one or two short sentences per line, and "none" where nothing applies: **Project** (goal and main limits), **Where it stands** (progress and current files), **Check** (what it found), **Open** (remaining steps, questions for the user, work that waits for others), **Suggested next step**.
    - "Continue" or "go on" names no task: stop here and wait until the user approves a step.
    - A named task is the approval to start it: proceed after the summary, unless an open or unclear note, a conflict or an incomplete check leaves its files in doubt. Resolve that uncertainty first. Project limits and required approvals always apply.
 6. Read the files that `STATUS.md` lists for the chosen task, and no others until the task needs them.

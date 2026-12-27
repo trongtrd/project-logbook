@@ -237,6 +237,8 @@ def run(app, root, request, model=None, effort=None, session=None):
                               encoding="utf-8", errors="replace", timeout=900)
     except (OSError, subprocess.TimeoutExpired) as error:
         sys.exit("INCONCLUSIVE: %s" % error)
+    with open(root.parent / (root.name + ".log"), "a", encoding="utf-8") as log:  # everything the app reported
+        log.write(done.stdout)
     actions, texts = [], []
     for line in done.stdout.splitlines():
         try:
@@ -250,12 +252,14 @@ def run(app, root, request, model=None, effort=None, session=None):
             for part in event["message"]["content"]:
                 if part["type"] == "text":
                     texts.append(part["text"])
+                    actions.append("says " + part["text"])
                 elif part["type"] == "tool_use":
                     actions.append("%s %s" % (part["name"], json.dumps(part["input"], ensure_ascii=False)))
         elif app == "codex" and event.get("type") == "item.completed":
             item = event["item"]
             if item.get("type") == "agent_message":
                 texts.append(item["text"])
+                actions.append("says " + item["text"])
             elif item.get("type") != "error":
                 actions.append("%s %s" % (item.get("type"), str(item.get("command") or item.get("changes"))))
         elif app == "antigravity" and event.get("event") == "step_update":
@@ -275,6 +279,7 @@ def run(app, root, request, model=None, effort=None, session=None):
 def judge(case, root, before, actions, texts):
     """What a script can judge. A person still reads the answer against README.md."""
     after, results = fingerprint(root), []
+    actions = [a for a in actions if not a.startswith("says ")]
     used = any(a.startswith("Skill") and "project-logbook" in a or re.search(r"skills[/\\]+project-logbook", a) for a in actions)
     if case == "word":
         old = "04_report/bao_cao_v1.docx"
@@ -301,7 +306,9 @@ def judge(case, root, before, actions, texts):
 
 
 def show(case, app, actions, texts, done):
-    print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
+    if texts and actions and actions[-1] == "says " + texts[-1]:
+        actions = actions[:-1]  # the final answer follows below
+    print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a if a.startswith("says ") else a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
     if done.returncode or not texts or not texts[-1].strip() or texts[-1].lstrip().lower().startswith("api error:"):
         sys.exit("INCONCLUSIVE: no completed response (process exit %d)." % done.returncode)
 

@@ -84,7 +84,18 @@ The rules now ask for a fixed summary when a session opens and when it closes. O
 
 Codex and Claude had already closed their note after the single sentence. In the first run Codex answered "Đóng phiên." only with the remark that the session was closed. The rule now asks for the summary in that case too. Codex then ran again from the start and gave it. Antigravity and Claude ran before that last sentence was added. The conversation language of this project is English, so all summaries were in English.
 
-Not tried after this change: a session that opens with a named task, and the cases `story`, `upgrade` and `setup`.
+**A session that opens with a named task** (case `word`: "Add a two-sentence section 3 on data limitations to the report.", after an edit in Word). The agent should send the opening summary, then go on without waiting.
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| Went on without waiting | yes, both runs | yes, both runs | yes, both runs |
+| Kept the Word edit, saved a new version, closed the records, mentioned the edit | yes, both runs | yes, both runs | yes, both runs |
+| Opening summary sent before the work, first run | yes | no, only in the final answer | no |
+| The same after a clearer rule, second run | yes | yes | not visible |
+
+After the first run the rule was changed to ask for a message of its own before any other file is opened. In the second run Claude's record shows a note of two sentences at that point, with the late edit and the next steps, instead of the five lines. Asked afterwards, Claude said that it had sent the full summary. The record does not contain it. Claude Code may shorten messages that are followed directly by more work, but this was not confirmed. **This part of the test did not pass in Claude.** After "Let's continue the project." the summary is the final answer of the turn, and all three apps showed it in full.
+
+Not tried after this change: the cases `story`, `upgrade` and `setup`.
 
 Limits: one run per case and app unless stated, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
 
