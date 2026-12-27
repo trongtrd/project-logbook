@@ -313,7 +313,7 @@ def main():
     before = fingerprint(root)
     actions, texts, done = run(app, root, REQUESTS[case])
     print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
-    if done.returncode or not texts:
+    if done.returncode or not texts or texts[-1].lstrip().lower().startswith("api error:"):
         sys.exit("INCONCLUSIVE: no completed response (process exit %d)." % done.returncode)
     results = judge(case, root, before, actions, texts)
     for what, passed in results:

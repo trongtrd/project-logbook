@@ -1,18 +1,41 @@
 # Example: a library survey
 
-[library-survey](library-survey) is an invented project with the same story as the picture on the front page: a session that was cut off, an edit in Word, and a new session that picks up the work. Here Claude did that last session; the picture shows Codex. The folder is shown as it looked afterwards. Good places to start:
+[library-survey](library-survey) is an invented project. A chat stopped while drafting a report. Someone edited the unfinished document in Word. A fresh Claude Code session then asked whether the earlier session was still running.
+
+## Compare the drafts
+
+| Draft | Section 1 | Section 2 |
+|---|---|---|
+| [v1](library-survey/04_report/report_v1.docx) | Survey background | Missing |
+| [v2](library-survey/04_report/report_v2.docx) | Adds “The survey was paid for by the Friends of the Library.” | Stops at “Closed branches were” |
+| [v3](library-survey/04_report/report_v3.docx) | Keeps the added sentence | Finishes the method using the [design note](library-survey/01_design/method.md) |
+
+**Keeping the edit and verifying it are separate tasks.** The agent preserved the funding statement and flagged the lack of a supporting source. The next task is section 3, using the results file.
+
+## Try the interruption
+
+To inspect the outcome without installing anything, follow the record links below. The saved notes show the project after recovery. Git can reset file dates when you download it, so the checker may list files even if their contents match.
+
+To recreate the original timing from the repository root with Python 3.10+ and `python-docx`, run
+
+```bash
+python tests/trials/run.py story codex --prepare
+```
+
+This creates an invented project in a new temporary folder without calling an AI service. Open the printed folder in a fresh chat and ask “Finish section 2 of the report.” The first reply should identify the open note and the later Word edit, then ask whether the previous session is still running. Confirm it stopped and compare the result with v3. Use a new destination if you repeat the trial.
+
+## Explore the records
 
 - [AGENTS.md](library-survey/AGENTS.md): the rules every agent reads first
 - [STATUS.md](library-survey/00_admin/STATUS.md): what is true now, and what comes next
 - [The note of the session that was cut off](library-survey/00_admin/sessions/2026-12-25_0308_report-section-2.md), as the next session repaired it
-- The report before, after the interruption and finished: [v1](library-survey/04_report/report_v1.docx), [v2](library-survey/04_report/report_v2.docx), [v3](library-survey/04_report/report_v3.docx)
 - [The note of the last session](library-survey/00_admin/sessions/2026-12-27_0310_finish-section-2.md)
 
 ## How it was made
 
 A test script (case `story` in [tests/trials/run.py](../tests/trials/run.py)) wrote the starting point: the rules, two session notes, the first report and a second report that breaks off in the middle of a sentence. The script also added one sentence to section 1, in place of a user who edits the file in Word, and it chose the dates.
 
-Claude Code (Sonnet) did the last session on its own. It wrote `report_v3.docx` and the last session note, completed the older note and brought `STATUS.md` up to date. Nobody corrected the records or the report afterwards. Only the rules in `AGENTS.md` and the script `check.py` were later brought up to the published version.
+Claude Code (Sonnet) did the last session on its own. It wrote `report_v3.docx` and the last session note, completed the older note and brought `STATUS.md` up to date. Nobody corrected the records or the report afterwards. Only the rules in `AGENTS.md` and the script `check.py` have since been refreshed for the current branch. The conversation records the earlier run.
 
 ## The whole conversation
 
