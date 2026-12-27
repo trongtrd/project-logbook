@@ -1,70 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="432" viewBox="0 0 960 432" role="img" aria-labelledby="story-en-wide-light-title story-en-wide-light-desc">
-<title id="story-en-wide-light-title">Close one chat. Continue in another.</title>
-<desc id="story-en-wide-light-desc">Session 1 in Claude pauses or hits a usage limit with its session note still open. Between chats you edit the draft directly in Word, Excel, or Stata. A fresh session in Codex or Antigravity reads your shared project folder, spots both the open note and your manual edit, asks you to confirm, and saves v3 with your edit kept.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="444" viewBox="0 0 960 444" role="img" aria-labelledby="story-en-wide-light-title story-en-wide-light-desc">
+<title id="story-en-wide-light-title">Start a fresh chat without starting over</title>
+<desc id="story-en-wide-light-desc">When Session 1 in Claude grows long or reaches a usage limit, you close it cleanly without writing a manual handoff prompt. Rules, progress, decisions, and session logs stay in your project folder. Any edits you make directly in Word, Excel, or Stata between chats stay visible too. A fresh session in Codex or Antigravity reads the folder, recovers context and workflow, suggests the next step, and waits for your go-ahead.</desc>
 <defs>
 <marker id="story-en-wide-light-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/></marker>
 <marker id="story-en-wide-light-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a73a19"/></marker>
 </defs>
-<rect x="0" y="0" width="960" height="432" rx="0" fill="#ffffff" stroke="none"/>
-<text x="16" y="34" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="700" fill="#1f2937">Close one chat. Continue in another.</text>
-<text x="944" y="33" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="end">Shared folder continuity  ·  Claude · Codex · Antigravity</text>
+<rect x="0" y="0" width="960" height="444" rx="0" fill="#ffffff" stroke="none"/>
+<text x="16" y="34" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="700" fill="#1f2937">Start a fresh chat without starting over</text>
+<text x="944" y="33" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="end">Shared folder continuity | Claude, Codex, Antigravity</text>
 <line x1="16" y1="52" x2="944" y2="52" stroke="#e2e8f0" stroke-width="1"/>
-<path d="M 272 172 L 340 172" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-wide-light-arr)"/>
-<rect x="279" y="143" width="54" height="19" rx="3" fill="#ffffff" stroke="none"/>
-<text x="306" y="155" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">WRITES</text>
-<path d="M 480 316 L 480 284" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-wide-light-arr)"/>
-<rect x="496" y="291" width="68" height="19" rx="3" fill="#ffffff" stroke="none"/>
-<text x="530" y="303" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">YOU SAVE</text>
-<path d="M 616 172 L 684 172" fill="none" stroke="#a73a19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-wide-light-arr-acc)"/>
-<rect x="627" y="143" width="47" height="19" rx="3" fill="#ffffff" stroke="none"/>
-<text x="650" y="155" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19" text-anchor="middle">READS</text>
-<rect x="16" y="80" width="256" height="188" rx="8" fill="#f6f8fa" stroke="#cbd5e1" stroke-width="1"/>
-<text x="32" y="106" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280">SESSION 1 · CLAUDE</text>
-<g aria-hidden="true" transform="translate(234,92)" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="22" height="16" rx="4"/><path d="M 6 16 L 4 21 L 11 16"/><line x1="9" y1="5" x2="9" y2="11"/><line x1="13" y1="5" x2="13" y2="11"/></g>
-<text x="32" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2937">Chat pauses or hits limit</text>
-<text x="32" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#4b5563">Usage cap reached, or chat</text>
-<text x="32" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#4b5563">stops mid-draft. The note</text>
-<text x="32" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#4b5563">stays marked open.</text>
-<rect x="32" y="230" width="114" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="42" y="246" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12" font-weight="700" fill="#4b5563">Status: open</text>
-<line x1="20" y1="316" x2="20" y2="408" stroke="#a73a19" stroke-width="3"/>
-<text x="34" y="332" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#1f2937">Why continuity holds</text>
-<text x="34" y="354" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Chats reset and tools change.</text>
-<text x="34" y="373" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Your folder keeps the rules,</text>
-<text x="34" y="392" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">decisions, and latest state.</text>
-<path d="M 352 72 L 456 72 Q 464 72 470 78 L 478 86 L 608 86 Q 616 86 616 94 L 616 272 Q 616 280 608 280 L 352 280 Q 344 280 344 272 L 344 80 Q 344 72 352 72 Z" fill="#fff4ed" stroke="#a73a19" stroke-width="1.5"/>
+<path d="M 272 178 L 340 178" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-wide-light-arr)"/>
+<rect x="276" y="149" width="61" height="19" rx="3" fill="#ffffff" stroke="none"/>
+<text x="306" y="161" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">UPDATES</text>
+<path d="M 480 328 L 480 292" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-wide-light-arr)"/>
+<rect x="496" y="301" width="68" height="19" rx="3" fill="#ffffff" stroke="none"/>
+<text x="530" y="313" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280" text-anchor="middle">YOU SAVE</text>
+<path d="M 616 178 L 684 178" fill="none" stroke="#a73a19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-wide-light-arr-acc)"/>
+<rect x="627" y="149" width="47" height="19" rx="3" fill="#ffffff" stroke="none"/>
+<text x="650" y="161" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19" text-anchor="middle">READS</text>
+<rect x="16" y="80" width="256" height="208" rx="8" fill="#f6f8fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="32" y="106" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280">SESSION 1 | CLAUDE</text>
+<g aria-hidden="true" transform="translate(234,92)" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="22" height="16" rx="4"/><path d="M 6 16 L 4 21 L 11 16"/><line x1="5" y1="6" x2="17" y2="6"/><line x1="5" y1="10.5" x2="13" y2="10.5"/></g>
+<text x="32" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2937">Wrap up a long chat</text>
+<text x="32" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#4b5563">Chat gets long (heavy tokens)</text>
+<text x="32" y="179.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#4b5563">or hits a usage cap. Close it</text>
+<text x="32" y="199.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#4b5563">cleanly with no manual</text>
+<text x="32" y="218.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#4b5563">handoff prompt needed.</text>
+<rect x="32" y="248" width="126" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="42" y="264" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12" font-weight="700" fill="#4b5563">Status: closed</text>
+<line x1="20" y1="328" x2="20" y2="420" stroke="#a73a19" stroke-width="3"/>
+<text x="34" y="344" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#1f2937">No more handoff prompts</text>
+<text x="34" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Switch chats or AI tools anytime</text>
+<text x="34" y="385" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">without re-explaining your files,</text>
+<text x="34" y="404" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">rules, or progress from scratch.</text>
+<path d="M 352 72 L 456 72 Q 464 72 470 78 L 478 86 L 608 86 Q 616 86 616 94 L 616 280 Q 616 288 608 288 L 352 288 Q 344 288 344 280 L 344 80 Q 344 72 352 72 Z" fill="#fff4ed" stroke="#a73a19" stroke-width="1.5"/>
 <g aria-hidden="true" transform="translate(360,96)" fill="none" stroke="#a73a19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 1 4 Q 1 2 3 2 L 8 2 L 10.5 5 L 19 5 Q 21 5 21 7 L 21 16 Q 21 18 19 18 L 3 18 Q 1 18 1 16 Z"/></g>
 <text x="390" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19">YOUR PROJECT FOLDER</text>
-<text x="360" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2937">Memory stays in your folder</text>
-<rect x="360" y="154" width="116" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="370" y="174" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Rules</text>
-<text x="370" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">AGENTS.md</text>
-<rect x="484" y="154" width="116" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="494" y="174" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Progress</text>
-<text x="494" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">STATUS.md</text>
-<rect x="360" y="210" width="116" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="370" y="230" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Decisions</text>
-<text x="370" y="248" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">DECISIONS.md</text>
-<rect x="484" y="210" width="116" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="494" y="230" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Notes</text>
-<text x="494" y="248" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">sessions/</text>
-<rect x="316" y="316" width="328" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" stroke-dasharray="5,4"/>
-<g aria-hidden="true" transform="translate(332,344)" fill="none" stroke="#4b5563" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 2 2 L 13 2 L 18 7 L 18 22 L 2 22 Z"/><path d="M 13 2 L 13 7 L 18 7"/><line x1="6" y1="12" x2="12" y2="12"/><line x1="6" y1="16" x2="10" y2="16"/><path d="M 15 19 L 22 12 L 24 14 L 17 21 L 14 22 Z"/></g>
-<text x="368" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280">BETWEEN CHATS · NO AI OPEN</text>
-<text x="368" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#1f2937">You edit directly in Word or Excel</text>
-<text x="368" y="390" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Saved straight into your folder</text>
-<rect x="688" y="80" width="256" height="332" rx="8" fill="#f6f8fa" stroke="#cbd5e1" stroke-width="1"/>
-<text x="704" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#6b7280">NEW CHAT · CODEX / ANTIGRAVITY</text>
+<text x="360" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2937">Context stays in your folder</text>
+<rect x="360" y="156" width="116" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="370" y="177" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Rules</text>
+<text x="370" y="195" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">AGENTS.md</text>
+<rect x="484" y="156" width="116" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="494" y="177" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Progress</text>
+<text x="494" y="195" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">STATUS.md</text>
+<rect x="360" y="214" width="116" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="370" y="235" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Decisions</text>
+<text x="370" y="253" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">DECISIONS.md</text>
+<rect x="484" y="214" width="116" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="494" y="235" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1f2937">Notes</text>
+<text x="494" y="253" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="400" fill="#6b7280">sessions/</text>
+<rect x="316" y="328" width="328" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" stroke-dasharray="5,4"/>
+<g aria-hidden="true" transform="translate(332,356)" fill="none" stroke="#4b5563" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 2 2 L 13 2 L 18 7 L 18 22 L 2 22 Z"/><path d="M 13 2 L 13 7 L 18 7"/><line x1="6" y1="12" x2="12" y2="12"/><line x1="6" y1="16" x2="10" y2="16"/><path d="M 15 19 L 22 12 L 24 14 L 17 21 L 14 22 Z"/></g>
+<text x="368" y="352" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280">BETWEEN CHATS | NO AI OPEN</text>
+<text x="368" y="378" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#1f2937">Optional: you edit files yourself</text>
+<text x="368" y="402" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#4b5563">Word, Excel, or Stata edits stay visible</text>
+<rect x="688" y="80" width="256" height="344" rx="8" fill="#f6f8fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="704" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#6b7280">NEW CHAT | CODEX / ANTIGRAVITY</text>
 <g aria-hidden="true" transform="translate(906,92)" fill="none" stroke="#a73a19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="22" height="16" rx="4"/><path d="M 16 16 L 18 21 L 11 16"/><path d="M 6.5 8.5 L 9.5 11.5 L 15.5 5.5"/></g>
-<text x="704" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2937">Reads folder &amp; checks first</text>
-<text x="704" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#4b5563">Spots the open note and</text>
-<text x="704" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#4b5563">your newer manual edit.</text>
-<rect x="704" y="212" width="224" height="128" rx="6" fill="#fff4ed" stroke="#a73a19" stroke-width="1.5"/>
-<text x="718" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19">YOU DECIDE</text>
-<text x="718" y="264" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937">Did Session 1 stop? Confirm</text>
-<text x="718" y="284" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937">before I keep your edit in v3.</text>
-<rect x="718" y="304" width="196" height="24" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
-<text x="728" y="320" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12" font-weight="700" fill="#166534">✓ Edit kept · v3 saved</text>
-<text x="704" y="372" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12" font-weight="400" fill="#6b7280">report_v1.docx → v2 → v3</text>
-<text x="704" y="394" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="12" font-weight="400" fill="#6b7280">00_admin/STATUS.md</text>
+<text x="704" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#1f2937">Picks up context &amp; workflow</text>
+<text x="704" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#4b5563">Reads rules, key files, and</text>
+<text x="704" y="179.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#4b5563">progress. Checks for outside</text>
+<text x="704" y="199.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#4b5563">edits before changing files.</text>
+<rect x="704" y="232" width="224" height="140" rx="6" fill="#fff4ed" stroke="#a73a19" stroke-width="1.5"/>
+<text x="718" y="254" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19">READY TO CONTINUE</text>
+<text x="718" y="278" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#1f2937">Summarizes current state,</text>
+<text x="718" y="297" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#1f2937">suggests the next step, and</text>
+<text x="718" y="316" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#1f2937">waits for your go-ahead.</text>
+<rect x="718" y="336" width="196" height="24" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+<text x="726" y="352" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="700" fill="#166534">✓ Full context | Same rules</text>
+<text x="704" y="396" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#6b7280">AGENTS.md -&gt; STATUS.md</text>
+<text x="704" y="414" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="400" fill="#6b7280">DECISIONS.md -&gt; sessions/</text>
 </svg>

@@ -48,76 +48,78 @@ THEMES = {
 
 STORY_COPY = {
     "en": {
-        "title": "Close one chat. Continue in another.",
-        "subtitle": "Shared folder continuity  ·  Claude · Codex · Antigravity",
+        "title": "Start a fresh chat without starting over",
+        "subtitle": "Shared folder continuity | Claude, Codex, Antigravity",
         "desc": (
-            "Session 1 in Claude pauses or hits a usage limit with its session note still open. "
-            "Between chats you edit the draft directly in Word, Excel, or Stata. "
-            "A fresh session in Codex or Antigravity reads your shared project folder, spots both "
-            "the open note and your manual edit, asks you to confirm, and saves v3 with your edit kept."
+            "When Session 1 in Claude grows long or reaches a usage limit, you close it cleanly "
+            "without writing a manual handoff prompt. Rules, progress, decisions, and session logs "
+            "stay in your project folder. Any edits you make directly in Word, Excel, or Stata "
+            "between chats stay visible too. A fresh session in Codex or Antigravity reads the folder, "
+            "recovers context and workflow, suggests the next step, and waits for your go-ahead."
         ),
-        "s1_tag": "SESSION 1 · CLAUDE",
-        "s1_head": "Chat pauses or hits limit",
-        "s1_body": "Usage cap reached, or chat\nstops mid-draft. The note\nstays marked open.",
-        "s1_body_narrow": "Usage cap reached, or chat stops\nmid-draft. Note stays open.",
-        "s1_foot": "Status: open",
+        "s1_tag": "SESSION 1 | CLAUDE",
+        "s1_head": "Wrap up a long chat",
+        "s1_body": "Chat gets long (heavy tokens)\nor hits a usage cap. Close it\ncleanly with no manual\nhandoff prompt needed.",
+        "s1_body_narrow": "Chat gets long or hits a usage cap.\nClose cleanly without manual handoffs.",
+        "s1_foot": "Status: closed",
         "folder_tag": "YOUR PROJECT FOLDER",
-        "folder_head": "Memory stays in your folder",
+        "folder_head": "Context stays in your folder",
         "folder_items": [
             ("Rules", "AGENTS.md"),
             ("Progress", "STATUS.md"),
             ("Decisions", "DECISIONS.md"),
             ("Notes", "sessions/"),
         ],
-        "human_tag": "BETWEEN CHATS · NO AI OPEN",
-        "human_head": "You edit directly in Word or Excel",
-        "human_foot": "Saved straight into your folder",
-        "s2_tag": "NEW CHAT · CODEX / ANTIGRAVITY",
-        "s2_head": "Reads folder & checks first",
-        "s2_body": "Spots the open note and\nyour newer manual edit.",
-        "gate_tag": "YOU DECIDE",
-        "gate_body": "Did Session 1 stop? Confirm\nbefore I keep your edit in v3.",
-        "s2_foot": "Edit kept · v3 saved",
-        "why_head": "Why continuity holds",
-        "why_body": "Chats reset and tools change.\nYour folder keeps the rules,\ndecisions, and latest state.",
-        "lbl_writes": "WRITES",
+        "human_tag": "BETWEEN CHATS | NO AI OPEN",
+        "human_head": "Optional: you edit files yourself",
+        "human_foot": "Word, Excel, or Stata edits stay visible",
+        "s2_tag": "NEW CHAT | CODEX / ANTIGRAVITY",
+        "s2_head": "Picks up context & workflow",
+        "s2_body": "Reads rules, key files, and\nprogress. Checks for outside\nedits before changing files.",
+        "gate_tag": "READY TO CONTINUE",
+        "gate_body": "Summarizes current state,\nsuggests the next step, and\nwaits for your go-ahead.",
+        "s2_foot": "Full context | Same rules",
+        "why_head": "No more handoff prompts",
+        "why_body": "Switch chats or AI tools anytime\nwithout re-explaining your files,\nrules, or progress from scratch.",
+        "lbl_writes": "UPDATES",
         "lbl_save": "YOU SAVE",
         "lbl_reads": "READS",
     },
     "vi": {
-        "title": "Đóng khung chat, giữ trọn mạch dự án",
-        "subtitle": "Hồ sơ chung tại thư mục · Claude · Codex · Antigravity",
+        "title": "Mở phiên mới, AI nắm ngay mạch dự án",
+        "subtitle": "Hồ sơ chung tại thư mục | Claude, Codex, Antigravity",
         "desc": (
-            "Phiên 1 trên Claude hết lượt dùng hoặc bị ngắt khi nhật ký phiên vẫn mở. "
-            "Giữa hai phiên, bạn tự sửa tài liệu trong Word, Excel hoặc Stata. "
-            "Phiên mới trên Codex hoặc Antigravity đọc thư mục dự án, phát hiện phiên chưa đóng "
-            "và phần bạn tự sửa, hỏi bạn xác nhận rồi lưu bản v3 giữ nguyên phần bạn sửa."
+            "Khi phiên 1 trên Claude đã dài, tốn nhiều token hoặc chạm hạn mức gói dùng, bạn chủ động "
+            "đóng phiên gọn gàng mà không cần tự viết prompt bàn giao. Quy tắc, tiến độ, quyết định và "
+            "nhật ký nằm ngay trong thư mục dự án. Mọi chỉnh sửa bạn tự làm trên Word, Excel hay Stata "
+            "giữa hai phiên cũng được nhận diện. Phiên mới trên Codex hay Antigravity đọc thư mục, "
+            "nắm lại bối cảnh và quy trình, đề xuất bước tiếp theo rồi chờ bạn xác nhận."
         ),
-        "s1_tag": "PHIÊN 1 · CLAUDE",
-        "s1_head": "Hết lượt hoặc ngắt phiên",
-        "s1_body": "Hết hạn mức gói dùng hoặc\nchat dừng giữa chừng. Nhật\nký phiên vẫn ở trạng thái mở.",
-        "s1_body_narrow": "Hết hạn mức hoặc chat dừng giữa\nchừng. Nhật ký phiên vẫn mở.",
-        "s1_foot": "Status: open",
+        "s1_tag": "PHIÊN 1 | CLAUDE",
+        "s1_head": "Chủ động đóng phiên dài",
+        "s1_body": "Phiên dài tốn nhiều token\nhoặc hết hạn mức gói dùng.\nĐóng phiên gọn, không cần tự\nviết prompt bàn giao mỗi lần.",
+        "s1_body_narrow": "Phiên dài tốn token hoặc hết hạn mức.\nĐóng gọn, không cần prompt bàn giao.",
+        "s1_foot": "Status: closed",
         "folder_tag": "THƯ MỤC DỰ ÁN CỦA BẠN",
-        "folder_head": "Trí nhớ nằm ngay tại thư mục",
+        "folder_head": "Ngữ cảnh nằm gọn tại thư mục",
         "folder_items": [
             ("Quy tắc", "AGENTS.md"),
             ("Tiến độ", "STATUS.md"),
             ("Quyết định", "DECISIONS.md"),
             ("Nhật ký", "sessions/"),
         ],
-        "human_tag": "GIỮA HAI PHIÊN · KHÔNG MỞ AI",
-        "human_head": "Bạn tự sửa bằng Word hay Excel",
-        "human_foot": "Lưu trực tiếp vào thư mục dự án",
-        "s2_tag": "PHIÊN MỚI · CODEX / ANTIGRAVITY",
-        "s2_head": "Đọc hồ sơ & rà soát trước",
-        "s2_body": "Nhận ra phiên cũ chưa đóng\nvà tệp bạn vừa chỉnh sửa.",
-        "gate_tag": "BẠN XÁC NHẬN",
-        "gate_body": "Phiên cũ đã dừng chưa? Đồng ý\nđể giữ phần bạn sửa ở bản v3.",
-        "s2_foot": "Giữ phần sửa · lưu v3",
-        "why_head": "Vì sao không mất mạch?",
-        "why_body": "Khung chat đóng, đổi công cụ AI.\nThư mục dự án vẫn giữ đủ quy\ntắc, tiến độ và quyết định cũ.",
-        "lbl_writes": "GHI",
+        "human_tag": "GIỮA HAI PHIÊN | KHÔNG MỞ AI",
+        "human_head": "Khi bạn tự sửa tài liệu ngoài AI",
+        "human_foot": "Sửa trên Word, Excel hay Stata đều rõ",
+        "s2_tag": "PHIÊN MỚI | CODEX / ANTIGRAVITY",
+        "s2_head": "Nắm bối cảnh & quy trình",
+        "s2_body": "Đọc quy tắc, tệp quan trọng,\ntiến độ hiện tại và soát tệp\nbạn tự sửa trước khi làm tiếp.",
+        "gate_tag": "SẴN SÀNG LÀM TIẾP",
+        "gate_body": "Tóm tắt công việc đang tới đâu,\nđề xuất bước tiếp theo và chờ\nbạn xác nhận trước khi sửa.",
+        "s2_foot": "Đủ ngữ cảnh | Đúng quy trình",
+        "why_head": "Khỏi viết prompt bàn giao",
+        "why_body": "Đổi phiên chat hay đổi công cụ AI\nbất cứ lúc nào mà không phải kể\nlại cấu trúc và tiến độ từ đầu.",
+        "lbl_writes": "CẬP NHẬT",
         "lbl_save": "BẠN LƯU",
         "lbl_reads": "ĐỌC",
     },
@@ -126,66 +128,68 @@ STORY_COPY = {
 SESSION_COPY = {
     "en": {
         "title": "How a project runs across sessions",
-        "subtitle": "Set up once  ·  Chat normally every day  ·  Check anytime",
+        "subtitle": "Set up once | Chat normally every day | Check anytime",
         "desc": (
             "Run project-logbook setup once to agree on folders and rules. Every day, chat normally "
-            "without invoking the skill: agents open and check for outside edits or cut-off chats, "
-            "log work before editing, and close with updated next steps so the next chat in Claude, "
-            "Codex, or Antigravity resumes cleanly. Run project-logbook check anytime to audit or upgrade rules."
+            "without invoking the skill: agents open and recover context while checking for outside edits "
+            "or unfinished sessions, log work before editing, and close cleanly with updated next steps "
+            "so the next chat in Claude, Codex, or Antigravity resumes right away. Run project-logbook "
+            "check anytime to audit or upgrade rules."
         ),
-        "setup_tag": "ONCE  ·  START PROJECT",
+        "setup_tag": "ONCE | START PROJECT",
         "setup_cmd": "project-logbook setup",
         "setup_body": "Asks up to 2 short rounds.\nProposes folders & rules.\nWaits for your yes first.",
-        "setup_body_narrow": "≤2 short question rounds. Proposes folders &\nrules, and waits for your approval first.",
-        "check_tag": "ANYTIME  ·  AUDIT / UPGRADE",
+        "setup_body_narrow": "Up to 2 short question rounds. Proposes folders\nand rules, then waits for your approval.",
+        "check_tag": "ANYTIME | AUDIT / UPGRADE",
         "check_cmd": "project-logbook check",
         "check_body": "Finds contradictions, stale\ntasks, or rule updates.\nAsks before any repair.",
         "check_body_narrow": "Spots contradictions, stale tasks, or rule\nupdates, and asks before any repair.",
-        "zone_tag": "EVERYDAY WORK  —  JUST CHAT NORMALLY (NO SKILL COMMAND NEEDED)",
-        "zone_tag_narrow": "EVERYDAY WORK  —  CHAT NORMALLY",
-        "entry_pill": "Outside edits  /  cut-off chat",
+        "zone_tag": "EVERYDAY WORK - JUST CHAT NORMALLY (NO SKILL COMMAND NEEDED)",
+        "zone_tag_narrow": "EVERYDAY WORK - CHAT NORMALLY",
+        "entry_pill": "Outside edits / unfinished chat",
         "steps": [
-            ("01", "Open & check", "Read rules, status &\ndecisions. Spot manual\nedits & open notes.\nAsk if unclear."),
+            ("01", "Open & check", "Read rules, status, and\ndecisions. Spot manual\nedits or open notes.\nConfirm before acting."),
             ("02", "Work & log", "Start a session note\nbefore editing. Keep\nearlier draft versions\nuntouched."),
-            ("03", "Close & hand off", "Mark note closed.\nUpdate next step.\nReport what stays\nunchecked."),
+            ("03", "Close & hand off", "Close when done or\nwhen chat gets long.\nUpdate next step and\nunchecked items."),
         ],
         "steps_narrow": [
-            ("01", "Open & check", "Read rules, status & decisions. Spot manual\nedits & open notes; ask if unclear."),
+            ("01", "Open & check", "Read rules, status, and decisions. Spot manual\nedits or open notes; confirm before acting."),
             ("02", "Work & log", "Start a session note before editing. Keep\nearlier draft versions untouched."),
-            ("03", "Close & hand off", "Mark note closed, update the next step,\nand report what remains unchecked."),
+            ("03", "Close & hand off", "Close when done or when chat gets long.\nUpdate next step and unchecked items."),
         ],
         "loop_label": "NEXT CHAT (CLAUDE, CODEX, OR ANTIGRAVITY) STARTS HERE",
         "loop_narrow": "Next chat (same or other app) restarts at 01",
     },
     "vi": {
         "title": "Cách một dự án vận hành qua nhiều phiên",
-        "subtitle": "Thiết lập 1 lần  ·  Chat tự nhiên hằng ngày  ·  Rà soát bất cứ lúc nào",
+        "subtitle": "Thiết lập 1 lần | Chat tự nhiên hằng ngày | Rà soát bất cứ lúc nào",
         "desc": (
             "Chạy project-logbook setup một lần để chốt thư mục và quy tắc. Hằng ngày, bạn chỉ cần "
-            "trao đổi bình thường mà không cần gọi skill: AI tự mở và rà soát tệp bạn tự sửa hoặc phiên bị ngắt, "
-            "ghi nhật ký trước khi chỉnh sửa, rồi đóng phiên và cập nhật bước tiếp theo để phiên sau trên "
-            "Claude, Codex hay Antigravity tiếp nối ngay. Dùng project-logbook check bất cứ khi nào cần rà soát."
+            "trao đổi bình thường mà không cần gọi skill: AI tự đọc hồ sơ để nắm lại ngữ cảnh, kiểm tra "
+            "tệp bạn tự sửa hoặc phiên chưa đóng, ghi nhật ký trước khi sửa tệp, rồi đóng phiên gọn gàng "
+            "để phiên sau trên Claude, Codex hay Antigravity tiếp nối ngay. Dùng project-logbook check "
+            "bất cứ khi nào cần rà soát hoặc cập nhật quy tắc."
         ),
-        "setup_tag": "MỘT LẦN  ·  KHỞI TẠO",
+        "setup_tag": "MỘT LẦN | KHỞI TẠO",
         "setup_cmd": "project-logbook setup",
         "setup_body": "Hỏi tối đa 2 lượt ngắn.\nĐề xuất thư mục & quy tắc.\nChỉ tạo tệp khi bạn đồng ý.",
-        "setup_body_narrow": "Hỏi tối đa 2 lượt ngắn. Đề xuất thư mục &\nquy tắc, chỉ tạo tệp khi bạn đồng ý.",
-        "check_tag": "BẤT CỨ LÚC NÀO  ·  RÀ SOÁT",
+        "setup_body_narrow": "Hỏi tối đa 2 lượt ngắn. Đề xuất thư mục và\nquy tắc, chỉ tạo tệp khi bạn đồng ý.",
+        "check_tag": "BẤT CỨ LÚC NÀO | RÀ SOÁT",
         "check_cmd": "project-logbook check",
         "check_body": "Tìm điểm vênh, việc cũ còn\ntồn hoặc bản cập nhật mới.\nHỏi ý kiến bạn trước khi sửa.",
         "check_body_narrow": "Tìm điểm vênh, việc cũ còn tồn hoặc bản\ncập nhật quy tắc; luôn hỏi trước khi sửa.",
-        "zone_tag": "LÀM VIỆC HẰNG NGÀY  —  CHAT BÌNH THƯỜNG (KHÔNG CẦN GỌI SKILL)",
-        "zone_tag_narrow": "LÀM VIỆC HẰNG NGÀY  —  CHAT TỰ NHIÊN",
-        "entry_pill": "Tệp bạn tự sửa  /  phiên bị ngắt",
+        "zone_tag": "LÀM VIỆC HẰNG NGÀY - CHAT BÌNH THƯỜNG (KHÔNG CẦN GỌI SKILL)",
+        "zone_tag_narrow": "LÀM VIỆC HẰNG NGÀY - CHAT TỰ NHIÊN",
+        "entry_pill": "Tệp bạn tự sửa / phiên chưa đóng",
         "steps": [
-            ("01", "Mở & rà soát", "Đọc quy tắc, tiến độ &\nquyết định. Kiểm tra tệp\ntự sửa & phiên còn mở.\nHỏi lại nếu chưa rõ."),
+            ("01", "Mở & nắm bối cảnh", "Đọc quy tắc, tiến độ &\nquyết định. Soát tệp tự\nsửa & phiên còn mở.\nXác nhận trước khi làm."),
             ("02", "Làm & ghi chép", "Mở nhật ký phiên trước\nkhi sửa tệp. Lưu bản\nthảo mới, không ghi đè\nbản cũ."),
-            ("03", "Đóng & bàn giao", "Đóng nhật ký phiên.\nCập nhật bước tiếp theo.\nNêu rõ những phần\nchưa kiểm tra."),
+            ("03", "Đóng & bàn giao", "Đóng phiên khi xong\nhoặc khi chat đã dài.\nCập nhật bước tiếp &\nphần chưa kiểm tra."),
         ],
         "steps_narrow": [
-            ("01", "Mở & rà soát", "Đọc quy tắc, tiến độ & quyết định. Kiểm tra\ntệp tự sửa & phiên mở; hỏi lại nếu chưa rõ."),
+            ("01", "Mở & nắm bối cảnh", "Đọc quy tắc, tiến độ & quyết định. Soát tệp\ntự sửa & phiên mở; xác nhận trước khi làm."),
             ("02", "Làm & ghi chép", "Mở nhật ký phiên trước khi sửa tệp. Lưu\nbản thảo mới, không ghi đè bản cũ."),
-            ("03", "Đóng & bàn giao", "Đóng nhật ký phiên, cập nhật bước tiếp theo\nvà nêu rõ những phần chưa kiểm tra."),
+            ("03", "Đóng & bàn giao", "Đóng phiên khi xong hoặc khi chat đã dài.\nCập nhật bước tiếp và phần chưa kiểm tra."),
         ],
         "loop_label": "PHIÊN MỚI (CLAUDE, CODEX HOẶC ANTIGRAVITY) BẮT ĐẦU TẠI ĐÂY",
         "loop_narrow": "Phiên mới (cùng hoặc khác app AI) quay lại bước 01",
@@ -298,15 +302,15 @@ class Drawing:
             self.shapes.append(("text", (x, y), line, size, fill, bold))
             y += size + line_gap
 
-    def icon_chat_pause(self, x, y, color="soft"):
+    def icon_chat_close(self, x, y, color="soft"):
         c = self.colors[color]
         self.raw(
             f'<g aria-hidden="true" transform="translate({x},{y})" fill="none" stroke="{c}" '
             f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
             f'<rect x="0" y="0" width="22" height="16" rx="4"/>'
             f'<path d="M 6 16 L 4 21 L 11 16"/>'
-            f'<line x1="9" y1="5" x2="9" y2="11"/>'
-            f'<line x1="13" y1="5" x2="13" y2="11"/>'
+            f'<line x1="5" y1="6" x2="17" y2="6"/>'
+            f'<line x1="5" y1="10.5" x2="13" y2="10.5"/>'
             f"</g>"
         )
 
@@ -367,7 +371,7 @@ class Drawing:
 def story_wide(language, theme):
     c = STORY_COPY[language]
     slug = f"story-{language}-wide-{theme}"
-    d = Drawing(960, 432, theme, slug, c["title"], c["desc"])
+    d = Drawing(960, 444, theme, slug, c["title"], c["desc"])
 
     # Header
     d.text(16, 34, c["title"], 23, bold=True)
@@ -375,31 +379,31 @@ def story_wide(language, theme):
     d.line(16, 52, 944, 52, color="rule")
 
     # Orthogonal connectors drawn BEFORE boxes
-    d.path("M 272 172 L 340 172", color="connector", arrow_end=True)
-    d.masked_label(306, 152, c["lbl_writes"], color="soft")
+    d.path("M 272 178 L 340 178", color="connector", arrow_end=True)
+    d.masked_label(306, 158, c["lbl_writes"], color="soft")
 
-    d.path("M 480 316 L 480 284", color="connector", arrow_end=True)
-    d.masked_label(530, 300, c["lbl_save"], color="soft")
+    d.path("M 480 328 L 480 292", color="connector", arrow_end=True)
+    d.masked_label(530, 310, c["lbl_save"], color="soft")
 
-    d.path("M 616 172 L 684 172", color="accent", stroke_width=2, arrow_end=True)
-    d.masked_label(650, 152, c["lbl_reads"], color="accent")
+    d.path("M 616 178 L 684 178", color="accent", stroke_width=2, arrow_end=True)
+    d.masked_label(650, 158, c["lbl_reads"], color="accent")
 
     # Node 1: Session 1 (Left)
-    d.box(16, 80, 256, 188, "surface", radius=8, edge="edge")
+    d.box(16, 80, 256, 208, "surface", radius=8, edge="edge")
     d.text(32, 106, c["s1_tag"], 11, color="soft", bold=True, mono=True)
-    d.icon_chat_pause(234, 92, color="soft")
+    d.icon_chat_close(234, 92, color="soft")
     d.text(32, 134, c["s1_head"], 16, bold=True)
-    d.text(32, 160, c["s1_body"], 14, color="muted", line_gap=6)
-    d.box(32, 230, 114, 24, "card", radius=4, edge="edge")
-    d.text(42, 246, c["s1_foot"], 12, color="muted", bold=True, mono=True)
+    d.text(32, 160, c["s1_body"], 13.5, color="muted", line_gap=6)
+    d.box(32, 248, 126, 24, "card", radius=4, edge="edge")
+    d.text(42, 264, c["s1_foot"], 12, color="muted", bold=True, mono=True)
 
-    # Editorial callout beneath Session 1 (balances composition without adding a node box)
-    d.line(20, 316, 20, 408, color="accent", stroke_width=3)
-    d.text(34, 332, c["why_head"], 14, bold=True)
-    d.text(34, 354, c["why_body"], 13, color="muted", line_gap=6)
+    # Editorial callout beneath Session 1
+    d.line(20, 328, 20, 420, color="accent", stroke_width=3)
+    d.text(34, 344, c["why_head"], 14, bold=True)
+    d.text(34, 366, c["why_body"], 13, color="muted", line_gap=6)
 
     # Node 2 (FOCAL): Your Project Folder (Center)
-    d.folder_card(344, 72, 272, 208, tab_w=120, tab_h=14, fill="focal_bg", edge="accent")
+    d.folder_card(344, 72, 272, 216, tab_w=120, tab_h=14, fill="focal_bg", edge="accent")
     d.icon_folder(360, 96, color="accent")
     d.text(390, 110, c["folder_tag"], 11, color="accent", bold=True, mono=True)
     d.text(360, 138, c["folder_head"], 16, bold=True)
@@ -408,35 +412,35 @@ def story_wide(language, theme):
     for idx, (label, fname) in enumerate(c["folder_items"]):
         col, row = idx % 2, idx // 2
         fx = 360 + col * 124
-        fy = 154 + row * 56
-        d.box(fx, fy, 116, 46, "card", radius=6, edge="edge")
-        d.text(fx + 10, fy + 20, label, 13, bold=True)
-        d.text(fx + 10, fy + 38, fname, 11, color="soft", mono=True)
+        fy = 156 + row * 58
+        d.box(fx, fy, 116, 48, "card", radius=6, edge="edge")
+        d.text(fx + 10, fy + 21, label, 13, bold=True)
+        d.text(fx + 10, fy + 39, fname, 11, color="soft", mono=True)
 
-    # Node 3: Between Chats — Human Edit (Bottom Center, dashed)
-    d.box(316, 316, 328, 96, "card", radius=8, edge="edge", stroke_width=1.25, dash="5,4")
-    d.icon_doc_edit(332, 344, color="muted")
-    d.text(368, 340, c["human_tag"], 11, color="soft", bold=True, mono=True)
-    d.text(368, 366, c["human_head"], 15, bold=True)
-    d.text(368, 390, c["human_foot"], 13, color="muted")
+    # Node 3: Between Chats - Optional Human Edit (Bottom Center, dashed)
+    d.box(316, 328, 328, 96, "card", radius=8, edge="edge", stroke_width=1.25, dash="5,4")
+    d.icon_doc_edit(332, 356, color="muted")
+    d.text(368, 352, c["human_tag"], 11, color="soft", bold=True, mono=True)
+    d.text(368, 378, c["human_head"], 15, bold=True)
+    d.text(368, 402, c["human_foot"], 12.5, color="muted")
 
-    # Node 4: Fresh Session 2 + Human Decision Gate (Right)
-    d.box(688, 80, 256, 332, "surface", radius=8, edge="edge")
+    # Node 4: Fresh Session 2 + Ready to Continue (Right)
+    d.box(688, 80, 256, 344, "surface", radius=8, edge="edge")
     d.text(704, 105, c["s2_tag"], 10, color="soft", bold=True, mono=True)
     d.icon_check_chat(906, 92, color="accent")
-    d.text(704, 134, c["s2_head"], 16, bold=True)
-    d.text(704, 160, c["s2_body"], 14, color="muted", line_gap=6)
+    d.text(704, 134, c["s2_head"], 15.5, bold=True)
+    d.text(704, 160, c["s2_body"], 13.5, color="muted", line_gap=6)
 
-    # Embedded Focal Decision Gate
-    d.box(704, 212, 224, 128, "focal_bg", radius=6, edge="accent", stroke_width=1.5)
-    d.text(718, 236, c["gate_tag"], 11, color="accent", bold=True, mono=True)
-    d.text(718, 264, c["gate_body"], 14, color="ink", line_gap=6)
-    d.box(718, 304, 196, 24, "ok_bg", radius=4, edge="ok_edge")
-    d.text(728, 320, "✓ " + c["s2_foot"], 12, color="ok", bold=True, mono=True)
+    # Embedded Focal Ready-to-Continue Gate
+    d.box(704, 232, 224, 140, "focal_bg", radius=6, edge="accent", stroke_width=1.5)
+    d.text(718, 254, c["gate_tag"], 11, color="accent", bold=True, mono=True)
+    d.text(718, 278, c["gate_body"], 13, color="ink", line_gap=6)
+    d.box(718, 336, 196, 24, "ok_bg", radius=4, edge="ok_edge")
+    d.text(726, 352, "✓ " + c["s2_foot"], 10.5, color="ok", bold=True, mono=True)
 
     # Subtle bottom pointer inside right card
-    d.text(704, 372, "report_v1.docx → v2 → v3", 12, color="soft", mono=True)
-    d.text(704, 394, "00_admin/STATUS.md", 12, color="soft", mono=True)
+    d.text(704, 396, "AGENTS.md -> STATUS.md", 11.5, color="soft", mono=True)
+    d.text(704, 414, "DECISIONS.md -> sessions/", 11.5, color="soft", mono=True)
 
     return d
 
@@ -444,16 +448,16 @@ def story_wide(language, theme):
 def story_narrow(language, theme):
     c = STORY_COPY[language]
     slug = f"story-{language}-narrow-{theme}"
-    d = Drawing(360, 736, theme, slug, c["title"], c["desc"])
+    d = Drawing(360, 748, theme, slug, c["title"], c["desc"])
 
     # Compact Header
     d.text(12, 28, c["title"], 16, bold=True)
-    d.text(12, 48, "Claude · Codex · Antigravity", 12, color="soft", mono=True)
+    d.text(12, 48, "Claude | Codex | Antigravity", 12, color="soft", mono=True)
     d.line(12, 60, 348, 60, color="rule")
 
     # Connectors (pure top-to-bottom flow, zero crossings)
     d.path("M 180 198 L 180 226", color="connector", arrow_end=True)
-    d.masked_label(232, 212, c["lbl_writes"], color="soft")
+    d.masked_label(236, 212, c["lbl_writes"], color="soft")
 
     d.path("M 180 314 L 180 342", color="connector", arrow_end=True)
     d.masked_label(236, 328, c["lbl_save"], color="soft")
@@ -464,17 +468,17 @@ def story_narrow(language, theme):
     # 1. Session 1
     d.box(12, 72, 336, 126, "surface", radius=8, edge="edge")
     d.text(26, 94, c["s1_tag"], 11, color="soft", bold=True, mono=True)
-    d.icon_chat_pause(312, 82, color="soft")
+    d.icon_chat_close(312, 82, color="soft")
     d.text(26, 118, c["s1_head"], 16, bold=True)
     d.text(26, 140, c["s1_body_narrow"], 13, color="muted", line_gap=5)
     d.text(26, 184, c["s1_foot"], 12, color="accent", bold=True, mono=True)
 
-    # 2. Between Chats (Human Edit)
+    # 2. Between Chats (Optional Human Edit)
     d.box(12, 230, 336, 84, "card", radius=8, edge="edge", stroke_width=1.25, dash="5,4")
     d.icon_doc_edit(26, 258, color="muted")
     d.text(62, 252, c["human_tag"], 10, color="soft", bold=True, mono=True)
     d.text(62, 276, c["human_head"], 14, bold=True)
-    d.text(62, 298, c["human_foot"], 13, color="muted")
+    d.text(62, 298, c["human_foot"], 12, color="muted")
 
     # 3. Focal: Your Project Folder
     d.folder_card(12, 342, 336, 172, tab_w=132, tab_h=12, fill="focal_bg", edge="accent")
@@ -489,15 +493,15 @@ def story_narrow(language, theme):
         d.text(fx + 10, fy + 18, label, 12, bold=True)
         d.text(fx + 10, fy + 34, fname, 10, color="soft", mono=True)
 
-    # 4. Fresh Session 2 + Decision Gate
-    d.box(12, 546, 336, 176, "surface", radius=8, edge="edge")
+    # 4. Fresh Session 2 + Ready Gate
+    d.box(12, 546, 336, 190, "surface", radius=8, edge="edge")
     d.text(26, 568, c["s2_tag"], 10, color="soft", bold=True, mono=True)
     d.icon_check_chat(312, 556, color="accent")
     d.text(26, 592, c["s2_head"], 16, bold=True)
-    d.box(26, 606, 308, 102, "focal_bg", radius=6, edge="accent", stroke_width=1.5)
+    d.box(26, 606, 308, 118, "focal_bg", radius=6, edge="accent", stroke_width=1.5)
     d.text(38, 626, c["gate_tag"], 11, color="accent", bold=True, mono=True)
     d.text(38, 648, c["gate_body"], 13, color="ink", line_gap=5)
-    d.text(38, 696, "✓ " + c["s2_foot"], 12, color="ok", bold=True, mono=True)
+    d.text(38, 712, "✓ " + c["s2_foot"], 11.5, color="ok", bold=True, mono=True)
 
     return d
 
@@ -517,16 +521,11 @@ def session_wide(language, theme):
     d.text(292, 98, c["zone_tag"], 11, color="accent", bold=True, mono=True)
 
     # Connectors drawn BEFORE inner cards
-    # setup -> Everyday Zone
     d.path("M 232 148 L 268 148", color="connector", arrow_end=True)
-    # check -> Everyday Zone (dashed)
     d.path("M 232 324 L 268 324", color="connector", dash="5,4", arrow_end=True)
-    # entry pill -> Step 1
     d.path("M 392 152 L 392 176", color="connector", dash="4,3", arrow_end=True)
-    # Step 1 -> Step 2 -> Step 3
     d.path("M 492 252 L 516 252", color="connector", arrow_end=True)
     d.path("M 716 252 L 740 252", color="connector", arrow_end=True)
-    # Return loop arrow: Step 3 bottom -> Step 1 bottom (unbroken rail with caption cleanly below)
     d.path(
         "M 832 324 L 832 350 Q 832 358 824 358 L 400 358 Q 392 358 392 350 L 392 328",
         color="accent",
@@ -547,7 +546,7 @@ def session_wide(language, theme):
     d.text(30, 306, c["check_cmd"], 13, color="ink", bold=True, mono=True)
     d.text(30, 332, c["check_body"], 13, color="muted", line_gap=6)
 
-    # Entry pill for outside edits / cut-off chats
+    # Entry pill for outside edits / unfinished chats
     d.box(292, 116, 200, 36, "card", radius=6, edge="edge", dash="4,3")
     d.text(392, 139, c["entry_pill"], 12, color="muted", bold=True, anchor="middle")
 
@@ -560,7 +559,7 @@ def session_wide(language, theme):
         d.box(x, 180, w, 144, "focal_bg" if focal else "card", radius=8,
               edge="accent" if focal else "edge", stroke_width=1.5 if focal else 1)
         d.text(x + 14, 206, num, 13, color="accent" if focal else "soft", bold=True, mono=True)
-        d.text(x + 42, 206, heading, 15, bold=True)
+        d.text(x + 42, 206, heading, 14.5, bold=True)
         d.text(x + 14, 234, body, 13, color="muted", line_gap=6)
 
     return d
@@ -633,7 +632,7 @@ def social():
     d.text(88, 332, "Close the chat. Keep the project.", 54, color="muted")
     d.box(88, 404, 1104, 168, "focal_bg", radius=16, edge="accent", stroke_width=2)
     d.text(124, 468, "Keep decisions, progress and rules in your folder", 40, bold=True)
-    d.text(124, 526, "across chats, manual edits, and Claude · Codex · Antigravity.", 34, color="muted")
+    d.text(124, 526, "across chats, manual edits, and Claude, Codex, or Antigravity.", 34, color="muted")
     return d
 
 
