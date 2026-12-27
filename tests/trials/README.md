@@ -79,3 +79,5 @@ gh release create <approved-tag> project-logbook.zip
 | 2026-12-27 | Asked to check a project with older rules, Codex ran the project's own copy of the check script and reported that nothing was out of date | The `check` command says which copy to run and why | `update` |
 | 2026-12-27 | Asked to check a project with older rules, Codex said that rules would change but not which ones; in another run it overlooked one of two | The answer is a table that quotes the project's rule beside the new one | `update` |
 | 2026-12-27 | During the setup, Codex read a Vietnamese note without UTF-8 and told the user that it looked damaged | The skill itself now also says how to read text files on Windows | `setup` |
+| 2026-12-27 | During the setup, Codex rewrote the rules in Spanish and lost some, among them that only the user makes decisions | Translate sentence by sentence, keep every rule and compare the draft with the template | `setup` |
+| 2026-12-27 | After the setup, the check reported folders as missing that are created with their first file | The check accepts a missing folder that `AGENTS.md` lists | `setup` |

@@ -10,6 +10,7 @@ Local Windows checks on 27 December 2026 with Python 3.14.8. The release and tes
 | Repeat after correcting the fixture | 40 tests, 39 passed and 1 skipped |
 | Expanded suite | 49 tests, 48 passed and 1 skipped. Windows did not allow the directory junction used for the linked-folder test. The file-link test passed. |
 | The same suite on GitHub | 49 tests on macOS, Linux and Windows with the current Python, and on Linux with Python 3.8. All four jobs passed. One test is skipped on 3.8. |
+| After the two setup fixes below | 50 tests, all passed on the Windows computer and in the same four GitHub jobs, with one test skipped on 3.8 |
 
 The expanded suite builds all nine invented trial cases without launching an agent. It checks an interrupted setup, Spanish text in a 503-note history, README links and command parity, and the 17 generated SVGs. A scripted rehearsal starts with records and a checker from the 1.1 tag, detects the older version, simulates approved edits and checks that earlier notes, decisions and report files survive. The test supplies the edits itself. The live trials below cover upgrades and setups carried out by an agent.
 
@@ -52,6 +53,22 @@ What the trials showed to improve:
 - **Planned folders.** Antigravity's `STATUS.md` named two folders that are created with their first file. The check reports such paths as missing. Claude got the same finding and reworded its line. Antigravity did not see it, because the check could not run there.
 - **Shortened rules.** SKILL.md asks for a translation of the whole template. Codex rewrote it instead, and some rules were lost: that only the user makes decisions, that a small correction also needs a note, that a note is never overwritten, and that a size limit is not raised. The setup was repeated at medium up to the draft. The same rules were missing, so the thinking level is not the cause. That draft also changed the pattern for note names to `YYYY-MM-DD_HHMM-topic.md`, and the check rejects such names. Claude and Antigravity kept these rules.
 - **Python in Antigravity.** Its sandbox could not start `python`, `py` or `python3`. In three cases it said so and checked by hand. In `upgrade` it found the full path of Python and ran the script.
+
+### Setup repeated after two fixes
+
+Two changes followed. SKILL.md now asks for a sentence-by-sentence translation, with every rule kept and the draft compared with the template. The check accepts a missing folder that `AGENTS.md` lists.
+
+The setup then ran once more in each app, with the same models, levels and project answers, up to a fresh agent's answers.
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| Rules of the template kept in the Spanish `AGENTS.md` | all | all | all |
+| Pattern for note names unchanged | yes | yes | yes |
+| Saved file equals the approved draft | yes | yes | yes |
+| Findings when we ran the check afterwards | none | none | none |
+| Fresh agent named project, limits, next step and sources, and changed nothing | yes | yes | yes |
+
+The status files of these three runs did not name a planned folder in the form that the check reads as a path. The second fix is therefore shown by a unit test, not by these runs. Antigravity again could not start Python and checked by hand.
 
 Limits: one run per case and app, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
 
