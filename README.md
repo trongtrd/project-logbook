@@ -63,40 +63,40 @@ Project Logbook is **one skill with two commands** (`setup` and `check`). You do
 | Stage | What you say | What happens |
 |---|---|---|
 | **Once, at the start** | `project-logbook setup` | The agent inspects your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before creating or changing files. |
-| **Opening a new chat** | *"Let's continue."* or your next task (no skill command) | Folder-based AI apps load `AGENTS.md` automatically. That file instructs the agent to run the check and read `STATUS.md`, `DECISIONS.md` and the latest session note before acting. Say *"Let's continue."* to review status and wait, or give a specific task to proceed within your limits. (If an app skips auto-loading, say *"Read AGENTS.md and let's continue."*) |
+| **Opening a new chat** | *"Let's continue the project."* or your next task (no skill command) | Folder-based AI apps load `AGENTS.md` automatically. That file instructs the agent to run the check and read `STATUS.md`, `DECISIONS.md` and the latest session note before acting. Say *"Let's continue the project."* to review status and wait, or give a specific task to proceed within your limits. (If an app skips auto-loading, say *"Read AGENTS.md and let's continue the project."*) |
 | **Closing a chat** | Nothing when done, or *"Close the session."* when stopping early | `AGENTS.md` instructs the agent to close its session note and rewrite `STATUS.md` automatically when your task finishes, and also whenever you say *"Close the session."* to wrap up a long chat. Because `STATUS.md` already lists the next step and files to read, you do not need to write a starter prompt for the next chat. |
 | **Anytime later** | `project-logbook check` | Reviews any project (even one started without this skill) for conflicting deadlines, completed tasks still listed as open, unapproved decisions or newer rule versions, then asks before making repairs. |
 
 ## How it looks in practice
 
-The two walkthroughs below are **invented examples** showing exact prompts across two connected chat sessions so you can see how the skill and folder records work together. For a recorded agent session with downloadable drafts (`v1`-`v3`) and the full transcript, see the [library survey example](examples).
+The two walkthroughs below are **invented examples** showing exact prompts and what the AI does in response, so you can see how a project starts with `setup` and carries smoothly across later chat sessions. For a recorded agent session with downloadable drafts (`v1`-`v3`) and the full transcript, see the [library survey example](examples).
 
 ### Example 1: Multi-stage survey and data analysis (collection to publication)
 
 A six-month provincial survey moves from questionnaire design and raw data collection to cleaning, index construction and final publication.
 
-- **Session 1 (Setting up and completing the first analysis stage):**
-  - **Opening prompt:** `project-logbook setup`
-    The agent inspects the folder, asks two short rounds of questions and waits for your approval before creating `AGENTS.md`, `STATUS.md`, `DECISIONS.md` and `00_admin/`. You approve keeping raw survey files in `02_data_raw` read-only. You then work together to clean the test dataset and settle the sample weighting rule.
-  - **Closing prompt (when the chat grows long):** *"We have finalized the weighting rule and finished cleaning the test file. This chat is getting long, so please close the session."*
-    The agent records the approved weighting rule in `DECISIONS.md`, updates `STATUS.md` with the current cleaned file and next step (calculating index scores), closes the session note and runs `check.py`.
+- **Session 1 (Project kickoff and first analysis stage):**
+  - **Opening prompt:** *"Use `project-logbook setup` to set up the folder structure and working rules for this project."*
+  - **What the AI does:** Inspects the folder, asks two short rounds of questions and waits for your approval before creating `AGENTS.md`, `STATUS.md`, `DECISIONS.md` and `00_admin/`. You approve keeping raw survey files in `02_data_raw` read-only. You then work together to clean the test dataset and settle the sample weighting rule.
+  - **Closing prompt (when the chat grows long):** *"Close the session."*
+  - **What the AI does:** Records the approved weighting rule in `DECISIONS.md`, updates `STATUS.md` with the current cleaned file and next step (calculating index scores), marks the session note `closed` and runs `check.py` so the next chat can take over smoothly.
 - **Session 2 (Picking up days later, or in a different AI app after hitting a usage limit):**
-  - **Opening prompt:** *"Let's continue."* (Or *"Read AGENTS.md and let's continue."* if the app does not load `AGENTS.md` automatically.)
-    The fresh agent reads the folder records, confirms the weighting rule and read-only limit on `02_data_raw`, flags any spreadsheet you edited yourself between sessions and proposes starting the index calculation while waiting for your confirmation.
-  - **Closing prompt:** When the index tables finish, the agent closes its note and updates `STATUS.md` automatically to point to drafting the findings chapter (or you say *"Close the session."* whenever you want to pause early).
+  - **Opening prompt:** *"Let's continue the project."* (Or *"Read AGENTS.md and let's continue the project."* if the app does not load `AGENTS.md` automatically.)
+  - **What the AI does:** Reads the folder records, confirms the weighting rule and read-only limit on `02_data_raw`, flags any spreadsheet you edited yourself between sessions and proposes starting the index calculation while waiting for your confirmation.
+  - **Closing prompt:** None required once the index tables are finished (the agent closes its note and updates `STATUS.md` automatically to point to drafting the findings chapter), or simply *"Close the session."* if you stop early.
 
-### Example 2: Multi-chapter industry report (research, drafting and review)
+### Example 2: Multi-chapter industry report (from concept note to final review)
 
-A two-month sector report combines background desk research, interviews, multi-chapter drafting, consistent terminology and multiple review rounds.
+A two-month sector report starts from a concept note and implementation plan, then moves through background research, multi-chapter drafting and editorial review.
 
-- **Session 1 (Drafting Chapter 2 and pausing cleanly mid-chapter):**
-  - **Opening prompt:** *"Draft Chapter 2 on market trends using our approved outline, keeping our publication cutoff date and terminology rules."*
-    The agent reads `AGENTS.md`, `STATUS.md` and `DECISIONS.md`, opens a new session note before editing, follows the stored cutoff date and terminology choices and saves Chapter 2 as a new draft file without overwriting earlier versions.
-  - **Closing prompt (stopping before finishing the whole chapter):** *"Let's stop after section 2.2 and close the session."*
-    The agent saves section 2.2, lists unverified figures under `Not checked` in the session note, rewrites `STATUS.md` so section 2.3 is the next step and sets the note to `closed`.
-- **Session 2 (Returning after editing section 2.1 yourself in Word):**
+- **Session 1 (Project kickoff: concept note and implementation plan):**
+  - **Opening prompt:** *"Use `project-logbook setup` to set up the folder structure and working rules for this report project."*
+  - **What the AI does:** Proposes folders for sources, templates, drafts and reviews, then writes `AGENTS.md`, `STATUS.md` and `DECISIONS.md` only after your approval. Together you finalize the concept note, implementation plan, publication cutoff date and terminology rules.
+  - **Closing prompt:** *"Close the session."*
+  - **What the AI does:** Saves the agreed cutoff date and terminology rules in `DECISIONS.md`, lists the approved outline and next drafting step in `STATUS.md`, notes any items still pending under `Not checked` and closes the session note.
+- **Later session (for example Session 5, returning after editing section 2.1 yourself in Word):**
   - **Opening prompt:** *"Finish section 2.3 of Chapter 2."*
-    The fresh agent runs `check.py`, spots that you saved changes to the Chapter 2 draft after Session 1 closed, keeps your manual edits in a new draft version, writes section 2.3 under the same cutoff and terminology rules and closes its session note automatically once done.
+  - **What the AI does:** Runs `check.py`, spots that you saved edits to the Chapter 2 draft between sessions, keeps your manual edits in a new draft version without overwriting earlier files, writes section 2.3 under the stored cutoff and terminology rules and closes its session note automatically once done.
 
 ## Install and try
 

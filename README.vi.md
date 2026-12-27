@@ -63,40 +63,40 @@ Project Logbook là **một skill gồm hai lệnh** (`setup` và `check`). Tron
 | Giai đoạn | Bạn cần nhắn gì | Điều gì sẽ diễn ra |
 |---|---|---|
 | **Một lần lúc bắt đầu** | `project-logbook setup` | AI xem qua thư mục hiện có, hỏi tối đa hai lượt ngắn rồi đề xuất cấu trúc thư mục và bộ quy tắc. AI chỉ tạo hoặc sửa tệp sau khi bạn đồng ý. |
-| **Khi mở phiên chat mới** | *"Làm tiếp nhé."* hoặc giao việc cụ thể (không cần gọi skill) | Các ứng dụng AI đọc thư mục sẽ tự nạp `AGENTS.md`. Tệp này chỉ dẫn AI chạy kiểm tra rồi đọc `STATUS.md`, `DECISIONS.md` và nhật ký gần nhất trước khi làm gì. Nhắn *"Làm tiếp nhé."* nếu muốn AI tóm tắt tiến độ và chờ bạn chốt; giao việc cụ thể nếu muốn AI bắt tay làm trong phạm vi cho phép. (Nếu ứng dụng nào không tự nạp, bạn chỉ cần nhắn *"Đọc AGENTS.md rồi làm tiếp nhé."*) |
-| **Khi kết thúc phiên** | Không cần làm gì nếu đã xong việc, hoặc nhắn *"Đóng phiên."* khi muốn dừng sớm | `AGENTS.md` quy định AI tự đóng nhật ký phiên và viết lại `STATUS.md` khi hoàn thành công việc bạn giao, đồng thời làm tương tự khi bạn nhắn *"Đóng phiên."* vì cuộc trò chuyện đã dài. Do `STATUS.md` đã ghi rõ bước tiếp theo và danh sách tệp cần đọc, bạn không cần soạn prompt mở đầu cho phiên sau nữa. |
+| **Khi mở phiên chat mới** | *"Hãy tiếp tục dự án."* hoặc giao việc cụ thể (không cần gọi skill) | Các ứng dụng AI đọc thư mục sẽ tự nạp `AGENTS.md`. Tệp này chỉ dẫn AI chạy kiểm tra rồi đọc `STATUS.md`, `DECISIONS.md` và nhật ký gần nhất trước khi làm gì. Nhắn *"Hãy tiếp tục dự án."* nếu muốn AI tóm tắt tiến độ và chờ bạn chốt; giao việc cụ thể nếu muốn AI bắt tay làm trong phạm vi cho phép. (Nếu ứng dụng nào không tự nạp, bạn chỉ cần nhắn *"Đọc AGENTS.md rồi hãy tiếp tục dự án."*) |
+| **Khi kết thúc phiên** | Không cần làm gì nếu đã xong việc, hoặc nhắn *"Hãy đóng phiên."* khi muốn dừng sớm | `AGENTS.md` quy định AI tự đóng nhật ký phiên và viết lại `STATUS.md` khi hoàn thành công việc bạn giao, đồng thời làm tương tự khi bạn nhắn *"Hãy đóng phiên."* vì cuộc trò chuyện đã dài. Do `STATUS.md` đã ghi rõ bước tiếp theo và danh sách tệp cần đọc, bạn không cần soạn prompt mở đầu cho phiên sau nữa. |
 | **Bất cứ lúc nào cần rà soát** | `project-logbook check` | Soát lại toàn bộ dự án (kể cả dự án không thiết lập bằng skill này) để phát hiện mốc thời hạn vênh nhau, đầu việc đã xong nhưng chưa gạch, quyết định AI tự đặt ra hoặc quy tắc đã cũ, rồi hỏi bạn trước khi sửa. |
 
 ## Hình dung trong công việc thực tế
 
-Hai tình huống dưới đây là **ví dụ giả định** có kèm câu lệnh (prompt) cụ thể cho hai phiên chat nối tiếp nhau, giúp bạn hình dung rõ cách dùng skill trong thực tế. Nếu muốn xem một phiên AI chạy thật kèm đủ ba bản thảo `v1`-`v3` tải về được và toàn bộ đoạn hội thoại gốc, mời bạn xem [ví dụ khảo sát thư viện](examples).
+Hai tình huống dưới đây là **ví dụ giả định** tách bạch rõ câu prompt bạn gửi và phần AI xử lý, giúp bạn hình dung cách một dự án bắt đầu bằng lệnh `setup` rồi tiếp nối mượt mà sang các phiên sau. Nếu muốn xem một phiên AI chạy thật kèm đủ ba bản thảo `v1`-`v3` tải về được và toàn bộ đoạn hội thoại gốc, mời bạn xem [ví dụ khảo sát thư viện](examples).
 
 ### Ví dụ 1: Dự án khảo sát và phân tích dữ liệu dài kỳ (từ thu thập dữ liệu đến công bố báo cáo)
 
 Một chương trình khảo sát cấp tỉnh kéo dài sáu tháng qua các khâu thiết kế bảng hỏi, thu thập dữ liệu thô, làm sạch số liệu, tính toán chỉ số và xuất bản báo cáo cuối cùng.
 
-- **Phiên 1 (Thiết lập dự án và hoàn tất khâu xử lý dữ liệu đầu tiên):**
-  - **Prompt mở đầu:** `project-logbook setup`
-    AI xem qua thư mục, hỏi hai lượt ngắn và chờ bạn duyệt trước khi tạo `AGENTS.md`, `STATUS.md`, `DECISIONS.md` cùng `00_admin/`. Bạn chốt quy định giữ nguyên dữ liệu gốc trong `02_data_raw` ở chế độ chỉ đọc. Sau đó bạn cùng AI làm sạch tệp dữ liệu thử và thống nhất quy tắc gán trọng số mẫu.
-  - **Prompt kết thúc (khi phiên chat đã dài):** *"Chúng ta đã chốt quy tắc gán trọng số và làm sạch xong tệp thử. Phiên chat này đã dài rồi, hãy đóng phiên giúp tôi."*
-    AI ghi quy tắc gán trọng số bạn vừa duyệt vào `DECISIONS.md`, cập nhật `STATUS.md` với tệp dữ liệu sạch hiện hành và bước tiếp theo (tính điểm chỉ số), đóng nhật ký phiên và chạy `check.py`.
+- **Phiên 1 (Khởi tạo dự án và hoàn tất khâu xử lý dữ liệu đầu tiên):**
+  - **Prompt mở đầu:** *"Dùng skill `project-logbook setup` để bắt đầu thiết lập cấu trúc thư mục và quy trình làm việc cho dự án này."*
+  - **AI xử lý:** Xem qua thư mục, hỏi hai lượt ngắn và chờ bạn duyệt trước khi tạo `AGENTS.md`, `STATUS.md`, `DECISIONS.md` cùng `00_admin/`. Bạn chốt quy định giữ nguyên dữ liệu gốc trong `02_data_raw` ở chế độ chỉ đọc. Sau đó bạn cùng AI làm sạch tệp dữ liệu thử và thống nhất quy tắc gán trọng số mẫu.
+  - **Prompt kết thúc (khi phiên chat đã dài):** *"Hãy đóng phiên."*
+  - **AI xử lý:** Tự ghi quy tắc gán trọng số bạn vừa duyệt vào `DECISIONS.md`, cập nhật `STATUS.md` với tệp dữ liệu sạch hiện hành và bước tiếp theo (tính điểm chỉ số), đánh dấu nhật ký phiên là `closed` rồi chạy `check.py` để phiên sau sẵn sàng tiếp quản.
 - **Phiên 2 (Mở lại vài ngày sau, hoặc chuyển sang công cụ AI khác khi hết hạn mức):**
-  - **Prompt mở đầu:** *"Làm tiếp nhé."* (Hoặc *"Đọc AGENTS.md rồi làm tiếp nhé."* nếu ứng dụng không tự nạp `AGENTS.md`.)
-    AI mới đọc bộ hồ sơ trong thư mục, xác nhận lại quy tắc trọng số cùng giới hạn không sửa `02_data_raw`, báo rõ nếu phát hiện bảng số liệu nào bạn vừa tự sửa giữa hai phiên rồi đề xuất bắt đầu khâu tính chỉ số và chờ bạn gật đầu.
-  - **Prompt kết thúc:** Khi tính xong bảng chỉ số, AI tự động đóng nhật ký phiên và cập nhật `STATUS.md` sang bước viết chương kết quả (hoặc bạn nhắn *"Đóng phiên."* bất cứ lúc nào muốn dừng sớm).
+  - **Prompt mở đầu:** *"Hãy tiếp tục dự án."* (Hoặc *"Đọc AGENTS.md rồi hãy tiếp tục dự án."* nếu ứng dụng không tự nạp `AGENTS.md`.)
+  - **AI xử lý:** Đọc bộ hồ sơ trong thư mục, xác nhận lại quy tắc trọng số cùng giới hạn không sửa `02_data_raw`, báo rõ nếu phát hiện bảng số liệu nào bạn vừa tự sửa giữa hai phiên rồi đề xuất bắt đầu khâu tính chỉ số và chờ bạn gật đầu.
+  - **Prompt kết thúc:** Không cần nhắn thêm khi bảng chỉ số đã xong (AI tự đóng nhật ký và cập nhật `STATUS.md` sang bước viết chương kết quả), hoặc chỉ cần nhắn *"Hãy đóng phiên."* nếu bạn muốn dừng sớm.
 
-### Ví dụ 2: Dự án viết báo cáo ngành hàng nhiều chương (nghiên cứu, chấp bút và rà soát)
+### Ví dụ 2: Dự án viết báo cáo ngành hàng nhiều chương (từ concept note đến rà soát cuối cùng)
 
-Một báo cáo ngành hàng kéo dài hai tháng gồm tổng hợp tài liệu nền, phỏng vấn chuyên gia, viết từng chương, giữ thống nhất thuật ngữ và sửa qua nhiều vòng biên tập.
+Một báo cáo ngành hàng kéo dài hai tháng bắt đầu từ xây dựng concept note và kế hoạch triển khai (implementation plan), rồi đi qua nghiên cứu nền, viết từng chương và rà soát biên tập.
 
-- **Phiên 1 (Viết Chương 2 và chủ động dừng gọn giữa chương):**
-  - **Prompt mở đầu:** *"Viết Chương 2 về xu hướng thị trường theo đề cương đã duyệt, giữ đúng mốc chốt số liệu và quy ước thuật ngữ của dự án."*
-    AI đọc `AGENTS.md`, `STATUS.md` và `DECISIONS.md`, mở nhật ký phiên mới trước khi sửa tệp, tuân thủ mốc thời gian cùng bộ thuật ngữ đã chốt và lưu Chương 2 thành bản thảo mới mà không ghi đè các bản cũ.
-  - **Prompt kết thúc (muốn dừng sớm vì phiên chat đã dài):** *"Dừng lại sau mục 2.2 và đóng phiên nhé."*
-    AI lưu phần mục 2.2 vừa viết, liệt kê các số liệu cần đối chiếu thêm vào mục `Not checked` trong nhật ký phiên, viết lại `STATUS.md` đặt mục 2.3 làm bước kế tiếp và chuyển nhật ký sang `closed`.
-- **Phiên 2 (Quay lại sau khi bạn tự sửa mục 2.1 trong Word):**
+- **Phiên 1 (Khởi tạo dự án: concept note và kế hoạch triển khai):**
+  - **Prompt mở đầu:** *"Dùng skill `project-logbook setup` để bắt đầu thiết lập cấu trúc thư mục và quy trình làm việc cho dự án báo cáo này."*
+  - **AI xử lý:** Đề xuất các thư mục cho tài liệu nguồn, mẫu trình bày, bản thảo và rà soát, rồi chỉ ghi `AGENTS.md`, `STATUS.md` và `DECISIONS.md` sau khi bạn đồng ý. Tiếp đó bạn cùng AI chốt concept note, kế hoạch triển khai, mốc thời gian chốt số liệu và quy ước thuật ngữ.
+  - **Prompt kết thúc:** *"Hãy đóng phiên."*
+  - **AI xử lý:** Lưu mốc chốt số liệu và quy ước thuật ngữ vào `DECISIONS.md`, cập nhật đề cương đã duyệt cùng bước tiếp theo vào `STATUS.md`, ghi các điểm cần kiểm tra thêm vào mục `Not checked` rồi đóng nhật ký phiên.
+- **Phiên về sau (ví dụ Phiên 5, quay lại sau khi bạn tự sửa mục 2.1 trong Word):**
   - **Prompt mở đầu:** *"Viết nốt mục 2.3 của Chương 2."*
-    AI mới chạy `check.py`, nhận ra bạn vừa tự lưu chỉnh sửa trên bản thảo Chương 2 sau khi Phiên 1 kết thúc, giữ nguyên phần bạn sửa trong một phiên bản bản thảo mới, viết tiếp mục 2.3 theo đúng mốc số liệu cùng thuật ngữ đã thống nhất và tự đóng nhật ký khi hoàn thành.
+  - **AI xử lý:** Chạy `check.py`, nhận ra bạn vừa tự lưu chỉnh sửa trên bản thảo Chương 2 giữa hai phiên, giữ nguyên phần bạn sửa trong một bản thảo mới mà không ghi đè tệp cũ, viết tiếp mục 2.3 theo đúng mốc số liệu cùng thuật ngữ đã chốt và tự đóng nhật ký khi hoàn thành.
 
 ## Cài đặt và dùng thử
 
