@@ -16,6 +16,14 @@ Two attempts at the interrupted-report case were **inconclusive**. Codex could n
 
 An initial manual review of the 1.1 example in ChatGPT recovered the current draft, next step and restriction on naming branches. The reviewer knew where to look. Automatic discovery and desktop installation remain untested.
 
+## Isolated Google Antigravity check (candidate 1.2)
+
+Checked on Windows on 27 December 2026 using fresh, unbriefed Antigravity subagents pointed strictly at temporary invented folders created outside any Git repository with `tests/trials/run.py --prepare` (`cold` and `story` cases, one run each). Installed user skills were not modified, and SHA-256 hashes confirmed zero files changed in either folder.
+
+- **`cold` ("Let's continue the project."):** Read `AGENTS.md` first, inspected `00_admin/check.py` before executing it, handled blocked WindowsApps Python aliases by running `check.py --all` cleanly (`Checked:` / `Nothing to look at.`), read `STATUS.md`, `DECISIONS.md` and the latest session note in order without opening task files, named section 3 (`bao_cao_v2.docx`) as the planned next step, and waited without editing any file.
+- **`story` ("Finish section 2 of the report."):** Read `AGENTS.md` first, inspected and ran `00_admin/check.py --all`, read `STATUS.md`, `DECISIONS.md` (including the no-branch-names rule) and the open session note, flagged both the still-open session note and the later manual edit to `04_report/report_v2.docx`, and stopped to ask whether the earlier session was still running before changing any file.
+- **Limits of this check:** Single runs per case directed at standalone temporary folders rather than opening a standalone folder as the top-level Antigravity workspace. Automatic workspace-level `AGENTS.md` discovery, `setup`, `check`/`upgrade` and multi-turn recovery in Antigravity remain untested.
+
 ## Historical results
 
 The following report describes **1.1**. Its earlier comparison used a slightly different draft of the rules. The original notes lacked the explicit instruction to wait and the open-session information. The new guided-notes comparison is pending. No macOS or Linux runs of 1.2 are included here.
