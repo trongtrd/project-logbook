@@ -4,9 +4,9 @@
 
 **Close the chat. Keep the project.**
 
-An add-on ("skill") for folder-based AI assistants, built with **Claude**, **ChatGPT Codex**, and **Google Antigravity** in mind, and readable by any AI app that works in your project folder. It keeps your rules, lasting decisions, current progress and session history in plain text files inside the folder, so a fresh chat can pick up a long paper, policy report or legal memo without losing context or overwriting work you did yourself.
+An add-on ("skill") for folder-based AI assistants, built with **Claude**, **ChatGPT Codex**, and **Google Antigravity** in mind, and readable by any AI app that works in your project folder. It keeps your rules, lasting decisions, current progress and session history in plain text files inside the folder, so a fresh chat can pick up a long research project, report or memo without losing context or forgetting your workflow.
 
-[Get started](#get-started) | [How it works](#how-it-works) | [Research examples](#how-it-looks-in-practice) | [Tiếng Việt](README.vi.md)
+[Install and try](#install-and-try) | [How it works](#how-it-works) | [Examples](#how-it-looks-in-practice) | [Tiếng Việt](README.vi.md)
 
 [![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![MIT licence](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
@@ -17,20 +17,20 @@ An add-on ("skill") for folder-based AI assistants, built with **Claude**, **Cha
   <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="docs/images/story-en-narrow-dark.svg">
   <source media="(max-width: 720px)" srcset="docs/images/story-en-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/story-en-wide-dark.svg">
-  <img src="docs/images/story-en-wide-light.svg" alt="When Session 1 in Claude grows long or reaches a usage limit, you close it cleanly without writing a manual handoff prompt. Rules, progress, decisions, and session logs stay in your project folder. Any edits you make directly in Word, Excel, or Stata between chats stay visible too. A fresh session in Codex or Antigravity reads the folder, recovers context and workflow, suggests the next step, and waits for your go-ahead.">
+  <img src="docs/images/story-en-wide-light.svg" alt="Your local or cloud project folder acts as a stable structural foundation across Session 1, Session 2, and Session 3. Each chat session reads AGENTS.md, STATUS.md, and DECISIONS.md at the start, follows project rules while working, and updates progress and session logs at the end so the next session resumes cleanly in the same or another AI app.">
 </picture>
 </p>
 
 ## Why long research projects lose momentum across AI chats
 
-Research papers, policy briefs and legal memos unfold over weeks, not inside a single chat window. Four frustrations come up again and again:
+Research papers, surveys and reports unfold over weeks across dozens of separate chat threads, not inside a single conversation. Four frustrations come up again and again:
 
 - 🔁 **Repetitive manual handoffs:** Long chats consume more tokens and slow down, so you proactively close them and end up writing the same "summarize our context, key files, progress, and next steps for a fresh chat" prompt over and over.
-- 🧭 **Context drift across sessions:** Every new chat remembers some details and forgets others, forcing you to repeat sample restrictions, legal cutoffs or folder conventions.
-- 🔀 **Usage limits forcing an AI switch:** When one subscription runs out of quota and you move from Claude to Codex or Google Antigravity mid-project, the new agent starts blind and you waste time re-teaching the whole project from scratch.
-- ✍️ **Manual edits and unfinished chats:** You revise a Word draft, update an Excel table or tweak a Stata script between chats (or a session cuts off halfway), and the next chat works from stale assumptions or overwrites your changes.
+- 🧭 **Context drift across sessions:** Every new chat remembers some details and forgets others, forcing you to repeat scope rules, methodology choices or folder conventions.
+- 🔀 **Usage limits forcing an AI switch:** When one subscription runs out of quota and you switch to another AI app mid-project, the new agent starts blind and you waste time re-teaching the whole project from scratch.
+- ✍️ **Manual edits and unfinished chats:** You edit a draft or spreadsheet directly between chats (or a session stops halfway), and the next chat works from stale assumptions or overwrites your changes.
 
-**Project Logbook puts project memory in your folder, not inside one chat.** One guided setup creates a few small plain-text records and a read-only check script. After that, you close and open sessions cleanly with zero handoff prompts, and any fresh agent that opens the folder follows the same reading order, recovers your context and rules, and checks for outside edits before continuing.
+**Project Logbook treats your project folder as the stable home of project memory.** One guided setup creates a few small plain-text records and a read-only check script. After that, the folder structure stays steady while details evolve session by session, and every fresh chat picks up from the same rules and current status.
 
 ## How it works
 
@@ -39,30 +39,29 @@ Research papers, policy briefs and legal memos unfold over weeks, not inside a s
   <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="docs/images/session-en-narrow-dark.svg">
   <source media="(max-width: 720px)" srcset="docs/images/session-en-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/session-en-wide-dark.svg">
-  <img src="docs/images/session-en-wide-light.svg" alt="Run project-logbook setup once to agree on folders and rules. Every day, chat normally without calling the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat in Claude, Codex or Antigravity resumes right away. Run project-logbook check anytime to audit or upgrade rules.">
+  <img src="docs/images/session-en-wide-light.svg" alt="Run project-logbook setup once to agree on folders and rules. Every day, chat normally without calling the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat resumes right away. Run project-logbook check anytime to audit or upgrade rules.">
 </picture>
 </p>
 
-Everyday work uses your normal prompts. You only need the skill's two commands when setting up or auditing a project:
+Project Logbook is **one skill with two commands** (`setup` and `check`). You do not need any skill command to open or close everyday chat sessions:
 
 | When | What you say | What happens |
 |---|---|---|
 | **Once, at the start** | `project-logbook setup` | Inspects your folder, asks up to two short rounds of questions and proposes folders and rules. Waits for your approval before creating or changing files. |
-| **Every day** | Just ask normally (no skill command) | The project's own `AGENTS.md` takes over. Say *"Let's continue"* and the agent summarizes progress, suggests the next step and waits. Give a specific task and it proceeds within your limits after resolving any open session or conflict. Say *"close the session"* when a chat gets long or you stop; it should also close records when a task finishes. |
+| **Starting a new chat** | *"Let's continue"* or your next task (no skill command) | Folder-based AI apps load `AGENTS.md` automatically. It tells the agent to run the check and read `STATUS.md`, `DECISIONS.md` and the latest session note before acting. Say *"Let's continue"* to review status and wait, or give a specific task to proceed within your limits. (If an app skips auto-loading, say *"Read AGENTS.md and let's continue."*) |
+| **Ending a chat** | Nothing when done, or *"close the session"* when stopping early | `AGENTS.md` instructs the agent to close its session note and rewrite `STATUS.md` automatically when your task finishes, and also whenever you say *"close the session"* to wrap up a long chat. Because `STATUS.md` already holds the next step and files to read, you do not need to write a starter prompt for the next chat. |
 | **Anytime later** | `project-logbook check` | Reviews any project (even one started without this skill) for conflicting deadlines, completed tasks still listed as open, unapproved decisions or newer rule versions, then asks before making repairs. |
 
 ## How it looks in practice
 
-The three vignettes below are **invented illustrative scenarios** (not live test runs) showing how folder records help in economics, public policy and law. For an actual recorded agent session showing recovery after an interrupted chat and a manual Word edit (with downloadable `v1`-`v3` drafts and full transcript), see the [library survey example](examples).
+The two scenarios below are **invented examples** illustrating how a shared project folder carries multi-week research across many sessions. For a recorded agent session with downloadable drafts (`v1`-`v3`) and the full transcript, see the [library survey example](examples).
 
-- **Economics - Empirical paper on minimum wages and employment**
-  You decided earlier to exclude firms with fewer than 5 employees and never modify raw files in `02_data_raw`. Between sessions, you drop a revised co-author dataset into the analysis folder and tighten two identification paragraphs in Word. After hitting your usage limit in one app, you open a fresh chat in another and ask: *"Update Table 2 and revise the Results section."* The new agent reads your lasting decision (keeping the >=5-employee sample), flags the newer dataset and Word file via save times, preserves your Word edits in a new draft version and notes what still needs your statistical check. *(Without records, a fresh chat could quietly include all firms or overwrite your edits.)*
-- **Public policy - Municipal healthcare subsidy brief**
-  Your records lock in the 2025 fiscal baseline and list one unresolved question in `STATUS.md`: whether migrant workers without local registration are covered under Scenario B. After a ministry meeting, you update the Excel cost table yourself. In a new chat, you ask: *"Draft the Executive Summary for tomorrow's briefing."* The agent spots your newly saved cost spreadsheet and the unresolved coverage question, flagging Scenario B for your decision instead of inventing a policy assumption. *(It tracks your changed files and open questions; it does not independently verify budget calculations.)*
-- **Law - Cross-border data-localization memo**
-  Your decisions restrict scope to financial-sector obligations enacted before 1 January 2026 and forbid citing draft bills as binding law. An earlier chat stopped mid-way through the Singapore section, and you later corrected two statutory citations in the Vietnam section in Word. In a fresh chat, you ask: *"Finish the Singapore comparison and add a summary table."* The agent spots the still-open session note and your later Word save, asks you to confirm the earlier chat stopped, preserves your corrected Vietnam citations in a new draft and keeps the January 2026 cutoff. *(It preserves your scope rules and manual edits; it does not verify legal citations on its own.)*
+- **Multi-stage survey and data analysis (from data collection to publication)**
+  A provincial survey project runs over six months through questionnaire design, raw data collection, data cleaning, index construction, drafting and final report publication. Early decisions (such as keeping files in `02_data_raw` read-only, weighting rules and excluded respondent groups) live in `AGENTS.md` and `DECISIONS.md`, while `STATUS.md` tracks the active dataset, analysis scripts and current chapter draft. When a chat grows long during analysis or you switch AI tools before drafting the findings, the next session reads the folder, follows the exact methodology rules, spots any spreadsheet or draft edits you made yourself, and resumes at the next planned stage without re-explaining the pipeline.
+- **Multi-chapter industry report (research, drafting and review cycles)**
+  A sector report combines background desk research, expert interviews, multi-chapter drafting, house style consistency and several editorial review rounds over two months. Instead of pasting long handoff prompts at the end of every session, you close each chat cleanly as chapters progress: `STATUS.md` lists which sections are drafted, under review or waiting on updated figures, and `DECISIONS.md` keeps agreed scope, terminology and publication cutoff dates in one place. Every fresh chat picks up the same structure and drafting rules, keeps older draft versions intact when revising, and flags any manual edits you made between sessions.
 
-## Get started
+## Install and try
 
 Use an AI app that can read and edit the **same project folder** across sessions. If you are trying Project Logbook for the first time, test it on a small invented folder first.
 
@@ -85,12 +84,12 @@ npx skills add trongtrd/project-logbook -g
 
 - **Google Antigravity or manual install (no terminal required):** Download [project-logbook.zip](https://github.com/trongtrd/project-logbook/releases/latest/download/project-logbook.zip) from the latest release, unzip it, and place the `project-logbook` folder (containing `SKILL.md`, without an extra nested folder) in your app's skills folder below. Note that the latest release ZIP can differ from an unreleased branch.
 
-| App | Skills folder or install method | Current evidence |
-|---|---|---|
-| **Claude Code**, Claude Desktop (Code tab) | `~/.claude/skills/` | CLI tested on Windows with 1.1 |
-| **Codex**, ChatGPT Desktop with Codex | `~/.agents/skills/` | CLI tested on Windows with 1.1; manual record review only in ChatGPT |
-| **[Google Antigravity](https://antigravity.google/docs/customization-discovery/)** | `~/.agents/skills/` or `~/.gemini/config/skills/` | Isolated 1.2 subagent checks (`cold` and `story`) on Windows; full workspace discovery and setup still untested |
-| Cowork, claude.ai | [Upload the ZIP](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Untested; verify persistent folder access first |
+| App | Skills folder or install method |
+|---|---|
+| **Claude Code**, Claude Desktop (Code tab) | `~/.claude/skills/` |
+| **Codex**, ChatGPT Desktop with Codex | `~/.agents/skills/` |
+| **[Google Antigravity](https://antigravity.google/docs/customization-discovery/)** | `~/.agents/skills/` or `~/.gemini/config/skills/` |
+| Cowork, claude.ai | [Upload the ZIP](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (verify persistent folder access first) |
 
 <details>
 <summary>How to open <code>~</code> (your home folder) on Windows or macOS</summary>
@@ -128,7 +127,7 @@ Compare the answer with the plan you approved.
 | `00_admin/sessions/` | One short note per session that edits files |
 | `00_admin/check.py` | Read-only Python 3.8+ script checking records, save times, encoding and sync conflict copies |
 
-Only `00_admin` is fixed. A survey might have folders for design, raw data, analysis and reports; a legal matter might organize sources, memos and filings. Other folders are created only when their first file arrives.
+Only `00_admin` is fixed. A survey might have folders for design, raw data, analysis and reports; an industry report might organize sources, style guides, drafts and reviews. Other folders are created only when their first file arrives.
 
 Everything is plain text. No extra account, server, background process or Git is required. Because your AI app may send files it reads to its provider, check your institution's data rules before opening confidential material.
 
@@ -139,15 +138,11 @@ Everything is plain text. No extra account, server, background process or Git is
 - Uses a read-only check script to flag unfinished (`open`) sessions, files saved after the latest note, common cloud-sync conflict copies and damaged accented characters on Windows.
 - Keeps records short via character limits so notes do not turn into an unreadable wall of text.
 
-**Hard limits to know before relying on it:**
+**Limits to know before relying on it:**
 - **Rules guide agents; they cannot enforce compliance or lock files.** Keep only one active editor or chat per document at a time.
-- **No automatic data, statistical or legal verification.** Keeping a manual edit is separate from verifying whether a number, regression or citation is right.
+- **No automatic data, statistical or legal verification.** Keeping a manual edit is separate from verifying whether a number, calculation or citation is right.
 - **Save-time checks have blind spots.** Comparing timestamps can miss deletions, renames or copied files that keep older dates; Git checkouts and cloud sync can trigger false alarms. In 1.2, edits within 60 seconds of a note are flagged as possible outside edits (use `--all` for full path lists).
 - **Scoped text and Python checks.** The checker samples text from up to ten recent documents and three notes, skipping hidden folders, configured exclusions and common software library folders; conflict copy names vary by sync service. Without Python 3.8+, the agent can only perform a partial manual review, and if script output lacks `Checked:`, completion is not confirmed.
-
-**Evidence so far:** In earlier Windows CLI trials on version 1.1, both the logbook and a plain notes file conveyed the next step in 8 of 8 runs; with the logbook the agent waited for approval in 8 of 8 runs vs. 0 of 8 with notes alone (though the logbook explicitly instructed waiting while the plain notes did not, so the trial cannot isolate file structure alone). Automated 1.2 checks cover 49 tests across records, fixtures and upgrades, and isolated 1.2 Antigravity subagent checks passed `cold` and `story` on Windows. Full 1.2 live CLI trials, complete desktop installations, long-term real projects, software projects and multi-computer sync are not yet proven.
-
-[Full test results and earlier failures](tests/RESULTS.md) | [How to repeat the trials](tests/trials/README.md)
 
 ## Questions
 

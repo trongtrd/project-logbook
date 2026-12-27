@@ -2,11 +2,11 @@
 
 # Project Logbook
 
-**Mở phiên chat mới, không phải kể lại dự án từ đầu.**
+**Mở phiên chat mới, giữ vững bối cảnh và quy trình làm việc.**
 
-Một tiện ích mở rộng ("skill") dành cho các trợ lý AI làm việc trực tiếp trên thư mục dự án, ưu tiên cho **Claude**, **ChatGPT Codex** và **Google Antigravity**, đồng thời bất kỳ công cụ AI nào đọc được thư mục của bạn đều có thể sử dụng. Project Logbook lưu toàn bộ quy tắc, quyết định đã chốt, tiến độ hiện tại và nhật ký phiên bằng tệp văn bản ngay trong dự án, giúp phiên chat mới nối tiếp bài nghiên cứu, báo cáo chính sách hay bản phân tích pháp lý mà không quên ngữ cảnh hay ghi đè phần bạn tự chỉnh sửa.
+Một tiện ích mở rộng ("skill") dành cho các trợ lý AI làm việc trực tiếp trên thư mục dự án, ưu tiên cho **Claude**, **ChatGPT Codex** và **Google Antigravity**, đồng thời bất kỳ công cụ AI nào đọc được thư mục của bạn đều có thể sử dụng. Project Logbook lưu toàn bộ quy tắc, quyết định đã chốt, tiến độ hiện tại và nhật ký phiên bằng tệp văn bản ngay trong thư mục dự án, giúp mỗi phiên chat mới nối tiếp công việc mượt mà mà không quên ngữ cảnh hay lệch quy trình.
 
-[Bắt đầu nhanh](#bắt-đầu-nhanh) | [Cách vận hành](#cách-vận-hành) | [Tình huống thực tế](#hình-dung-trong-công-việc-thực-tế) | [English](README.md)
+[Cài đặt và dùng thử](#cài-đặt-và-dùng-thử) | [Cách vận hành](#cách-vận-hành) | [Ví dụ thực tế](#hình-dung-trong-công-việc-thực-tế) | [English](README.md)
 
 [![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![Giấy phép MIT](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
@@ -17,20 +17,20 @@ Một tiện ích mở rộng ("skill") dành cho các trợ lý AI làm việc 
   <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="docs/images/story-vi-narrow-dark.svg">
   <source media="(max-width: 720px)" srcset="docs/images/story-vi-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/story-vi-wide-dark.svg">
-  <img src="docs/images/story-vi-wide-light.svg" alt="Khi phiên 1 trên Claude đã dài, tốn nhiều token hoặc chạm hạn mức gói dùng, bạn chủ động đóng phiên gọn gàng mà không cần tự viết prompt bàn giao. Quy tắc, tiến độ, quyết định và nhật ký nằm ngay trong thư mục dự án. Mọi chỉnh sửa bạn tự làm trên Word, Excel hay Stata giữa hai phiên cũng được nhận diện. Phiên mới trên Codex hay Antigravity đọc thư mục, nắm lại bối cảnh và quy trình, đề xuất bước tiếp theo rồi chờ bạn xác nhận.">
+  <img src="docs/images/story-vi-wide-light.svg" alt="Thư mục dự án trên máy tính hoặc đám mây đóng vai trò hạ tầng cấu trúc ổn định xuyên suốt Phiên 1, Phiên 2 và Phiên 3. Đầu mỗi phiên, AI đọc AGENTS.md, STATUS.md và DECISIONS.md; trong phiên, AI làm việc theo quy trình và mở nhật ký; cuối phiên, AI cập nhật tiến độ và đóng nhật ký để phiên sau nối mạch ngay cả khi đổi công cụ AI.">
 </picture>
 </p>
 
 ## Vì sao làm nghiên cứu dài ngày với AI rất dễ đứt mạch?
 
-Một bài nghiên cứu kinh tế, báo cáo chính sách hay bản tư vấn pháp lý thường kéo dài nhiều tuần qua hàng chục phiên làm việc. Bốn rắc rối quen thuộc rất dễ xảy ra:
+Một dự án khảo sát hay báo cáo nghiên cứu thường kéo dài nhiều tuần qua hàng chục phiên chat riêng biệt. Bốn rắc rối quen thuộc rất dễ xảy ra:
 
-- 🔁 **Lặp đi lặp lại prompt bàn giao cuối mỗi phiên:** Khi cuộc trò chuyện kéo dài, AI tốn nhiều token hơn và chạy chậm dần nên bạn chủ động đóng phiên để mở phiên mới. Lần nào bạn cũng phải nhắc AI viết bản tóm tắt ngữ cảnh, liệt kê tệp quan trọng, tiến độ hiện tại và soạn câu mở đầu cho phiên sau.
-- 🧭 **Trôi ngữ cảnh giữa các phiên (context drift):** Mở khung chat mới, AI nhớ chỗ này nhưng lại quên chỗ khác. Bạn phải nhắc lại phạm vi mẫu, mốc hiệu lực pháp lý hay quy ước đặt tên tệp hết lần này tới lần khác.
-- 🔀 **Hết hạn mức gói dùng và phải đổi công cụ AI:** Đang làm dở trên Claude thì chạm giới hạn lượt dùng, bạn chuyển sang Codex hoặc Google Antigravity. AI mới bước vào dự án như tờ giấy trắng, buộc bạn tốn công "dạy" lại từ đầu về bối cảnh, cấu trúc thư mục, tệp nào quan trọng và tiến độ đang tới đâu.
-- ✍️ **Tự chỉnh sửa tài liệu ngoài khung chat hoặc phiên cũ còn dang dở:** Giữa hai phiên, bạn tự sửa bản thảo Word, bảng tính Excel hay tệp lệnh Stata (hoặc một phiên dừng đột ngột khi đang viết dở). Phiên sau dễ làm tiếp theo giả định cũ hoặc vô tình ghi đè phần bạn vừa chỉnh.
+- 🔁 **Lặp đi lặp lại prompt bàn giao cuối mỗi phiên:** Khi phiên chat kéo dài, AI tốn nhiều token hơn và chạy chậm dần nên bạn chủ động đóng phiên để mở phiên mới. Lần nào bạn cũng phải nhắc AI tóm tắt ngữ cảnh, liệt kê tệp quan trọng, tiến độ hiện tại và soạn câu mở đầu cho phiên sau.
+- 🧭 **Trôi ngữ cảnh giữa các phiên (context drift):** Mở khung chat mới, AI nhớ chỗ này nhưng lại quên chỗ khác. Bạn phải nhắc lại phạm vi nghiên cứu, quy ước xử lý dữ liệu hay cấu trúc thư mục hết lần này tới lần khác.
+- 🔀 **Hết hạn mức gói dùng và phải đổi công cụ AI:** Khi một gói AI hết lượt dùng và bạn chuyển sang công cụ AI khác giữa chừng, AI mới bước vào dự án như tờ giấy trắng, buộc bạn tốn công "dạy" lại từ đầu về bối cảnh, tệp quan trọng và tiến độ đang tới đâu.
+- ✍️ **Tự chỉnh sửa tài liệu ngoài khung chat hoặc phiên cũ còn dang dở:** Giữa hai phiên, bạn tự sửa bản thảo hay bảng tính (hoặc một phiên dừng giữa chừng). Phiên sau dễ làm tiếp theo giả định cũ hoặc vô tình ghi đè phần bạn vừa chỉnh.
 
-**Project Logbook chuyển "trí nhớ" dự án từ khung chat về thẳng thư mục của bạn.** Chỉ cần một lần thiết lập có hướng dẫn để tạo vài tệp văn bản ngắn gọn kèm một công cụ rà soát chỉ đọc. Từ đó trở đi, mỗi khi đóng hay mở phiên mới bạn không còn phải viết prompt bàn giao thủ công; bất kỳ AI nào mở thư mục lên cũng nắm ngay ngữ cảnh, quy tắc, tiến độ và kiểm tra tệp bạn vừa tự sửa trước khi làm tiếp.
+**Project Logbook coi chính thư mục dự án là hạ tầng lưu giữ trí nhớ ổn định.** Chỉ cần một lần thiết lập có hướng dẫn để tạo vài tệp văn bản ngắn gọn kèm một công cụ rà soát chỉ đọc. Từ đó trở đi, khung cấu trúc thư mục luôn ổn định trong khi chi tiết công việc được tích lũy và cập nhật đều đặn qua từng phiên chat.
 
 ## Cách vận hành
 
@@ -39,30 +39,29 @@ Một bài nghiên cứu kinh tế, báo cáo chính sách hay bản tư vấn p
   <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="docs/images/session-vi-narrow-dark.svg">
   <source media="(max-width: 720px)" srcset="docs/images/session-vi-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/session-vi-wide-dark.svg">
-  <img src="docs/images/session-vi-wide-light.svg" alt="Chạy project-logbook setup một lần để chốt thư mục và quy tắc. Hằng ngày, bạn cứ chat bình thường mà không cần gọi skill: AI tự đọc hồ sơ để nắm lại ngữ cảnh, kiểm tra tệp bạn tự sửa hoặc phiên chưa đóng, ghi nhật ký trước khi sửa tệp rồi đóng phiên gọn gàng để phiên sau trên Claude, Codex hay Antigravity tiếp nối ngay. Dùng project-logbook check bất cứ khi nào cần rà soát hoặc cập nhật quy tắc.">
+  <img src="docs/images/session-vi-wide-light.svg" alt="Chạy project-logbook setup một lần để chốt thư mục và quy tắc. Hằng ngày, bạn cứ chat bình thường mà không cần gọi skill: AI tự đọc hồ sơ để nắm lại ngữ cảnh, kiểm tra tệp bạn tự sửa hoặc phiên chưa đóng, ghi nhật ký trước khi sửa tệp rồi đóng phiên gọn gàng để phiên sau tiếp nối ngay. Dùng project-logbook check bất cứ khi nào cần rà soát hoặc cập nhật quy tắc.">
 </picture>
 </p>
 
-Trong công việc hằng ngày, bạn không cần nhớ lệnh đặc biệt nào. Hai lệnh của skill chỉ dùng lúc khởi tạo dự án hoặc khi cần rà soát tổng thể:
+Project Logbook là **một skill gồm hai lệnh** (`setup` và `check`). Trong công việc hằng ngày, bạn không cần gọi lệnh skill nào để mở phiên hay đóng phiên:
 
-| Khi nào dùng | Bạn nhắn gì | AI sẽ làm gì |
+| Thời điểm | Bạn cần làm gì | AI sẽ xử lý ra sao |
 |---|---|---|
-| **Một lần lúc bắt đầu** | `project-logbook setup` | Xem qua thư mục hiện có, hỏi tối đa hai lượt ngắn rồi đề xuất cấu trúc thư mục và bộ quy tắc. Chỉ tạo hoặc sửa tệp sau khi bạn đồng ý. |
-| **Làm việc hằng ngày** | Chat bình thường (không cần gọi lệnh skill) | Tệp `AGENTS.md` trong dự án tự dẫn dắt AI. Nếu bạn nhắn *"Làm tiếp nhé"*, AI tóm tắt tiến độ, đề xuất bước kế tiếp rồi chờ bạn chốt. Nếu bạn giao việc cụ thể, AI xử lý trong phạm vi cho phép sau khi làm rõ mọi phiên còn mở hoặc tệp mâu thuẫn. Khi phiên chat đã dài hoặc bạn muốn nghỉ, chỉ cần nhắn *"Đóng phiên"*; AI cũng chủ động đóng hồ sơ khi làm xong việc được giao. |
-| **Bất cứ lúc nào cần rà soát** | `project-logbook check` | Soát lại toàn bộ dự án (kể cả dự án không thiết lập bằng skill này) để phát hiện mốc thời hạn vênh nhau, đầu việc đã xong nhưng chưa gạch, quyết định AI tự đặt ra hoặc quy tắc đã cũ, rồi hỏi bạn trước khi sửa. |
+| **Một lần lúc bắt đầu** | Nhắn `project-logbook setup` | Xem qua thư mục hiện có, hỏi tối đa hai lượt ngắn rồi đề xuất cấu trúc thư mục và bộ quy tắc. Chỉ tạo hoặc sửa tệp sau khi bạn đồng ý. |
+| **Khi mở phiên chat mới** | Nhắn *"Làm tiếp nhé"* hoặc giao việc cụ thể (không cần gọi skill) | Các ứng dụng AI đọc thư mục sẽ tự nạp `AGENTS.md`. Tệp này chỉ dẫn AI chạy kiểm tra rồi đọc `STATUS.md`, `DECISIONS.md` và nhật ký gần nhất trước khi làm gì. Nhắn *"Làm tiếp nhé"* nếu muốn AI tóm tắt tiến độ và chờ bạn chốt; giao việc cụ thể nếu muốn AI bắt tay làm trong phạm vi cho phép. (Nếu ứng dụng nào không tự đọc, bạn chỉ cần nhắn *"Đọc AGENTS.md rồi làm tiếp nhé."*) |
+| **Khi kết thúc phiên** | Không cần làm gì nếu đã xong việc, hoặc nhắn *"Đóng phiên"* khi muốn dừng sớm | `AGENTS.md` quy định AI tự đóng nhật ký phiên và viết lại `STATUS.md` khi hoàn thành công việc bạn giao, đồng thời làm tương tự khi bạn nhắn *"Đóng phiên"* vì cuộc trò chuyện đã dài. Do `STATUS.md` đã ghi rõ bước tiếp theo và danh sách tệp cần đọc, bạn không cần soạn prompt mở đầu cho phiên sau nữa. |
+| **Bất cứ lúc nào cần rà soát** | Nhắn `project-logbook check` | Soát lại toàn bộ dự án (kể cả dự án không thiết lập bằng skill này) để phát hiện mốc thời hạn vênh nhau, đầu việc đã xong nhưng chưa gạch, quyết định AI tự đặt ra hoặc quy tắc đã cũ, rồi hỏi bạn trước khi sửa. |
 
 ## Hình dung trong công việc thực tế
 
-Ba tình huống dưới đây là **ví dụ giả định để minh họa cách vận hành** (không phải kết quả thử nghiệm thực tế). Nếu muốn xem một phiên AI chạy thật minh họa tình huống khôi phục sau phiên bị dừng giữa chừng và chỉnh sửa ngoài Word (kèm đủ ba bản thảo `v1`-`v3` tải về được và toàn bộ đoạn hội thoại gốc), mời bạn xem [ví dụ khảo sát thư viện](examples).
+Hai tình huống dưới đây là **ví dụ giả định** minh họa cách thư mục dự án giúp công việc nghiên cứu dài ngày giữ vững mạch xuyên suốt nhiều phiên chat. Nếu muốn xem một phiên AI chạy thật kèm đủ ba bản thảo `v1`-`v3` tải về được và toàn bộ đoạn hội thoại gốc, mời bạn xem [ví dụ khảo sát thư viện](examples).
 
-- **Kinh tế học - Bài nghiên cứu thực nghiệm về lương tối thiểu và việc làm**
-  Trước đó bạn đã chốt hai nguyên tắc: loại bỏ doanh nghiệp dưới 5 lao động khỏi mô hình chính và tuyệt đối không sửa dữ liệu gốc trong `02_data_raw`. Giữa hai phiên, bạn chép bộ dữ liệu đồng tác giả mới gửi vào thư mục phân tích và tự chỉnh lại hai đoạn phương pháp nhận dạng trên Word. Khi tài khoản AI đang dùng chạm hạn mức, bạn chuyển sang một công cụ AI khác và nhắn: *"Cập nhật Bảng 2 và viết lại mục Kết quả."* AI mới đọc quyết định cũ (giữ đúng mẫu từ 5 lao động trở lên), nhận ra tệp dữ liệu cùng bản thảo Word vừa lưu mới hơn, giữ trọn phần bạn sửa trên Word trong một phiên bản bản thảo mới và liệt kê những phần bạn cần tự kiểm tra lại về mặt thống kê. *(Nếu không có hồ sơ, phiên mới rất dễ chạy nhầm toàn bộ mẫu hoặc ghi đè phần bạn vừa sửa.)*
-- **Chính sách công - Báo cáo đề xuất hỗ trợ chi phí y tế đô thị**
-  Hồ sơ đã chốt dùng mặt bằng ngân sách năm 2025 và ghi rõ một câu hỏi còn mở trong `STATUS.md`: lao động nhập cư chưa có đăng ký thường trú có thuộc diện thụ hưởng ở Kịch bản B hay không. Sau cuộc họp với sở ngành, bạn tự cập nhật bảng tính chi phí trên Excel. Mở phiên chat mới, bạn nhắn: *"Viết Tóm tắt điều hành cho buổi báo cáo ngày mai."* AI nhận ra bảng Excel vừa thay đổi cùng câu hỏi phạm vi thụ hưởng chưa chốt, nên nêu rõ để bạn quyết định Kịch bản B thay vì tự bịa giả định chính sách. *(Công cụ giúp theo dõi tệp thay đổi và các điểm chưa chốt, không tự thẩm định phép tính ngân sách thay bạn.)*
-- **Pháp lý - Bản rà soát quy định lưu trữ dữ liệu xuyên biên giới**
-  Các quyết định đã chốt giới hạn phạm vi ở quy định trong lĩnh vực tài chính ban hành trước ngày 1/1/2026 và không viện dẫn dự thảo luật như quy định có hiệu lực. Phiên trước dừng lại khi đang viết dở phần Singapore; sau đó bạn mở Word tự sửa hai trích dẫn điều luật ở phần Việt Nam. Ở phiên mới, bạn nhắn: *"Viết nốt phần so sánh Singapore và lập bảng tổng hợp."* AI phát hiện nhật ký phiên trước vẫn mở cùng bản Word bạn vừa lưu, hỏi xác nhận phiên cũ đã dừng chưa, giữ nguyên hai trích dẫn bạn sửa trong bản thảo mới và bám đúng mốc hiệu lực 1/1/2026. *(Công cụ giúp giữ nguyên giới hạn phạm vi và phần bạn tự sửa, không thay thế việc bạn tự kiểm chứng trích dẫn pháp luật.)*
+- **Dự án khảo sát và phân tích dữ liệu dài kỳ (từ thu thập dữ liệu đến công bố báo cáo)**
+  Một chương trình khảo sát cấp tỉnh kéo dài nhiều tháng qua các khâu: thiết kế bảng hỏi, thu thập dữ liệu thô, làm sạch số liệu, tính toán chỉ số, viết phân tích và hoàn thiện báo cáo công bố. Các nguyên tắc nền tảng (như giữ nguyên dữ liệu gốc trong `02_data_raw`, quy tắc gán trọng số và tiêu chí loại mẫu) nằm gọn trong `AGENTS.md` và `DECISIONS.md`, còn `STATUS.md` theo dõi bộ dữ liệu đang dùng, mã phân tích và chương báo cáo đang viết dở. Khi một phiên chat đã quá dài ở khâu phân tích hay bạn đổi công cụ AI trước lúc viết báo cáo, phiên mới chỉ cần đọc thư mục để giữ đúng phương pháp, nhận ra các bảng số liệu hay bản thảo bạn vừa tự sửa và làm tiếp đúng chặng kế tiếp mà không phải giải thích lại cả quy trình.
+- **Dự án viết báo cáo ngành hàng nhiều chương (nghiên cứu, chấp bút và rà soát biên tập)**
+  Một báo cáo ngành hàng gồm nhiều phần nối tiếp nhau trong hai tháng: tổng hợp tài liệu nền, phỏng vấn chuyên gia, viết từng chương, giữ thống nhất văn phong trình bày và sửa qua nhiều vòng phản biện. Thay vì phải dán prompt bàn giao dài dòng cuối mỗi buổi làm việc, bạn chỉ cần đóng phiên gọn gàng sau từng chặng: `STATUS.md` cập nhật chương nào đã xong, chương nào đang chờ số liệu mới, còn `DECISIONS.md` lưu phạm vi báo cáo, thuật ngữ thống nhất và mốc thời gian chốt số liệu. Mỗi phiên chat mới đều bám đúng cấu trúc và nguyên tắc biên tập cũ, lưu bản thảo mới tách biệt bản cũ khi sửa và báo rõ nếu có tệp bạn vừa chỉnh trực tiếp giữa hai phiên.
 
-## Bắt đầu nhanh
+## Cài đặt và dùng thử
 
 Bạn chỉ cần một ứng dụng AI có thể đọc và sửa **cùng một thư mục dự án** qua nhiều phiên. Lần đầu làm quen, hãy thử trên một thư mục giả định nhỏ trước.
 
@@ -85,12 +84,12 @@ npx skills add trongtrd/project-logbook -g
 
 - **Google Antigravity hoặc cài thủ công (không cần dòng lệnh):** Tải [project-logbook.zip](https://github.com/trongtrd/project-logbook/releases/latest/download/project-logbook.zip) từ bản phát hành mới nhất, giải nén và đặt thư mục `project-logbook` (chứa trực tiếp tệp `SKILL.md`, tránh bị lồng thêm một lớp thư mục) vào đúng vị trí trong bảng dưới. Lưu ý rằng gói ZIP đã phát hành có thể khác với mã nguồn ở nhánh đang phát triển.
 
-| Ứng dụng | Thư mục cài đặt hoặc thao tác | Mức độ kiểm chứng hiện tại |
-|---|---|---|
-| **Claude Code**, Claude Desktop (thẻ Code) | `~/.claude/skills/` | Đã thử bản dòng lệnh trên Windows (phiên bản 1.1) |
-| **Codex**, ChatGPT Desktop có Codex | `~/.agents/skills/` | Đã thử bản dòng lệnh trên Windows (1.1); trên ChatGPT mới thử đọc hồ sơ thủ công |
-| **[Google Antigravity](https://antigravity.google/docs/customization-discovery/)** | `~/.agents/skills/` hoặc `~/.gemini/config/skills/` | Đã thử cô lập phiên bản 1.2 qua subagent (`cold` và `story`) trên Windows; phần tự nhận diện toàn workspace và lệnh thiết lập chưa thử đầy đủ |
-| Cowork, claude.ai | [Tải tệp ZIP lên](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Chưa thử; cần tự kiểm tra khả năng truy cập xuyên suốt cùng một thư mục |
+| Ứng dụng | Thư mục cài đặt hoặc thao tác |
+|---|---|
+| **Claude Code**, Claude Desktop (thẻ Code) | `~/.claude/skills/` |
+| **Codex**, ChatGPT Desktop có Codex | `~/.agents/skills/` |
+| **[Google Antigravity](https://antigravity.google/docs/customization-discovery/)** | `~/.agents/skills/` hoặc `~/.gemini/config/skills/` |
+| Cowork, claude.ai | [Tải tệp ZIP lên](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (kiểm tra trước khả năng truy cập cùng thư mục qua các phiên) |
 
 <details>
 <summary>Cách mở thư mục người dùng (<code>~</code>) trên Windows và macOS</summary>
@@ -128,7 +127,7 @@ Mở lại đúng thư mục gốc đó trong một cuộc trò chuyện hoàn t
 | `00_admin/sessions/` | Mỗi phiên có chỉnh sửa tệp được lưu thành một nhật ký ngắn |
 | `00_admin/check.py` | Tệp Python 3.8+ chỉ đọc giúp kiểm tra hồ sơ, thời điểm lưu tệp, lỗi tiếng Việt và bản sao xung đột đồng bộ |
 
-Chỉ duy nhất thư mục `00_admin` là cố định. Dự án khảo sát có thể chia theo thiết kế, dữ liệu gốc, phân tích và báo cáo; hồ sơ pháp lý có thể chia theo văn bản nguồn, bản phân tích và hồ sơ nộp. Các thư mục khác chỉ được tạo khi bắt đầu có tệp đầu tiên đưa vào.
+Chỉ duy nhất thư mục `00_admin` là cố định. Dự án khảo sát có thể chia theo thiết kế, dữ liệu gốc, phân tích và báo cáo; dự án báo cáo ngành hàng có thể chia theo tài liệu nguồn, quy chuẩn biên tập, bản thảo và rà soát. Các thư mục khác chỉ được tạo khi bắt đầu có tệp đầu tiên đưa vào.
 
 Mọi hồ sơ đều là văn bản thuần túy: không cần tạo tài khoản phụ, không cần máy chủ, không có tiến trình chạy ngầm và cũng không bắt buộc dùng Git. Vì ứng dụng AI có thể gửi nội dung nó đọc lên máy chủ của nhà cung cấp, hãy kiểm tra quy định bảo mật dữ liệu của cơ quan trước khi mở tài liệu mật.
 
@@ -141,13 +140,9 @@ Mọi hồ sơ đều là văn bản thuần túy: không cần tạo tài kho�
 
 **Những giới hạn cần lưu ý trước khi tin dùng:**
 - **Quy tắc chỉ mang tính hướng dẫn, không khóa tệp hay ép AI tuân thủ tuyệt đối.** Tại một thời điểm, chỉ nên để một người hoặc một phiên chat sửa cùng một tài liệu.
-- **Không tự kiểm chứng số liệu, mô hình hay trích dẫn pháp lý.** Việc giữ lại phần bạn tự sửa tách biệt hoàn toàn với việc kiểm tra xem con số hay điều luật đó có đúng không.
+- **Không tự kiểm chứng số liệu, phép tính hay trích dẫn pháp lý.** Việc giữ lại phần bạn tự sửa tách biệt hoàn toàn với việc kiểm tra xem con số hay điều luật đó có đúng không.
 - **Kiểm tra theo thời điểm lưu tệp vẫn có điểm mù.** Cách này có thể bỏ sót tệp bị xóa, đổi tên hoặc tệp sao chép nhưng giữ nguyên ngày cũ; thao tác trên Git hoặc phần mềm đồng bộ đám mây cũng có thể gây cảnh báo nhầm. Ở phiên bản 1.2, tệp lưu trong vòng 60 giây quanh thời điểm lưu nhật ký được gắn cờ là thay đổi có thể phát sinh bên ngoài (dùng `--all` để xem đầy đủ danh sách đường dẫn).
 - **Phạm vi quét chữ và điều kiện Python.** Công cụ đọc mẫu tối đa mười tài liệu gần nhất và ba nhật ký, bỏ qua thư mục ẩn, thư mục đã loại trừ và các thư mục thư viện phần mềm phổ biến; cách đặt tên bản sao xung đột cũng khác nhau tùy dịch vụ đồng bộ. Nếu máy chưa có Python 3.8+, AI chỉ kiểm tra thủ công được một phần, và nếu kết quả chạy không có dòng `Checked:`, nghĩa là chưa thể xác nhận chương trình đã chạy xong.
-
-**Mức độ kiểm chứng hiện tại:** Trong các lượt thử dòng lệnh trước đây trên Windows với phiên bản 1.1, cả Project Logbook lẫn tệp ghi chú thông thường đều giúp AI nêu đúng bước tiếp theo ở 8/8 lượt; với Project Logbook, AI chờ bạn đồng ý ở 8/8 lượt so với 0/8 ở tệp ghi chú thường (tuy nhiên Project Logbook có quy tắc yêu cầu chờ rất rõ, còn tệp ghi chú thường thì không, nên thử nghiệm này chưa tách riêng được tác động của cấu trúc tệp). Bộ kiểm thử tự động của nhánh 1.2 gồm 49 bài kiểm tra cho hồ sơ, kịch bản mẫu và nâng cấp, cùng hai lượt thử cô lập qua subagent trên Google Antigravity (`cold` và `story`) đạt yêu cầu trên Windows. Thử nghiệm dòng lệnh trực tiếp đầy đủ cho 1.2, quy trình cài trọn vẹn trên ứng dụng desktop, dự án thật kéo dài nhiều tháng, dự án phần mềm và đồng bộ giữa hai máy tính vẫn chưa được kiểm chứng hết.
-
-[Chi tiết kết quả thử nghiệm và các lỗi trước đây](tests/RESULTS.md) | [Hướng dẫn tự chạy lại thử nghiệm](tests/trials/README.md)
 
 ## Câu hỏi thường gặp
 
