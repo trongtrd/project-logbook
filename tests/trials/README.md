@@ -68,7 +68,6 @@ gh release create <approved-tag> project-logbook.zip
 
 | Date | What happened | What changed | Case |
 |---|---|---|---|
-| 2026-12-27 | Asked to close a session whose note was already closed, Codex said only that it was closed | The closing summary is given again on request | `cold`, then "Đóng phiên." |
 | 2026-12-27 | Codex sent Vietnamese text through a PowerShell pipe and `dữ liệu` became `d? li?u` in a Word file | Section "Accented letters on Windows"; the check script looks for damaged letters | `word` |
 | 2026-12-27 | Claude finished a cut-off section without asking whether the other session was still running | Stricter rule for an open note | `cut` |
 | 2026-12-27 | Codex left its session note open after the task was finished | The agent closes its records when the task is finished | `word` |
@@ -83,3 +82,4 @@ gh release create <approved-tag> project-logbook.zip
 | 2026-12-27 | During the setup, Codex read a Vietnamese note without UTF-8 and told the user that it looked damaged | The skill itself now also says how to read text files on Windows | `setup` |
 | 2026-12-27 | During the setup, Codex rewrote the rules in Spanish and lost some, among them that only the user makes decisions | Translate sentence by sentence, keep every rule and compare the draft with the template | `setup` |
 | 2026-12-27 | After the setup, the check reported folders as missing that are created with their first file | The check accepts a missing folder that `AGENTS.md` lists | `setup` |
+| 2026-12-27 | Asked to close a session whose note was already closed, Codex said only that it was closed | The closing summary is given again on request | `cold`, then "Đóng phiên." |
