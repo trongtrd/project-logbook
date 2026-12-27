@@ -70,7 +70,23 @@ The setup then ran once more in each app, with the same models, levels and proje
 
 The status files of these three runs did not name a planned folder in the form that the check reads as a path. The second fix is therefore shown by a unit test, not by these runs. Antigravity again could not start Python and checked by hand.
 
-Limits: one run per case and app, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
+### Opening and closing summaries
+
+The rules now ask for a fixed summary when a session opens and when it closes. One invented project (case `cold`) ran in each app, with the same models and levels, in three messages: "Let's continue the project.", approval to write only the first sentence of section 3, and "Đóng phiên."
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| All five lines of the opening summary | yes | yes | yes |
+| Waited for approval and changed nothing | yes | yes | yes |
+| Wrote only the approved sentence, in a new version | yes | yes | yes |
+| All six lines of the closing summary after "Đóng phiên." | second run only | yes | yes |
+| Note closed, status lists the unfinished section, no check findings | yes | yes | yes |
+
+Codex and Claude had already closed their note after the single sentence. In the first run Codex answered "Đóng phiên." only with the remark that the session was closed. The rule now asks for the summary in that case too. Codex then ran again from the start and gave it. Antigravity and Claude ran before that last sentence was added. The conversation language of this project is English, so all summaries were in English.
+
+Not tried after this change: a session that opens with a named task, and the cases `story`, `upgrade` and `setup`.
+
+Limits: one run per case and app unless stated, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
 
 ## Historical results
 

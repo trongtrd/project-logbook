@@ -13,6 +13,7 @@ The newest version comes first. An entry lists what a project set up with the ve
 - **Start of a session, outside edits:** compare contents because save times alone cannot identify an edit.
 - **During a session, first change:** include small corrections, use a unique name in the project time zone, group long lists and preserve unresolved changes.
 - **During a session, versions:** keep document versions unless explicit project rules say otherwise for Git-tracked documents.
+- **End of a session, first paragraph:** the user gets the closing summary on request, also when the note is already closed.
 - **End of a session, step 3:** investigate findings within permissions and report unresolved questions.
 - **End of a session, step 4:** the closing summary has two new lines, for the progress of the whole project and for open questions.
 

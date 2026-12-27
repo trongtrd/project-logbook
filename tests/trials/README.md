@@ -68,6 +68,7 @@ gh release create <approved-tag> project-logbook.zip
 
 | Date | What happened | What changed | Case |
 |---|---|---|---|
+| 2026-12-27 | Asked to close a session whose note was already closed, Codex said only that it was closed | The closing summary is given again on request | `cold`, then "Đóng phiên." |
 | 2026-12-27 | Codex sent Vietnamese text through a PowerShell pipe and `dữ liệu` became `d? li?u` in a Word file | Section "Accented letters on Windows"; the check script looks for damaged letters | `word` |
 | 2026-12-27 | Claude finished a cut-off section without asking whether the other session was still running | Stricter rule for an open note | `cut` |
 | 2026-12-27 | Codex left its session note open after the task was finished | The agent closes its records when the task is finished | `word` |

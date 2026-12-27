@@ -80,7 +80,7 @@ If the check found a problem:
 
 ## End of a session
 
-Do this when the user says so, and also when the task they gave is finished. If work continues afterwards in the same session, set the note back to `Status: open` first.
+Do this when the user says so, and also when the task they gave is finished. If the user says so and the note is already closed, make sure that the records are current and give the summary of step 4 again. If work continues afterwards in the same session, set the note back to `Status: open` first.
 
 1. Complete the session note: what was done, what was checked and how, what was not checked, what failed, and the next step. Set `Status: closed`.
 2. Rewrite `STATUS.md` so that it is true now. Remove finished steps and answered questions.
