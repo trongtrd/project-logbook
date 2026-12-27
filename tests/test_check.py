@@ -7,6 +7,8 @@ import sys
 import tempfile
 import time
 import unittest
+import runpy
+from unittest.mock import patch
 import zipfile
 from pathlib import Path
 
@@ -237,6 +239,78 @@ class CheckTest(unittest.TestCase):
         before = state()
         self.check()
         self.assertEqual(before, state())
+
+
+    def test_exact_unique_status(self):
+        for status in ["closedish", "closed\nStatus: open", "open\nStatus: closed"]:
+            with self.subTest(status=status):
+                self.write("00_admin/sessions/" + NOTE, "Status: " + status, age=1800)
+                self.assertIn("without a clear Status", self.check())
+
+    def test_required_components(self):
+        for name in ["00_admin/check.py", "00_admin/sessions/_template.md", "CLAUDE.md"]:
+            (self.root / name).unlink()
+        out = self.check(str(self.root), script=SCRIPT)
+        for name in ["check.py", "_template.md", "CLAUDE.md"]:
+            with self.subTest(name=name):
+                self.assertIn(name, out)
+
+    def test_bad_references(self):
+        self.write("00_admin/STATUS.md", "Latest session note: wrong/%s\n" % NOTE +
+                   r"Read `01_report\gone.docx` and `{path}`.")
+        out = self.check()
+        for issue in ("wrong/", "gone.docx", "{path}"):
+            with self.subTest(issue=issue):
+                self.assertIn(issue, out)
+
+    def test_touched_old_note_does_not_mask_recent_edit(self):
+        self.write("00_admin/sessions/2026-01-01_1234_old.md", "Status: closed", age=1)
+        self.write("01_report/edited.txt", "edit", age=500)
+        self.assertIn("edited.txt", self.check())
+
+    def test_recent_edit_and_complete_list(self):
+        for i in range(12):
+            self.write("01_report/change%d.txt" % i, "edit", age=1770)
+        self.assertIn("Possible", self.check())
+        out = self.check("--all")
+        for i in range(12):
+            self.assertIn("change%d.txt" % i, out)
+
+    def test_older_note_over_limit(self):
+        for i in range(4):
+            self.write("00_admin/sessions/2026-01-0%d_0800_earlier.md" % (i+1),
+                       "Status: closed\n" + ("x" * 3100 if not i else ""), age=2000)
+        self.assertIn("limit is 3000", self.check())
+
+    def test_missing_notes_and_empty_template(self):
+        (self.root / "00_admin/sessions" / NOTE).unlink()
+        self.write("00_admin/STATUS.md", "# Status")
+        self.write("00_admin/sessions/_template.md", "")
+        out = self.check()
+        self.assertIn("No session notes", out)
+        self.assertIn("_template.md", out)
+
+    def test_linked_file_is_skipped(self):
+        try:
+            (self.root / "link.md").symlink_to(self.root / "AGENTS.md")
+        except OSError:
+            self.skipTest("file links unavailable")
+        self.assertIn("link.md", self.check())
+
+    def test_unreadable_document(self):
+        self.write("01_report/broken.docx", "not a zip", age=3600)
+        self.assertIn("broken.docx", self.check())
+
+    def test_scan_deadline(self):
+        check = runpy.run_path(str(SCRIPT))["run"]
+        with patch.dict(check.__globals__, SCAN_SECONDS=-1):
+            self.assertIn("Not scanned", " ".join(check(self.root)[1]))
+
+    def test_note_disappears(self):
+        check = runpy.run_path(str(SCRIPT))["check_files"]
+        problems = []
+        check(self.root, [self.root / "missing.md"], problems)
+        self.assertIn("missing.md", " ".join(problems))
 
 
 if __name__ == "__main__":
