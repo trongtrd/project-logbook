@@ -1,11 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
-<title id="title">Project Logbook</title><desc id="desc">Keep decisions and next steps in your project folder.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="social-preview-title social-preview-desc">
+<title id="social-preview-title">Project Logbook</title>
+<desc id="social-preview-desc">Keep rules, decisions and progress in your project folder across chats and AI apps.</desc>
+<defs>
+<marker id="social-preview-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/></marker>
+<marker id="social-preview-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a73a19"/></marker>
+</defs>
 <rect x="0" y="0" width="1280" height="640" rx="0" fill="#ffffff" stroke="none"/>
 <rect x="0" y="0" width="24" height="640" rx="0" fill="#a73a19" stroke="none"/>
-<text x="90" y="100" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="30" font-weight="700" fill="#a73a19">A SKILL FOR CLAUDE CODE AND CODEX</text>
-<text x="84" y="244" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="108" font-weight="700" fill="#1f2937">Project Logbook</text>
-<text x="90" y="335" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="57" font-weight="400" fill="#465565">Close the chat. Keep the project.</text>
-<rect x="86" y="408" width="1104" height="155" rx="18" fill="#fff3eb" stroke="none"/>
-<text x="122" y="472" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="43" font-weight="700" fill="#1f2937">Your next chat can see what changed</text>
-<text x="122" y="526" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="43" font-weight="700" fill="#1f2937">and where to pick up the work.</text>
+<text x="88" y="104" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="28" font-weight="700" fill="#a73a19">CONTINUITY FOR RESEARCH PROJECTS WITH AI</text>
+<text x="84" y="242" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="104" font-weight="700" fill="#1f2937">Project Logbook</text>
+<text x="88" y="332" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="54" font-weight="400" fill="#4b5563">Close the chat. Keep the project.</text>
+<rect x="88" y="404" width="1104" height="168" rx="16" fill="#fff4ed" stroke="#a73a19" stroke-width="2"/>
+<text x="124" y="468" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="40" font-weight="700" fill="#1f2937">Keep decisions, progress and rules in your folder</text>
+<text x="124" y="526" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="400" fill="#4b5563">across chats, manual edits, and Claude · Codex · Antigravity.</text>
 </svg>

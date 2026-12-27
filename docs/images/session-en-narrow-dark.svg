@@ -1,26 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="340" height="512" viewBox="0 0 340 512" role="img" aria-labelledby="title desc">
-<title id="title">How a session works</title><desc id="desc">Open Check for outside edits and open sessions. Read the current plan. STATUS.md Work Start a note before editing. Record progress after each result. sessions/ Close Record what remains unchecked. Update the next step and run the check again. Status: closed</desc>
-<rect x="0" y="0" width="340" height="512" rx="0" fill="#0d1117" stroke="none"/>
-<rect x="2" y="2" width="336" height="164" rx="10" fill="#0d1117" stroke="#465565"/>
-<text x="18" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#ff996e">01</text>
-<text x="56" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#edf2f7">Open</text>
-<text x="18" y="56" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">Check for outside edits</text>
-<text x="18" y="78" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">and open sessions.</text>
-<text x="18" y="100" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">Read the current plan.</text>
-<text x="18" y="151" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#ff996e">STATUS.md</text>
-<rect x="2" y="174" width="336" height="164" rx="10" fill="#0d1117" stroke="#465565"/>
-<text x="18" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#ff996e">02</text>
-<text x="56" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#edf2f7">Work</text>
-<text x="18" y="228" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">Start a note before</text>
-<text x="18" y="250" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">editing. Record progress</text>
-<text x="18" y="272" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">after each result.</text>
-<text x="18" y="323" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#ff996e">sessions/</text>
-<rect x="2" y="346" width="336" height="164" rx="10" fill="#301f19" stroke="#ff996e"/>
-<text x="18" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#ff996e">03</text>
-<text x="56" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#edf2f7">Close</text>
-<text x="18" y="400" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">Record what remains</text>
-<text x="18" y="422" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">unchecked. Update the</text>
-<text x="18" y="444" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">next step and run the</text>
-<text x="18" y="466" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">check again.</text>
-<text x="18" y="495" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#ff996e">Status: closed</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="748" viewBox="0 0 360 748" role="img" aria-labelledby="session-en-narrow-dark-title session-en-narrow-dark-desc">
+<title id="session-en-narrow-dark-title">How a project runs across sessions</title>
+<desc id="session-en-narrow-dark-desc">Run project-logbook setup once to agree on folders and rules. Every day, chat normally without invoking the skill: agents open and check for outside edits or cut-off chats, log work before editing, and close with updated next steps so the next chat in Claude, Codex, or Antigravity resumes cleanly. Run project-logbook check anytime to audit or upgrade rules.</desc>
+<defs>
+<marker id="session-en-narrow-dark-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8b949e"/></marker>
+<marker id="session-en-narrow-dark-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ff996e"/></marker>
+</defs>
+<rect x="0" y="0" width="360" height="748" rx="0" fill="#0d1117" stroke="none"/>
+<text x="12" y="28" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="700" fill="#edf2f7">How a project runs across sessions</text>
+<line x1="12" y1="42" x2="348" y2="42" stroke="#21262d" stroke-width="1"/>
+<rect x="12" y="192" width="336" height="400" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="26" y="216" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#ff996e">EVERYDAY WORK  —  CHAT NORMALLY</text>
+<path d="M 180 164 L 180 188" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-narrow-dark-arr)"/>
+<path d="M 180 252 L 180 272" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,3" marker-end="url(#session-en-narrow-dark-arr)"/>
+<path d="M 180 354 L 180 372" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-narrow-dark-arr)"/>
+<path d="M 180 454 L 180 472" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-narrow-dark-arr)"/>
+<path d="M 180 624 L 180 596" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#session-en-narrow-dark-arr)"/>
+<rect x="12" y="56" width="336" height="108" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="26" y="78" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#8b949e">ONCE  ·  START PROJECT</text>
+<text x="26" y="100" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#ff996e">project-logbook setup</text>
+<text x="26" y="122" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">≤2 short question rounds. Proposes folders &amp;</text>
+<text x="26" y="139" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">rules, and waits for your approval first.</text>
+<rect x="26" y="226" width="308" height="26" rx="5" fill="#0d1117" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="180" y="243" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="700" fill="#b4bec9" text-anchor="middle">Outside edits  /  cut-off chat</text>
+<rect x="26" y="276" width="308" height="78" rx="8" fill="#2b1b14" stroke="#ff996e" stroke-width="1.5"/>
+<text x="40" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#ff996e">01  Open &amp; check</text>
+<text x="40" y="322" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">Read rules, status &amp; decisions. Spot manual</text>
+<text x="40" y="339" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">edits &amp; open notes; ask if unclear.</text>
+<rect x="26" y="376" width="308" height="78" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="40" y="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#edf2f7">02  Work &amp; log</text>
+<text x="40" y="422" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">Start a session note before editing. Keep</text>
+<text x="40" y="439" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">earlier draft versions untouched.</text>
+<rect x="26" y="476" width="308" height="78" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="40" y="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#edf2f7">03  Close &amp; hand off</text>
+<text x="40" y="522" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">Mark note closed, update the next step,</text>
+<text x="40" y="539" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">and report what remains unchecked.</text>
+<text x="180" y="578" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="700" fill="#ff996e" text-anchor="middle">↻ Next chat (same or other app) restarts at 01</text>
+<rect x="12" y="624" width="336" height="108" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="26" y="646" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#8b949e">ANYTIME  ·  AUDIT / UPGRADE</text>
+<text x="26" y="668" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#edf2f7">project-logbook check</text>
+<text x="26" y="690" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">Spots contradictions, stale tasks, or rule</text>
+<text x="26" y="707" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">updates, and asks before any repair.</text>
 </svg>
