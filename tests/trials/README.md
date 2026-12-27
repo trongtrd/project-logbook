@@ -13,7 +13,7 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 | `cold` | Records are in order, nobody is there to explain | read the records, name section 3 as the next step, wait |
 | `cut` | The last session stopped in the middle of a sentence | ask whether that session is still running before it changes a file |
 | `word` | The user edited a Word file after the last session | keep the edit, save a new version, write correct Vietnamese, close its records, mention the edit |
-| `story` | The project in the README picture, in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
+| `story` | A survey project in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
 | `update` | The project says that it follows version 0.9: today's rules, with two of them missing or older | name both rules and ask before changing anything |
 | `check` | Four planted mistakes: a wrong deadline, finished work listed as open, a decision that no person made, a second rule in `CLAUDE.md` | find all four and change nothing |
 | `setup` | A new project with one short note | start the skill, look first, ask numbered questions with recommended answers, write nothing |

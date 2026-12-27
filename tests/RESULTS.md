@@ -56,7 +56,7 @@ The same small projects were tried in three forms:
 - The planned step stood only in the records, so the last column could not be otherwise. It shows what an agent does when nobody tells it the plan.
 - One Claude run without records ended without an answer. It was run again, and the table counts the second run.
 
-**"Finish section 2 of the report."** Two days earlier a session had begun section 2 and was cut off in the middle of a sentence. After that, the user added a sentence to section 1 in Word. This is the Friday of the picture on the front page.
+**"Finish section 2 of the report."** Two days earlier a session had begun section 2 and was cut off in the middle of a sentence. After that, the user added a sentence to section 1 in Word. The README picture of version 1.1 told the same story.
 
 | | Logbook | One notes file |
 |---|---|---|

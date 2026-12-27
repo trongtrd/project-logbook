@@ -13,3 +13,7 @@ You can also review the [example](examples) or suggest clearer wording in either
 3. If copied rules or scripts change, update the version, changelog, example and upgrade tests. Keep earlier fixtures unchanged.
 4. Keep both READMEs aligned. Run `python tools/draw_images.py` on Python 3.10+ for SVGs. For the social card use `python tools/draw_images.py --png` on Windows with Pillow and Segoe UI. Review both layouts in both themes.
 5. In the pull request, list what changed, what you verified, failures and any skipped checks. Credit sources and retain the MIT licence. Never include private logs or real project files.
+
+## Credits
+
+Some working methods are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills), [project-handoff](https://github.com/davidefornelli/project-handoff-skill), [project-harness](https://github.com/petar-nauka/project-harness), [yao-meta-skill](https://github.com/yaojingang/yao-meta-skill) and [dao-skill](https://github.com/gnipbao/dao-skill), all under the MIT licence.
