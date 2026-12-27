@@ -4,9 +4,9 @@
 
 **Mở phiên chat mới, giữ vững bối cảnh và quy trình làm việc.**
 
-Một tiện ích mở rộng ("skill") dành cho các trợ lý AI làm việc trực tiếp trên thư mục dự án, ưu tiên cho **Claude**, **ChatGPT Codex** và **Google Antigravity**, đồng thời bất kỳ công cụ AI nào đọc được thư mục của bạn đều có thể sử dụng. Project Logbook lưu toàn bộ quy tắc, quyết định đã chốt, tiến độ hiện tại và nhật ký phiên bằng tệp văn bản ngay trong thư mục dự án, giúp mỗi phiên chat mới nối tiếp công việc mượt mà mà không quên ngữ cảnh hay lệch quy trình.
+Một tiện ích mở rộng ("skill") dành cho các trợ lý AI làm việc trực tiếp trên thư mục dự án, ưu tiên cho **Claude**, **ChatGPT Codex** và **Google Antigravity**, đồng thời bất kỳ công cụ AI nào đọc được thư mục của bạn đều có thể sử dụng. Project Logbook lưu toàn bộ quy tắc làm việc, quyết định đã chốt, tiến độ hiện tại và nhật ký phiên bằng tệp văn bản ngay trong thư mục dự án, giúp mỗi phiên chat mới nối tiếp công việc mượt mà mà không quên ngữ cảnh hay lệch quy trình.
 
-[Cài đặt và dùng thử](#cài-đặt-và-dùng-thử) | [Cách vận hành](#cách-vận-hành) | [Ví dụ thực tế](#hình-dung-trong-công-việc-thực-tế) | [English](README.md)
+[Thư mục dự án lưu gì](#thư-mục-dự-án-lưu-giữ-những-gì) | [Cách vận hành](#cách-vận-hành) | [Ví dụ thực tế](#hình-dung-trong-công-việc-thực-tế) | [Cài đặt và dùng thử](#cài-đặt-và-dùng-thử) | [English](README.md)
 
 [![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![Giấy phép MIT](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
@@ -21,16 +21,31 @@ Một tiện ích mở rộng ("skill") dành cho các trợ lý AI làm việc 
 </picture>
 </p>
 
+## Thư mục dự án lưu giữ những gì?
+
+Project Logbook coi chính thư mục dự án là hạ tầng lưu giữ trí nhớ ổn định. Các cuộc trò chuyện có thể đóng mở liên tục, nhưng sáu tệp văn bản ngắn gọn dưới đây giúp mọi phiên AI bám đúng một mạch công việc:
+
+- **`AGENTS.md` (Quy tắc chung và quy trình làm việc):** Được tạo một lần lúc thiết lập và chỉ chỉnh lại khi bạn đổi quy tắc. Tệp này ghi rõ mục tiêu dự án, sản phẩm đầu ra, ngôn ngữ sử dụng, sơ đồ thư mục, các giới hạn bắt buộc (những gì AI tuyệt đối không được sửa, xóa hay gửi ra ngoài) và trình tự từng bước mà mọi AI phải làm khi mở phiên, làm việc và đóng phiên.
+- **`CLAUDE.md` (Tệp dẫn một dòng cho Claude):** Chỉ chứa duy nhất dòng `@AGENTS.md`, giúp Claude đọc đúng bộ quy tắc dùng chung với Codex, Antigravity và các công cụ AI đọc thư mục khác.
+- **`00_admin/STATUS.md` (Bức tranh hiện tại của dự án):** Được viết lại sau mỗi phiên để luôn phản ánh đúng thực trạng lúc này thay vì dồn lịch sử dài dòng. Tệp liệt kê các bản thảo và tệp đang sử dụng, danh sách bước tiếp theo (kèm chính xác tệp nào cần đọc cho từng bước), các câu hỏi đang chờ bạn quyết định và những đầu việc đang đợi người khác.
+- **`00_admin/DECISIONS.md` (Các quyết định dài hạn đã chốt):** Chỉ ghi lại những quyết định do chính bạn phê duyệt mà các phiên sau phải tuân theo, kèm lý do và ngày chốt (ví dụ quy tắc chọn mẫu, thuật ngữ thống nhất hay mốc thời gian cắt dữ liệu). Khi một quyết định thay đổi, nội dung cũ được chuyển sang `00_admin/archive/` để AI không nhầm giữa quy định cũ và mới.
+- **`00_admin/sessions/` (Nhật ký ngắn cho từng phiên có sửa tệp):** Lưu tệp mẫu `_template.md` cùng một nhật ký ngắn gắn mốc thời gian cho mỗi phiên làm việc có chỉnh sửa tệp. Mỗi nhật ký ghi rõ trạng thái phiên (`open` hoặc `closed`), đầu việc đã thực hiện, tệp đã thay đổi, phần đã kiểm tra và chưa kiểm tra, những hướng thử không thành công cùng mọi tệp bạn tự sửa bên ngoài khung chat.
+- **`00_admin/check.py` (Công cụ rà soát chỉ đọc):** Một tệp Python 3.8+ nhỏ gọn chỉ đọc thư mục và không bao giờ tự ghi đè dữ liệu. Đầu và cuối mỗi phiên, công cụ này kiểm tra xem có nhật ký phiên nào còn mở, tệp nào được lưu mới hơn nhật ký gần nhất, bản sao xung đột đồng bộ đám mây, hồ sơ vượt giới hạn độ dài hay lỗi vỡ dấu tiếng Việt trên Windows hay không.
+
+Chỉ duy nhất thư mục `00_admin` là cố định. Các thư mục còn lại hoàn toàn tùy theo dự án của bạn (chẳng hạn thiết kế, dữ liệu gốc, phân tích và báo cáo cho một cuộc khảo sát; hoặc tài liệu nguồn, quy chuẩn trình bày, bản thảo và rà soát cho một báo cáo ngành hàng) và chỉ được tạo khi có tệp đầu tiên đưa vào.
+
+Mọi hồ sơ đều là văn bản thuần túy: bạn không cần tạo tài khoản phụ, không cần máy chủ, không có tiến trình chạy ngầm và không bắt buộc dùng Git. Vì ứng dụng AI có thể gửi nội dung đã đọc lên máy chủ của nhà cung cấp, hãy kiểm tra quy định bảo mật dữ liệu của cơ quan trước khi mở tài liệu mật.
+
 ## Vì sao làm nghiên cứu dài ngày với AI rất dễ đứt mạch?
 
-Một dự án khảo sát hay báo cáo nghiên cứu thường kéo dài nhiều tuần qua hàng chục phiên chat riêng biệt. Bốn rắc rối quen thuộc rất dễ xảy ra:
+Một dự án khảo sát hay báo cáo nghiên cứu thường kéo dài nhiều tuần qua hàng chục phiên chat riêng biệt. Nếu không có hồ sơ chung ngay trong thư mục, bốn rắc rối quen thuộc sẽ lặp đi lặp lại:
 
 - 🔁 **Lặp đi lặp lại prompt bàn giao cuối mỗi phiên:** Khi phiên chat kéo dài, AI tốn nhiều token hơn và chạy chậm dần nên bạn chủ động đóng phiên để mở phiên mới. Lần nào bạn cũng phải nhắc AI tóm tắt ngữ cảnh, liệt kê tệp quan trọng, tiến độ hiện tại và soạn câu mở đầu cho phiên sau.
 - 🧭 **Trôi ngữ cảnh giữa các phiên (context drift):** Mở khung chat mới, AI nhớ chỗ này nhưng lại quên chỗ khác. Bạn phải nhắc lại phạm vi nghiên cứu, quy ước xử lý dữ liệu hay cấu trúc thư mục hết lần này tới lần khác.
-- 🔀 **Hết hạn mức gói dùng và phải đổi công cụ AI:** Khi một gói AI hết lượt dùng và bạn chuyển sang công cụ AI khác giữa chừng, AI mới bước vào dự án như tờ giấy trắng, buộc bạn tốn công "dạy" lại từ đầu về bối cảnh, tệp quan trọng và tiến độ đang tới đâu.
+- 🔀 **Hết hạn mức gói dùng và phải đổi công cụ AI:** Khi một gói AI hết lượt dùng và bạn chuyển sang công cụ AI khác giữa chừng, AI mới bước vào dự án như tờ giấy trắng, buộc bạn tốn công "dạy" lại từ đầu về sơ đồ thư mục, quy tắc và tiến độ đang tới đâu.
 - ✍️ **Tự chỉnh sửa tài liệu ngoài khung chat hoặc phiên cũ còn dang dở:** Giữa hai phiên, bạn tự sửa bản thảo hay bảng tính (hoặc một phiên dừng giữa chừng). Phiên sau dễ làm tiếp theo giả định cũ hoặc vô tình ghi đè phần bạn vừa chỉnh.
 
-**Project Logbook coi chính thư mục dự án là hạ tầng lưu giữ trí nhớ ổn định.** Chỉ cần một lần thiết lập có hướng dẫn để tạo vài tệp văn bản ngắn gọn kèm một công cụ rà soát chỉ đọc. Từ đó trở đi, khung cấu trúc thư mục luôn ổn định trong khi chi tiết công việc được tích lũy và cập nhật đều đặn qua từng phiên chat.
+Project Logbook giải quyết bốn vấn đề này bằng cách đưa trí nhớ dự án ra khỏi khung chat tạm thời và đặt vào bộ hồ sơ văn bản nêu trên. Cấu trúc thư mục giữ nguyên ổn định trong khi chi tiết công việc được cập nhật gọn gàng sau từng phiên.
 
 ## Cách vận hành
 
@@ -45,21 +60,43 @@ Một dự án khảo sát hay báo cáo nghiên cứu thường kéo dài nhi�
 
 Project Logbook là **một skill gồm hai lệnh** (`setup` và `check`). Trong công việc hằng ngày, bạn không cần gọi lệnh skill nào để mở phiên hay đóng phiên:
 
-| Thời điểm | Bạn cần làm gì | AI sẽ xử lý ra sao |
+| Giai đoạn | Bạn cần nhắn gì | Điều gì sẽ diễn ra |
 |---|---|---|
-| **Một lần lúc bắt đầu** | Nhắn `project-logbook setup` | Xem qua thư mục hiện có, hỏi tối đa hai lượt ngắn rồi đề xuất cấu trúc thư mục và bộ quy tắc. Chỉ tạo hoặc sửa tệp sau khi bạn đồng ý. |
-| **Khi mở phiên chat mới** | Nhắn *"Làm tiếp nhé"* hoặc giao việc cụ thể (không cần gọi skill) | Các ứng dụng AI đọc thư mục sẽ tự nạp `AGENTS.md`. Tệp này chỉ dẫn AI chạy kiểm tra rồi đọc `STATUS.md`, `DECISIONS.md` và nhật ký gần nhất trước khi làm gì. Nhắn *"Làm tiếp nhé"* nếu muốn AI tóm tắt tiến độ và chờ bạn chốt; giao việc cụ thể nếu muốn AI bắt tay làm trong phạm vi cho phép. (Nếu ứng dụng nào không tự đọc, bạn chỉ cần nhắn *"Đọc AGENTS.md rồi làm tiếp nhé."*) |
-| **Khi kết thúc phiên** | Không cần làm gì nếu đã xong việc, hoặc nhắn *"Đóng phiên"* khi muốn dừng sớm | `AGENTS.md` quy định AI tự đóng nhật ký phiên và viết lại `STATUS.md` khi hoàn thành công việc bạn giao, đồng thời làm tương tự khi bạn nhắn *"Đóng phiên"* vì cuộc trò chuyện đã dài. Do `STATUS.md` đã ghi rõ bước tiếp theo và danh sách tệp cần đọc, bạn không cần soạn prompt mở đầu cho phiên sau nữa. |
-| **Bất cứ lúc nào cần rà soát** | Nhắn `project-logbook check` | Soát lại toàn bộ dự án (kể cả dự án không thiết lập bằng skill này) để phát hiện mốc thời hạn vênh nhau, đầu việc đã xong nhưng chưa gạch, quyết định AI tự đặt ra hoặc quy tắc đã cũ, rồi hỏi bạn trước khi sửa. |
+| **Một lần lúc bắt đầu** | `project-logbook setup` | AI xem qua thư mục hiện có, hỏi tối đa hai lượt ngắn rồi đề xuất cấu trúc thư mục và bộ quy tắc. AI chỉ tạo hoặc sửa tệp sau khi bạn đồng ý. |
+| **Khi mở phiên chat mới** | *"Làm tiếp nhé."* hoặc giao việc cụ thể (không cần gọi skill) | Các ứng dụng AI đọc thư mục sẽ tự nạp `AGENTS.md`. Tệp này chỉ dẫn AI chạy kiểm tra rồi đọc `STATUS.md`, `DECISIONS.md` và nhật ký gần nhất trước khi làm gì. Nhắn *"Làm tiếp nhé."* nếu muốn AI tóm tắt tiến độ và chờ bạn chốt; giao việc cụ thể nếu muốn AI bắt tay làm trong phạm vi cho phép. (Nếu ứng dụng nào không tự nạp, bạn chỉ cần nhắn *"Đọc AGENTS.md rồi làm tiếp nhé."*) |
+| **Khi kết thúc phiên** | Không cần làm gì nếu đã xong việc, hoặc nhắn *"Đóng phiên."* khi muốn dừng sớm | `AGENTS.md` quy định AI tự đóng nhật ký phiên và viết lại `STATUS.md` khi hoàn thành công việc bạn giao, đồng thời làm tương tự khi bạn nhắn *"Đóng phiên."* vì cuộc trò chuyện đã dài. Do `STATUS.md` đã ghi rõ bước tiếp theo và danh sách tệp cần đọc, bạn không cần soạn prompt mở đầu cho phiên sau nữa. |
+| **Bất cứ lúc nào cần rà soát** | `project-logbook check` | Soát lại toàn bộ dự án (kể cả dự án không thiết lập bằng skill này) để phát hiện mốc thời hạn vênh nhau, đầu việc đã xong nhưng chưa gạch, quyết định AI tự đặt ra hoặc quy tắc đã cũ, rồi hỏi bạn trước khi sửa. |
 
 ## Hình dung trong công việc thực tế
 
-Hai tình huống dưới đây là **ví dụ giả định** minh họa cách thư mục dự án giúp công việc nghiên cứu dài ngày giữ vững mạch xuyên suốt nhiều phiên chat. Nếu muốn xem một phiên AI chạy thật kèm đủ ba bản thảo `v1`-`v3` tải về được và toàn bộ đoạn hội thoại gốc, mời bạn xem [ví dụ khảo sát thư viện](examples).
+Hai tình huống dưới đây là **ví dụ giả định** có kèm câu lệnh (prompt) cụ thể cho hai phiên chat nối tiếp nhau, giúp bạn hình dung rõ cách dùng skill trong thực tế. Nếu muốn xem một phiên AI chạy thật kèm đủ ba bản thảo `v1`-`v3` tải về được và toàn bộ đoạn hội thoại gốc, mời bạn xem [ví dụ khảo sát thư viện](examples).
 
-- **Dự án khảo sát và phân tích dữ liệu dài kỳ (từ thu thập dữ liệu đến công bố báo cáo)**
-  Một chương trình khảo sát cấp tỉnh kéo dài nhiều tháng qua các khâu: thiết kế bảng hỏi, thu thập dữ liệu thô, làm sạch số liệu, tính toán chỉ số, viết phân tích và hoàn thiện báo cáo công bố. Các nguyên tắc nền tảng (như giữ nguyên dữ liệu gốc trong `02_data_raw`, quy tắc gán trọng số và tiêu chí loại mẫu) nằm gọn trong `AGENTS.md` và `DECISIONS.md`, còn `STATUS.md` theo dõi bộ dữ liệu đang dùng, mã phân tích và chương báo cáo đang viết dở. Khi một phiên chat đã quá dài ở khâu phân tích hay bạn đổi công cụ AI trước lúc viết báo cáo, phiên mới chỉ cần đọc thư mục để giữ đúng phương pháp, nhận ra các bảng số liệu hay bản thảo bạn vừa tự sửa và làm tiếp đúng chặng kế tiếp mà không phải giải thích lại cả quy trình.
-- **Dự án viết báo cáo ngành hàng nhiều chương (nghiên cứu, chấp bút và rà soát biên tập)**
-  Một báo cáo ngành hàng gồm nhiều phần nối tiếp nhau trong hai tháng: tổng hợp tài liệu nền, phỏng vấn chuyên gia, viết từng chương, giữ thống nhất văn phong trình bày và sửa qua nhiều vòng phản biện. Thay vì phải dán prompt bàn giao dài dòng cuối mỗi buổi làm việc, bạn chỉ cần đóng phiên gọn gàng sau từng chặng: `STATUS.md` cập nhật chương nào đã xong, chương nào đang chờ số liệu mới, còn `DECISIONS.md` lưu phạm vi báo cáo, thuật ngữ thống nhất và mốc thời gian chốt số liệu. Mỗi phiên chat mới đều bám đúng cấu trúc và nguyên tắc biên tập cũ, lưu bản thảo mới tách biệt bản cũ khi sửa và báo rõ nếu có tệp bạn vừa chỉnh trực tiếp giữa hai phiên.
+### Ví dụ 1: Dự án khảo sát và phân tích dữ liệu dài kỳ (từ thu thập dữ liệu đến công bố báo cáo)
+
+Một chương trình khảo sát cấp tỉnh kéo dài sáu tháng qua các khâu thiết kế bảng hỏi, thu thập dữ liệu thô, làm sạch số liệu, tính toán chỉ số và xuất bản báo cáo cuối cùng.
+
+- **Phiên 1 (Thiết lập dự án và hoàn tất khâu xử lý dữ liệu đầu tiên):**
+  - **Prompt mở đầu:** `project-logbook setup`
+    AI xem qua thư mục, hỏi hai lượt ngắn và chờ bạn duyệt trước khi tạo `AGENTS.md`, `STATUS.md`, `DECISIONS.md` cùng `00_admin/`. Bạn chốt quy định giữ nguyên dữ liệu gốc trong `02_data_raw` ở chế độ chỉ đọc. Sau đó bạn cùng AI làm sạch tệp dữ liệu thử và thống nhất quy tắc gán trọng số mẫu.
+  - **Prompt kết thúc (khi phiên chat đã dài):** *"Chúng ta đã chốt quy tắc gán trọng số và làm sạch xong tệp thử. Phiên chat này đã dài rồi, hãy đóng phiên giúp tôi."*
+    AI ghi quy tắc gán trọng số bạn vừa duyệt vào `DECISIONS.md`, cập nhật `STATUS.md` với tệp dữ liệu sạch hiện hành và bước tiếp theo (tính điểm chỉ số), đóng nhật ký phiên và chạy `check.py`.
+- **Phiên 2 (Mở lại vài ngày sau, hoặc chuyển sang công cụ AI khác khi hết hạn mức):**
+  - **Prompt mở đầu:** *"Làm tiếp nhé."* (Hoặc *"Đọc AGENTS.md rồi làm tiếp nhé."* nếu ứng dụng không tự nạp `AGENTS.md`.)
+    AI mới đọc bộ hồ sơ trong thư mục, xác nhận lại quy tắc trọng số cùng giới hạn không sửa `02_data_raw`, báo rõ nếu phát hiện bảng số liệu nào bạn vừa tự sửa giữa hai phiên rồi đề xuất bắt đầu khâu tính chỉ số và chờ bạn gật đầu.
+  - **Prompt kết thúc:** Khi tính xong bảng chỉ số, AI tự động đóng nhật ký phiên và cập nhật `STATUS.md` sang bước viết chương kết quả (hoặc bạn nhắn *"Đóng phiên."* bất cứ lúc nào muốn dừng sớm).
+
+### Ví dụ 2: Dự án viết báo cáo ngành hàng nhiều chương (nghiên cứu, chấp bút và rà soát)
+
+Một báo cáo ngành hàng kéo dài hai tháng gồm tổng hợp tài liệu nền, phỏng vấn chuyên gia, viết từng chương, giữ thống nhất thuật ngữ và sửa qua nhiều vòng biên tập.
+
+- **Phiên 1 (Viết Chương 2 và chủ động dừng gọn giữa chương):**
+  - **Prompt mở đầu:** *"Viết Chương 2 về xu hướng thị trường theo đề cương đã duyệt, giữ đúng mốc chốt số liệu và quy ước thuật ngữ của dự án."*
+    AI đọc `AGENTS.md`, `STATUS.md` và `DECISIONS.md`, mở nhật ký phiên mới trước khi sửa tệp, tuân thủ mốc thời gian cùng bộ thuật ngữ đã chốt và lưu Chương 2 thành bản thảo mới mà không ghi đè các bản cũ.
+  - **Prompt kết thúc (muốn dừng sớm vì phiên chat đã dài):** *"Dừng lại sau mục 2.2 và đóng phiên nhé."*
+    AI lưu phần mục 2.2 vừa viết, liệt kê các số liệu cần đối chiếu thêm vào mục `Not checked` trong nhật ký phiên, viết lại `STATUS.md` đặt mục 2.3 làm bước kế tiếp và chuyển nhật ký sang `closed`.
+- **Phiên 2 (Quay lại sau khi bạn tự sửa mục 2.1 trong Word):**
+  - **Prompt mở đầu:** *"Viết nốt mục 2.3 của Chương 2."*
+    AI mới chạy `check.py`, nhận ra bạn vừa tự lưu chỉnh sửa trên bản thảo Chương 2 sau khi Phiên 1 kết thúc, giữ nguyên phần bạn sửa trong một phiên bản bản thảo mới, viết tiếp mục 2.3 theo đúng mốc số liệu cùng thuật ngữ đã thống nhất và tự đóng nhật ký khi hoàn thành.
 
 ## Cài đặt và dùng thử
 
@@ -115,21 +152,6 @@ Mở lại đúng thư mục gốc đó trong một cuộc trò chuyện hoàn t
 > *"Dự án này làm về gì, việc gì tuyệt đối không được làm, bước tiếp theo là gì và bạn đọc từ những tệp nào để biết?"*
 
 Đối chiếu câu trả lời với kế hoạch bạn vừa duyệt.
-
-## Thư mục dự án lưu giữ những gì?
-
-| Tệp | Vai trò |
-|---|---|
-| `AGENTS.md` | Mục tiêu, ngôn ngữ, sơ đồ thư mục, giới hạn bắt buộc và thứ tự đọc hồ sơ khi vào phiên |
-| `CLAUDE.md` | Một dòng dẫn duy nhất (`@AGENTS.md`) để Claude tuân theo đúng bộ quy tắc chung |
-| `00_admin/STATUS.md` | Bản thảo hiện hành, bước tiếp theo và các câu hỏi còn mở (luôn viết gọn lại, không dồn lịch sử dài dòng) |
-| `00_admin/DECISIONS.md` | Những quyết định dài hạn của bạn kèm lý do |
-| `00_admin/sessions/` | Mỗi phiên có chỉnh sửa tệp được lưu thành một nhật ký ngắn |
-| `00_admin/check.py` | Tệp Python 3.8+ chỉ đọc giúp kiểm tra hồ sơ, thời điểm lưu tệp, lỗi tiếng Việt và bản sao xung đột đồng bộ |
-
-Chỉ duy nhất thư mục `00_admin` là cố định. Dự án khảo sát có thể chia theo thiết kế, dữ liệu gốc, phân tích và báo cáo; dự án báo cáo ngành hàng có thể chia theo tài liệu nguồn, quy chuẩn biên tập, bản thảo và rà soát. Các thư mục khác chỉ được tạo khi bắt đầu có tệp đầu tiên đưa vào.
-
-Mọi hồ sơ đều là văn bản thuần túy: không cần tạo tài khoản phụ, không cần máy chủ, không có tiến trình chạy ngầm và cũng không bắt buộc dùng Git. Vì ứng dụng AI có thể gửi nội dung nó đọc lên máy chủ của nhà cung cấp, hãy kiểm tra quy định bảo mật dữ liệu của cơ quan trước khi mở tài liệu mật.
 
 ## Điểm mạnh và giới hạn cần biết rõ
 

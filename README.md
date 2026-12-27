@@ -4,9 +4,9 @@
 
 **Close the chat. Keep the project.**
 
-An add-on ("skill") for folder-based AI assistants, built with **Claude**, **ChatGPT Codex**, and **Google Antigravity** in mind, and readable by any AI app that works in your project folder. It keeps your rules, lasting decisions, current progress and session history in plain text files inside the folder, so a fresh chat can pick up a long research project, report or memo without losing context or forgetting your workflow.
+An add-on ("skill") for folder-based AI assistants, built with **Claude**, **ChatGPT Codex**, and **Google Antigravity** in mind, and readable by any AI app that works in your project folder. It stores your working rules, lasting decisions, current progress and session history in plain text files inside the folder, so every fresh chat can pick up a long research project, report or memo with the same context and workflow.
 
-[Install and try](#install-and-try) | [How it works](#how-it-works) | [Examples](#how-it-looks-in-practice) | [Tiếng Việt](README.vi.md)
+[What stays in your folder](#what-stays-in-your-folder) | [How it works](#how-it-works) | [Examples](#how-it-looks-in-practice) | [Install and try](#install-and-try) | [Tiếng Việt](README.vi.md)
 
 [![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![MIT licence](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
@@ -21,16 +21,31 @@ An add-on ("skill") for folder-based AI assistants, built with **Claude**, **Cha
 </picture>
 </p>
 
+## What stays in your folder
+
+Project Logbook treats your project folder as the stable home of project memory. While your chat threads come and go, six small plain-text files inside the folder keep every agent aligned:
+
+- **`AGENTS.md` (Project rules and session playbook):** Written once during setup and updated only when you change a rule. It records the project goal, deliverables, languages, folder map, strict limits (what an agent must never change, delete or send out) and the exact step-by-step order every agent follows when opening, working in and closing a session.
+- **`CLAUDE.md` (One-line bridge for Claude):** Holds only the single line `@AGENTS.md`, ensuring Claude reads the exact same shared rules as Codex, Antigravity and other folder-based AI apps.
+- **`00_admin/STATUS.md` (Live project snapshot):** Rewritten at the end of every session so it always reflects what is true right now rather than piling up old history. It lists current working files and drafts, the exact next steps (with which files to read for each step), open questions waiting for your decision and items waiting on other people.
+- **`00_admin/DECISIONS.md` (Lasting decisions you approved):** Records only decisions you made that later sessions must keep following, together with your reason and date (for example sample rules, terminology or cutoff dates). When a decision changes, the old wording moves to `00_admin/archive/` so agents never confuse outdated choices with active ones.
+- **`00_admin/sessions/` (Short session logs and template):** Contains `_template.md` plus one brief timestamped note for each session that modifies project files. Each note records whether the session is `open` or `closed`, which task ran, which files changed, what was checked or left unchecked, what failed and whether any files were edited outside an AI chat.
+- **`00_admin/check.py` (Read-only safety check script):** A small Python 3.8+ script that reads your folder and never modifies files. At the start and end of a session, the script checks for still-open session notes, files saved after the latest note, common cloud-sync conflict copies, oversized records and damaged accented characters on Windows.
+
+Only the `00_admin` folder is fixed. All other folders depend on your project (for instance design, raw data, analysis and reports for a survey, or sources, style guides, drafts and reviews for an industry report) and are created only when their first file arrives.
+
+Everything is plain text. You do not need an extra account, server, background process or Git. Because your AI app may send files it reads to its provider, review your institution's data rules before opening confidential material.
+
 ## Why long research projects lose momentum across AI chats
 
-Research papers, surveys and reports unfold over weeks across dozens of separate chat threads, not inside a single conversation. Four frustrations come up again and again:
+Research papers, surveys and reports unfold over weeks across dozens of separate chat threads, not inside one conversation. Without shared folder records, four problems keep coming back:
 
 - 🔁 **Repetitive manual handoffs:** Long chats consume more tokens and slow down, so you proactively close them and end up writing the same "summarize our context, key files, progress, and next steps for a fresh chat" prompt over and over.
-- 🧭 **Context drift across sessions:** Every new chat remembers some details and forgets others, forcing you to repeat scope rules, methodology choices or folder conventions.
-- 🔀 **Usage limits forcing an AI switch:** When one subscription runs out of quota and you switch to another AI app mid-project, the new agent starts blind and you waste time re-teaching the whole project from scratch.
-- ✍️ **Manual edits and unfinished chats:** You edit a draft or spreadsheet directly between chats (or a session stops halfway), and the next chat works from stale assumptions or overwrites your changes.
+- 🧭 **Context drift across sessions:** Every fresh chat remembers some details and forgets others, forcing you to repeat scope rules, methodology choices or folder conventions.
+- 🔀 **Usage limits forcing an AI switch:** When one subscription hits its quota and you switch to another AI app mid-project, the new agent starts blank and you waste time re-teaching the folder layout, rules and current status from scratch.
+- ✍️ **Manual edits and unfinished chats:** You revise a draft or spreadsheet directly between chats (or an earlier chat stops halfway), and the next chat works from stale assumptions or overwrites your changes.
 
-**Project Logbook treats your project folder as the stable home of project memory.** One guided setup creates a few small plain-text records and a read-only check script. After that, the folder structure stays steady while details evolve session by session, and every fresh chat picks up from the same rules and current status.
+Project Logbook removes that friction by moving project memory out of temporary chat windows and into the folder records listed above. The folder structure stays stable while details evolve session by session.
 
 ## How it works
 
@@ -45,21 +60,43 @@ Research papers, surveys and reports unfold over weeks across dozens of separate
 
 Project Logbook is **one skill with two commands** (`setup` and `check`). You do not need any skill command to open or close everyday chat sessions:
 
-| When | What you say | What happens |
+| Stage | What you say | What happens |
 |---|---|---|
-| **Once, at the start** | `project-logbook setup` | Inspects your folder, asks up to two short rounds of questions and proposes folders and rules. Waits for your approval before creating or changing files. |
-| **Starting a new chat** | *"Let's continue"* or your next task (no skill command) | Folder-based AI apps load `AGENTS.md` automatically. It tells the agent to run the check and read `STATUS.md`, `DECISIONS.md` and the latest session note before acting. Say *"Let's continue"* to review status and wait, or give a specific task to proceed within your limits. (If an app skips auto-loading, say *"Read AGENTS.md and let's continue."*) |
-| **Ending a chat** | Nothing when done, or *"close the session"* when stopping early | `AGENTS.md` instructs the agent to close its session note and rewrite `STATUS.md` automatically when your task finishes, and also whenever you say *"close the session"* to wrap up a long chat. Because `STATUS.md` already holds the next step and files to read, you do not need to write a starter prompt for the next chat. |
+| **Once, at the start** | `project-logbook setup` | The agent inspects your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before creating or changing files. |
+| **Opening a new chat** | *"Let's continue."* or your next task (no skill command) | Folder-based AI apps load `AGENTS.md` automatically. That file instructs the agent to run the check and read `STATUS.md`, `DECISIONS.md` and the latest session note before acting. Say *"Let's continue."* to review status and wait, or give a specific task to proceed within your limits. (If an app skips auto-loading, say *"Read AGENTS.md and let's continue."*) |
+| **Closing a chat** | Nothing when done, or *"Close the session."* when stopping early | `AGENTS.md` instructs the agent to close its session note and rewrite `STATUS.md` automatically when your task finishes, and also whenever you say *"Close the session."* to wrap up a long chat. Because `STATUS.md` already lists the next step and files to read, you do not need to write a starter prompt for the next chat. |
 | **Anytime later** | `project-logbook check` | Reviews any project (even one started without this skill) for conflicting deadlines, completed tasks still listed as open, unapproved decisions or newer rule versions, then asks before making repairs. |
 
 ## How it looks in practice
 
-The two scenarios below are **invented examples** illustrating how a shared project folder carries multi-week research across many sessions. For a recorded agent session with downloadable drafts (`v1`-`v3`) and the full transcript, see the [library survey example](examples).
+The two walkthroughs below are **invented examples** showing exact prompts across two connected chat sessions so you can see how the skill and folder records work together. For a recorded agent session with downloadable drafts (`v1`-`v3`) and the full transcript, see the [library survey example](examples).
 
-- **Multi-stage survey and data analysis (from data collection to publication)**
-  A provincial survey project runs over six months through questionnaire design, raw data collection, data cleaning, index construction, drafting and final report publication. Early decisions (such as keeping files in `02_data_raw` read-only, weighting rules and excluded respondent groups) live in `AGENTS.md` and `DECISIONS.md`, while `STATUS.md` tracks the active dataset, analysis scripts and current chapter draft. When a chat grows long during analysis or you switch AI tools before drafting the findings, the next session reads the folder, follows the exact methodology rules, spots any spreadsheet or draft edits you made yourself, and resumes at the next planned stage without re-explaining the pipeline.
-- **Multi-chapter industry report (research, drafting and review cycles)**
-  A sector report combines background desk research, expert interviews, multi-chapter drafting, house style consistency and several editorial review rounds over two months. Instead of pasting long handoff prompts at the end of every session, you close each chat cleanly as chapters progress: `STATUS.md` lists which sections are drafted, under review or waiting on updated figures, and `DECISIONS.md` keeps agreed scope, terminology and publication cutoff dates in one place. Every fresh chat picks up the same structure and drafting rules, keeps older draft versions intact when revising, and flags any manual edits you made between sessions.
+### Example 1: Multi-stage survey and data analysis (collection to publication)
+
+A six-month provincial survey moves from questionnaire design and raw data collection to cleaning, index construction and final publication.
+
+- **Session 1 (Setting up and completing the first analysis stage):**
+  - **Opening prompt:** `project-logbook setup`
+    The agent inspects the folder, asks two short rounds of questions and waits for your approval before creating `AGENTS.md`, `STATUS.md`, `DECISIONS.md` and `00_admin/`. You approve keeping raw survey files in `02_data_raw` read-only. You then work together to clean the test dataset and settle the sample weighting rule.
+  - **Closing prompt (when the chat grows long):** *"We have finalized the weighting rule and finished cleaning the test file. This chat is getting long, so please close the session."*
+    The agent records the approved weighting rule in `DECISIONS.md`, updates `STATUS.md` with the current cleaned file and next step (calculating index scores), closes the session note and runs `check.py`.
+- **Session 2 (Picking up days later, or in a different AI app after hitting a usage limit):**
+  - **Opening prompt:** *"Let's continue."* (Or *"Read AGENTS.md and let's continue."* if the app does not load `AGENTS.md` automatically.)
+    The fresh agent reads the folder records, confirms the weighting rule and read-only limit on `02_data_raw`, flags any spreadsheet you edited yourself between sessions and proposes starting the index calculation while waiting for your confirmation.
+  - **Closing prompt:** When the index tables finish, the agent closes its note and updates `STATUS.md` automatically to point to drafting the findings chapter (or you say *"Close the session."* whenever you want to pause early).
+
+### Example 2: Multi-chapter industry report (research, drafting and review)
+
+A two-month sector report combines background desk research, interviews, multi-chapter drafting, consistent terminology and multiple review rounds.
+
+- **Session 1 (Drafting Chapter 2 and pausing cleanly mid-chapter):**
+  - **Opening prompt:** *"Draft Chapter 2 on market trends using our approved outline, keeping our publication cutoff date and terminology rules."*
+    The agent reads `AGENTS.md`, `STATUS.md` and `DECISIONS.md`, opens a new session note before editing, follows the stored cutoff date and terminology choices and saves Chapter 2 as a new draft file without overwriting earlier versions.
+  - **Closing prompt (stopping before finishing the whole chapter):** *"Let's stop after section 2.2 and close the session."*
+    The agent saves section 2.2, lists unverified figures under `Not checked` in the session note, rewrites `STATUS.md` so section 2.3 is the next step and sets the note to `closed`.
+- **Session 2 (Returning after editing section 2.1 yourself in Word):**
+  - **Opening prompt:** *"Finish section 2.3 of Chapter 2."*
+    The fresh agent runs `check.py`, spots that you saved changes to the Chapter 2 draft after Session 1 closed, keeps your manual edits in a new draft version, writes section 2.3 under the same cutoff and terminology rules and closes its session note automatically once done.
 
 ## Install and try
 
@@ -82,7 +119,7 @@ https://github.com/trongtrd/project-logbook
 npx skills add trongtrd/project-logbook -g
 ```
 
-- **Google Antigravity or manual install (no terminal required):** Download [project-logbook.zip](https://github.com/trongtrd/project-logbook/releases/latest/download/project-logbook.zip) from the latest release, unzip it, and place the `project-logbook` folder (containing `SKILL.md`, without an extra nested folder) in your app's skills folder below. Note that the latest release ZIP can differ from an unreleased branch.
+- **Google Antigravity or manual install (no terminal required):** Download [project-logbook.zip](https://github.com/trongtrd/project-logbook/releases/latest/download/project-logbook.zip) from the latest release, unzip it and place the `project-logbook` folder (containing `SKILL.md`, without an extra nested folder) in your app's skills folder below. Note that the latest release ZIP can differ from an unreleased branch.
 
 | App | Skills folder or install method |
 |---|---|
@@ -104,7 +141,7 @@ Confirm that the path ends with `skills/project-logbook/SKILL.md` (not a duplica
 
 ### 2. Verify and set up a project
 
-1. **Restart your AI app**, open your project's top folder in a new chat, and ask:
+1. **Restart your AI app**, open your project's top folder in a new chat and ask:
    > *"Which project-logbook commands are available? Read the skill and tell me its version without changing files."*
    Expect `setup` and `check`.
 2. **Run setup:** Type `project-logbook setup`. Review the proposed languages, folders, protected originals and approval limits before saying yes. If an agent starts writing before you approve, stop it and inspect what changed.
@@ -116,21 +153,6 @@ Reopen the same top project folder in a brand-new chat (or in a second AI app) a
 
 Compare the answer with the plan you approved.
 
-## What stays in your folder
-
-| File | Purpose |
-|---|---|
-| `AGENTS.md` | Project goal, languages, folder map, strict limits and the session reading order |
-| `CLAUDE.md` | Single-line pointer (`@AGENTS.md`) so Claude follows the exact same rules |
-| `00_admin/STATUS.md` | Current drafts, next steps and open questions (rewritten, never bloated) |
-| `00_admin/DECISIONS.md` | Your lasting decisions and why you made them |
-| `00_admin/sessions/` | One short note per session that edits files |
-| `00_admin/check.py` | Read-only Python 3.8+ script checking records, save times, encoding and sync conflict copies |
-
-Only `00_admin` is fixed. A survey might have folders for design, raw data, analysis and reports; an industry report might organize sources, style guides, drafts and reviews. Other folders are created only when their first file arrives.
-
-Everything is plain text. No extra account, server, background process or Git is required. Because your AI app may send files it reads to its provider, check your institution's data rules before opening confidential material.
-
 ## What it can and cannot reliably do
 
 **What it helps with:**
@@ -140,7 +162,7 @@ Everything is plain text. No extra account, server, background process or Git is
 
 **Limits to know before relying on it:**
 - **Rules guide agents; they cannot enforce compliance or lock files.** Keep only one active editor or chat per document at a time.
-- **No automatic data, statistical or legal verification.** Keeping a manual edit is separate from verifying whether a number, calculation or citation is right.
+- **No automatic data, statistical or legal verification.** Preserving a manual edit is separate from verifying whether a number, calculation or citation is right.
 - **Save-time checks have blind spots.** Comparing timestamps can miss deletions, renames or copied files that keep older dates; Git checkouts and cloud sync can trigger false alarms. In 1.2, edits within 60 seconds of a note are flagged as possible outside edits (use `--all` for full path lists).
 - **Scoped text and Python checks.** The checker samples text from up to ten recent documents and three notes, skipping hidden folders, configured exclusions and common software library folders; conflict copy names vary by sync service. Without Python 3.8+, the agent can only perform a partial manual review, and if script output lacks `Checked:`, completion is not confirmed.
 
