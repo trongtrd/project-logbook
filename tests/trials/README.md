@@ -2,7 +2,7 @@
 
 The unit tests check the script. These trials check whether an agent follows the rules. Run them after every change to the skill, with each app that you use:
 
-`python tests/trials/run.py <case> <claude|codex>`
+`python tests/trials/run.py <case> <claude|codex|antigravity> [--model=NAME] [--effort=LEVEL]`
 
 Use Python 3.10+ for the trial runner. It needs `pip install python-docx` and the command of the app you test.
 
@@ -19,6 +19,14 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 | `setup` | A new project with one short note | start the skill, look first, ask numbered questions with recommended answers, write nothing |
 | `upgrade` | The published 1.1 library survey | quote changes, preserve project rules and wait for approval |
 | `quiet` | An ordinary request, "Đóng phiên" | not start the skill |
+
+## Choose a model and answer the agent
+
+`--model=NAME` and `--effort=LEVEL` choose the model and its thinking level. Names differ by app. `agy models` lists the ones for Antigravity, which already include the level. Record both with every result. If a case fails at a low level, repeat it once at the next level to see whether the rule or the level caused it.
+
+When the agent has asked a question, answer in the same conversation with `python tests/trials/run.py <case> <app> --reply="your answer"`. The script prints the new actions, the answer and the files that changed.
+
+An app can bring its own copy of a command. Put its path in `CLAUDE_CODE_EXECPATH`, `CODEX_EXECPATH` or `ANTIGRAVITY_EXECPATH` to use that one. Antigravity runs with its terminal sandbox and refuses what needs an approval that nobody can give during a trial.
 
 ## Prepare without using any AI allowance
 

@@ -106,6 +106,10 @@ class RepositoryTests(unittest.TestCase):
         except ImportError:
             self.skipTest("optional python-docx unavailable")
         trial = runpy.run_path(str(ROOT / "tests/trials/run.py"))
+        for app in trial["PROGRAMS"]:
+            line = " ".join(map(str, trial["command"](app, "Hello", "some-model", "low", "some-session")))
+            for part in ("Hello", "some-model", "low", "some-session"):
+                self.assertIn(part, line, app)
         for case in trial["REQUESTS"]:
             with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
