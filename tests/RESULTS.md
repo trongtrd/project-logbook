@@ -95,7 +95,7 @@ Codex and Claude had already closed their note after the single sentence. In the
 
 After the first run the rule was changed to ask for a message of its own before any other file is opened. In the second run Claude's record shows a note of two sentences at that point, with the late edit and the next steps, instead of the five lines. Asked afterwards, Claude said that it had sent the full summary. The record does not contain it. Claude Code may shorten messages that are followed directly by more work, but this was not confirmed. **This part of the test did not pass in Claude.** After "Let's continue the project." the summary is the final answer of the turn, and all three apps showed it in full.
 
-Not tried after this change: the cases `story`, `upgrade` and `setup`.
+Not tried after this change: the cases `story`, `upgrade` and `setup`. The case `cold` ("Let's continue the project.") was run before the rule was made clearer and was not repeated with the new wording.
 
 Limits: one run per case and app unless stated, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
 
