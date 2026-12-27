@@ -52,8 +52,8 @@ STORY_COPY = {
         "title_narrow": "One project folder across many chats",
         "subtitle": "Project = Folder | Works with any folder-based AI app",
         "desc": (
-            "Your local or cloud project folder acts as the stable structural foundation across "
-            "Session 1, Session 2, and Session 3. Each chat session reads rules, progress, and "
+            "The project folder on your computer or in the cloud stays the same across "
+            "Session 1, Session 2 and Session 3. Each chat session reads rules, progress, and "
             "decisions from the folder at the start, logs work and follows project rules during "
             "the session, and updates STATUS.md, DECISIONS.md, and session notes when closing so "
             "the next session picks up seamlessly in the same or another AI app."
@@ -108,8 +108,8 @@ STORY_COPY = {
         "title_narrow": "Một thư mục dự án qua nhiều phiên chat",
         "subtitle": "Dự án = Thư mục | Mọi ứng dụng AI đọc thư mục",
         "desc": (
-            "Thư mục dự án trên máy tính hoặc đám mây đóng vai trò hạ tầng cấu trúc ổn định "
-            "xuyên suốt Phiên 1, Phiên 2 và Phiên 3. Đầu mỗi phiên, AI đọc quy tắc, tiến độ và "
+            "Thư mục dự án trên máy tính hoặc đám mây được giữ nguyên "
+            "qua Phiên 1, Phiên 2 và Phiên 3. Đầu mỗi phiên, AI đọc quy tắc, tiến độ và "
             "quyết định từ thư mục; trong phiên, AI làm việc theo quy trình và mở nhật ký; cuối "
             "phiên, AI cập nhật STATUS.md, DECISIONS.md và đóng nhật ký để phiên kế tiếp nối mạch "
             "ngay cả khi bạn đổi sang ứng dụng AI khác."

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="496" viewBox="0 0 960 496" role="img" aria-labelledby="story-vi-wide-light-title story-vi-wide-light-desc">
 <title id="story-vi-wide-light-title">Một thư mục dự án xuyên suốt nhiều phiên chat</title>
-<desc id="story-vi-wide-light-desc">Thư mục dự án trên máy tính hoặc đám mây đóng vai trò hạ tầng cấu trúc ổn định xuyên suốt Phiên 1, Phiên 2 và Phiên 3. Đầu mỗi phiên, AI đọc quy tắc, tiến độ và quyết định từ thư mục; trong phiên, AI làm việc theo quy trình và mở nhật ký; cuối phiên, AI cập nhật STATUS.md, DECISIONS.md và đóng nhật ký để phiên kế tiếp nối mạch ngay cả khi bạn đổi sang ứng dụng AI khác.</desc>
+<desc id="story-vi-wide-light-desc">Thư mục dự án trên máy tính hoặc đám mây được giữ nguyên qua Phiên 1, Phiên 2 và Phiên 3. Đầu mỗi phiên, AI đọc quy tắc, tiến độ và quyết định từ thư mục; trong phiên, AI làm việc theo quy trình và mở nhật ký; cuối phiên, AI cập nhật STATUS.md, DECISIONS.md và đóng nhật ký để phiên kế tiếp nối mạch ngay cả khi bạn đổi sang ứng dụng AI khác.</desc>
 <defs>
 <marker id="story-vi-wide-light-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/></marker>
 <marker id="story-vi-wide-light-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a73a19"/></marker>

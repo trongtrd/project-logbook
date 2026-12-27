@@ -1,5 +1,7 @@
 # Example: a library survey
 
+This page follows a recorded session. For a short invented story about a longer report, see [a report with several chapters](industry-report.md).
+
 [library-survey](library-survey) is an invented project. A chat stopped while drafting a report. Someone edited the unfinished document in Word. A fresh Claude Code session then asked whether the earlier session was still running.
 
 ## Compare the drafts

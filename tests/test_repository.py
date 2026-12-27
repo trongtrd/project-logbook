@@ -29,15 +29,17 @@ class RepositoryTests(unittest.TestCase):
                 self.assertEqual(svg, drawing.svg())
 
     def test_readme_parity(self):
-        en, vi = (read(ROOT / name) for name in ("README.md", "README.vi.md"))
-        for pattern in [r"`([^`\n]+)`", r"https?://[^)\s]+", r"docs/images/[^\"]+\.svg"]:
-            self.assertCountEqual(re.findall(pattern, en), re.findall(pattern, vi.replace("-vi-", "-en-")))
-        for text in (en, vi):
-            for target in re.findall(r"\]\(([^)]+)\)", text):
-                if not target.startswith(("#", "https:")):
-                    self.assertTrue((ROOT / target.split("#")[0]).exists(), target)
-            for path in re.findall(r'(?:src|srcset)="([^"]+)"', text):
-                self.assertTrue((ROOT / path).is_file(), path)
+        for page in ("README", "examples/industry-report"):
+            folder = (ROOT / page).parent
+            en, vi = (read(ROOT / (page + end)) for end in (".md", ".vi.md"))
+            for pattern in [r"`([^`\n]+)`", r"https?://[^)\s]+", r"docs/images/[^\"]+\.svg"]:
+                self.assertCountEqual(re.findall(pattern, en), re.findall(pattern, vi.replace("-vi-", "-en-")))
+            for text in (en, vi):
+                for target in re.findall(r"\]\(([^)]+)\)", text):
+                    if not target.startswith(("#", "https:")):
+                        self.assertTrue((folder / target.split("#")[0]).exists(), target)
+                for path in re.findall(r'(?:src|srcset)="([^"]+)"', text):
+                    self.assertTrue((folder / path).is_file(), path)
 
     def test_example_uses_current_rules(self):
         for a, b in [("scripts/check.py", "00_admin/check.py"),

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="772" viewBox="0 0 360 772" role="img" aria-labelledby="story-en-narrow-light-title story-en-narrow-light-desc">
 <title id="story-en-narrow-light-title">One stable project folder across many chat sessions</title>
-<desc id="story-en-narrow-light-desc">Your local or cloud project folder acts as the stable structural foundation across Session 1, Session 2, and Session 3. Each chat session reads rules, progress, and decisions from the folder at the start, logs work and follows project rules during the session, and updates STATUS.md, DECISIONS.md, and session notes when closing so the next session picks up seamlessly in the same or another AI app.</desc>
+<desc id="story-en-narrow-light-desc">The project folder on your computer or in the cloud stays the same across Session 1, Session 2 and Session 3. Each chat session reads rules, progress, and decisions from the folder at the start, logs work and follows project rules during the session, and updates STATUS.md, DECISIONS.md, and session notes when closing so the next session picks up seamlessly in the same or another AI app.</desc>
 <defs>
 <marker id="story-en-narrow-light-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/></marker>
 <marker id="story-en-narrow-light-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a73a19"/></marker>

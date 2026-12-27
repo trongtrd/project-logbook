@@ -11,7 +11,7 @@ You can also review the [example](examples) or suggest clearer wording in either
 1. Work on a branch. Reproduce the issue with a minimal invented project. For agent behaviour, use the [trial guide](tests/trials/README.md). Agent trials require a separate CLI, credentials and usage allowance.
 2. Run `python -m unittest discover tests`. The checker and core tests use Python 3.8+. Python 3.10+ and `python-docx` enable the trial fixture tests.
 3. If copied rules or scripts change, update the version, changelog, example and upgrade tests. Keep earlier fixtures unchanged.
-4. Keep both READMEs aligned. Run `python tools/draw_images.py` on Python 3.10+ for SVGs. For the social card use `python tools/draw_images.py --png` on Windows with Pillow and Segoe UI. Review both layouts in both themes.
+4. Keep both READMEs aligned, and both versions of `examples/industry-report.md`. Run `python tools/draw_images.py` on Python 3.10+ for SVGs. For the social card use `python tools/draw_images.py --png` on Windows with Pillow and Segoe UI. Review both layouts in both themes.
 5. In the pull request, list what changed, what you verified, failures and any skipped checks. Credit sources and retain the MIT licence. Never include private logs or real project files.
 
 ## Credits
