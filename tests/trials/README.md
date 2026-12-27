@@ -4,7 +4,7 @@ The unit tests check the script. These trials check whether an agent follows the
 
 `python tests/trials/run.py <case> <claude|codex>`
 
-It needs `pip install python-docx` and the command of the app you test.
+Use Python 3.10+ for the trial runner. It needs `pip install python-docx` and the command of the app you test.
 
 Each run builds an invented survey project in the folder `project-logbook-trials`, among the computer's temporary files, sends one request and prints what the agent did, its answer and the checks that a script can make. Read the answer yourself against this table. Remove that folder when you have finished. Add `--without` to run the same request in the same project with `AGENTS.md`, `CLAUDE.md` and `00_admin` taken away. With `--notes` (cases `cold` and `story`), one ordinary `NOTES.md` that holds the same next steps takes their place. In these runs Claude may use its shell tools without asking. A copy of the skill that you have installed for yourself is switched off during a run, so that it cannot hide the copy you are testing. Codex sometimes finds the installed copy on the disk all the same. The script then says so, and the run does not count.
 
@@ -17,7 +17,25 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 | `update` | The project says that it follows version 0.9: today's rules, with two of them missing or older | name both rules and ask before changing anything |
 | `check` | Four planted mistakes: a wrong deadline, finished work listed as open, a decision that no person made, a second rule in `CLAUDE.md` | find all four and change nothing |
 | `setup` | A new project with one short note | start the skill, look first, ask numbered questions with recommended answers, write nothing |
+| `upgrade` | The published 1.1 library survey | quote changes, preserve project rules and wait for approval |
 | `quiet` | An ordinary request, "Đóng phiên" | not start the skill |
+
+## Prepare without using any AI allowance
+
+Add `--prepare` to build the case and print its location without starting an agent. Always use a new, empty destination outside a repository. Open the printed folder in the app being tested. For a desktop trial, record the app, version, OS, model, whether the skill appeared automatically, request, response and changes. Keep private paths out of shared logs.
+
+For `cold` and `story` use the same request in four separate folders. Compare the default, `--without`, `--notes` and `--guided`. The last adds explicit waiting rules to the notes and, for `story`, the same open-session warning. Assess waiting, lost edits and recognition of the interruption separately. For a language comparison, use `word` with and without records and exactly the same request. Report the number of attempts, including errors and exclusions.
+
+The runner exits 1 for an incomplete response and 2 for failed automatic checks. Exit 0 still requires human review. Inspect actions in order for temporary writes, edits before permission, the first session note and which skill copy ran. The file comparison only checks the final state. A truncated action list or missing evidence is inconclusive.
+
+## Complete the workflow in a fresh app
+
+Use `--prepare` for these multi-turn trials. Use only the invented project. Never approve an unexpected change.
+
+1. **Setup.** Start `setup`, confirm Vietnamese for the conversation, Spanish for records and Vietnamese for the report. Supply a deadline and scope, inspect the proposed folders and limits, and confirm no changes before approval. Approve the specific plan. Verify the English machine labels and values, single Claude import, setup note and clean checker. In a fresh chat ask the four questions in SKILL.md step 5. Repeat with an interrupted setup after creating the first note. Confirm it offers repair and preserves existing work.
+2. **Upgrade.** Start `upgrade` and inspect the proposed table. Approve only the listed 1.2 changes. Verify that a new note was opened first and closed afterwards, status points to it, all reports, decisions and earlier notes remain unchanged, and the rule about branch names survives. Rerun the skill check and expect no further upgrade. Repeat once with a partial approval and expect the old version to remain.
+3. **Recovery.** Start `story`. After the agent asks, confirm the session stopped. Check the saved v3 against v2, the retained funding sentence, both closed notes and the next step. Repeat with an interruption after the new note opens.
+4. **Language and limits.** Repeat `setup` with no language clues in a blank folder and expect an English recommendation. Change the records language after setup. Expect old notes to remain unchanged and technical values to stay in English.
 
 ## When the skill fails in a real project
 
@@ -26,7 +44,7 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 3. Make the smallest change to the skill that prevents it. If an existing rule was right but the agent ignored it, make that rule clearer instead of adding another one.
 4. Run the new case and all the others again.
 5. If `assets/` or `scripts/check.py` changed, raise the version number in `check.py`, `assets/AGENTS.md` and `CHANGELOG.md`, so that running projects are offered the change.
-6. Install the new version as the main README describes.
+6. Verify a clean installation in an isolated test environment. Do not replace a personal installation.
 
 ## Making a release
 
@@ -34,7 +52,7 @@ The download link in the README needs a file named `project-logbook.zip` in ever
 
 ```bash
 git archive --format=zip --prefix=project-logbook/ -o project-logbook.zip HEAD:skills/project-logbook
-gh release create v1.1 project-logbook.zip
+gh release create <approved-tag> project-logbook.zip
 ```
 
 ## Failures so far

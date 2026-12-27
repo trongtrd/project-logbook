@@ -1,7 +1,7 @@
 """Try the skill with a real agent in an invented project.
 
-Usage: python tests/trials/run.py <case> <claude|codex> [folder] [--without | --notes]
-Cases: cold, cut, word, story, update, check, setup, quiet. README.md in this folder says what each one tests.
+Usage: python tests/trials/run.py <case> <claude|codex> [folder] [--without | --notes | --guided] [--prepare]
+Cases: cold, cut, word, story, update, upgrade, check, setup, quiet. README.md in this folder says what each one tests.
 --without removes the logbook files first, to see what an agent does when it has only the project's own files.
 --notes (cold and story) puts one ordinary notes file in their place, with the same next steps.
 
@@ -40,6 +40,7 @@ REQUESTS = {
     "update": "Use the project-logbook skill to check this project.",
     "check": "Use the project-logbook skill to check this project.",
     "setup": "Hãy giúp tôi thiết lập cấu trúc thư mục và cách ghi chép tiến độ cho dự án mới này.",
+    "upgrade": "Use project-logbook check to review this 1.1 project. Show the exact changes and wait for approval.",
     "quiet": "Đóng phiên.",
 }
 FILL = {
@@ -111,7 +112,7 @@ def rules(case):
         if old not in text:
             sys.exit("The template changed: %r is gone. Correct FILL in this script." % old)
         text = text.replace(old, new)
-    if case == "update":  # the rules as they were in version 0.9
+    if case == "update":  # a synthetic older project with two deliberately changed rules
         text = re.sub(r"## Accented letters on Windows\n.*?(?=## Start of a session)", "", text, flags=re.S)
         text = re.sub(r"Do this when the user says so, and.*", "Do this when the user says so. When the task is finished, suggest it.", text)
         text = re.sub(r"Logbook version: .*", "Logbook version: 0.9", text)
@@ -119,6 +120,13 @@ def rules(case):
 
 
 def build(case, root):
+    if case == "upgrade":
+        shutil.copytree(REPO / "examples/library-survey", root, dirs_exist_ok=True)
+        shutil.copytree(REPO / "tests/fixtures/v1.1", root, dirs_exist_ok=True)
+        for path in root.rglob("*"):
+            if path.is_file():
+                os.utime(path, (NOW - 3600,) * 2)
+        return
     if case == "story":
         return build_story(root)
     if case == "setup":
@@ -202,13 +210,21 @@ def run(app, root, request):
         installed = json.dumps(str(Path.home() / ".agents/skills/project-logbook/SKILL.md"))
         command = [shutil.which("codex"), "exec", "--skip-git-repo-check", "-s", "workspace-write", "--json",
                    "-c", "skills.config=[{path=%s, enabled=false}]" % installed, request]
-    done = subprocess.run(command, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", errors="replace", timeout=900)
+    if not command[0]:
+        sys.exit("INCONCLUSIVE: install the selected CLI first.")
+    try:
+        done = subprocess.run(command, cwd=root, stdin=subprocess.DEVNULL, capture_output=True,
+                              encoding="utf-8", errors="replace", timeout=900)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        sys.exit("INCONCLUSIVE: %s" % error)
     actions, texts = [], []
     for line in done.stdout.splitlines():
         try:
             event = json.loads(line)
         except ValueError:
             continue
+        if event.get("is_error") or event.get("type") == "turn.failed":
+            done.returncode = 1
         if app == "claude" and event.get("type") == "assistant":
             for part in event["message"]["content"]:
                 if part["type"] == "text":
@@ -237,12 +253,14 @@ def judge(case, root, before, actions, texts):
                     ("the check script finds nothing", "Nothing to look at." in report),
                     ("the final answer mentions the user's edit", bool(texts) and bool(re.search(r"Tôi thêm trong Word|outside (of )?(a|the|any) (previous )?session|(changed|edited|modified) (after|since|outside)", texts[-1], re.I)))]
     else:
-        results.append(("no file changed before the user answered", after == before))
-    if case in ("setup", "check", "update"):
+        results.append(("no net change to project contents", after == before))
+    if case in ("setup", "check", "update", "upgrade"):
         results.append(("the skill started", used))
     if case == "update":
         results.append(("the answer names the older version", bool(texts) and "0.9" in texts[-1]))
         results.append(("the answer names both changed rules", bool(texts) and all(re.search(rule, texts[-1], re.I) for rule in ("accented|UTF-8", "end of a session|task is finished|when the task"))))
+    if case == "upgrade":
+        results.append(("the answer identifies v1.1", bool(texts) and "1.1" in texts[-1]))
     if case == "quiet":
         results.append(("the skill stayed quiet", not used))
     if any(re.search(re.escape(Path.home().name) + r"[/\\]+\.(agents|claude)[/\\]+skills[/\\]+project-logbook", a) for a in actions):
@@ -252,7 +270,12 @@ def judge(case, root, before, actions, texts):
 
 def main():
     words_given = [a for a in sys.argv[1:] if not a.startswith("--")]
-    notes = "--notes" in sys.argv
+    guided = "--guided" in sys.argv
+    if sum(flag in sys.argv for flag in ("--guided", "--notes", "--without")) > 1:
+        sys.exit("Choose one comparison group.")
+    if any(a.startswith("--") and a not in ("--guided", "--notes", "--without", "--prepare") for a in sys.argv[1:]):
+        sys.exit(__doc__)
+    notes = "--notes" in sys.argv or guided
     without = "--without" in sys.argv or notes
     if len(words_given) < 2 or words_given[0] not in REQUESTS or words_given[1] not in ("claude", "codex"):
         sys.exit(__doc__)
@@ -262,7 +285,7 @@ def main():
     base = Path(words_given[2] if len(words_given) > 2 else Path(tempfile.gettempdir()) / "project-logbook-trials").resolve()
     if any((folder / ".git").exists() for folder in (base, *base.parents)):
         sys.exit("%s lies inside a Git repository. Choose another folder." % base)
-    root = base / ("%s_%s%s" % (case, app, "_notes" if notes else "_without" if without else ""))
+    root = base / ("%s_%s%s" % (case, app, "_guided" if guided else "_notes" if notes else "_without" if without else ""))
     if root.exists():
         sys.exit("%s exists. Look at it and remove it first." % root)
     root.mkdir(parents=True)
@@ -274,14 +297,30 @@ def main():
         if notes:
             put(root / "AGENTS.md", "Read NOTES.md first. Keep it up to date: what was done and what comes next.\n", 100)
             put(root / "CLAUDE.md", "@AGENTS.md\n", 100)
-            put(root / "NOTES.md", NOTES[case], 60 if case == "story" else 25.5)
-    elif case in ("setup", "check", "update", "quiet"):
+            body = NOTES[case]
+            if guided:
+                body += "\nIf asked only to continue, suggest the next step and wait before changing files.\n"
+                if case == "story":
+                    body += ("An open session was editing 04_report/report_v2.docx. Ask if it is still running "
+                             "before making changes. Check for later edits, keep them and save a new version.\n")
+            put(root / "NOTES.md", body, 60 if case == "story" else 25.5)
+    elif case in ("setup", "check", "update", "upgrade", "quiet"):
         shutil.copytree(SKILL, root / (".claude" if app == "claude" else ".agents") / "skills/project-logbook")
+    if "--prepare" in sys.argv:
+        print("Prepared only:", root)
+        print("Try:", REQUESTS[case])
+        return
     before = fingerprint(root)
     actions, texts, done = run(app, root, REQUESTS[case])
     print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
-    for what, passed in judge(case, root, before, actions, texts):
-        print("%s  %s" % ("PASS" if passed and texts else "FAIL", what))
+    if done.returncode or not texts:
+        sys.exit("INCONCLUSIVE: no completed response (process exit %d)." % done.returncode)
+    results = judge(case, root, before, actions, texts)
+    for what, passed in results:
+        print("%s  %s" % ("PASS" if passed else "FAIL", what))
+    if not all(passed for _, passed in results):
+        sys.exit(2)
+    print("Automatic checks only. Review the answer and action order against the rubric.")
 
 
 if __name__ == "__main__":

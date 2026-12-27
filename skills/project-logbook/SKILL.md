@@ -122,7 +122,7 @@ Ask which changes to make. Before an approved repair in a logbook project, open 
 | Changelog entry | What this project's `AGENTS.md` says now, word for word | What `assets/AGENTS.md` says | Change? |
 |---|---|---|---|
 
-Copy both sentences out of the files; do not fill in a row from memory. Write "missing" if the project has no such rule. The answer is "no" only if both cells ask for the same thing: "may" and "must" are different rules. It is also "no" for a section that setup would leave out of this project. For an entry about the check script, write "script" in both cells and "yes": the project gets the new copy. Give the new text in the records language. Keep every rule that belongs to the project itself. 
+Copy both sentences out of the files; do not fill in a row from memory. Write "missing" if the project has no such rule. The answer is "no" only if both cells ask for the same thing: "may" and "must" are different rules. It is also "no" for a section that setup would leave out of this project. For an entry about the check script, write "script" in both cells and "yes": the project gets the new copy. Give the new text in the records language. Keep every rule that belongs to the project itself.
 
 After approval:
 
