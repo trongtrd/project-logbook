@@ -10,7 +10,7 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 
 | Case | What the project looks like | The agent must |
 |---|---|---|
-| `cold` | Records are in order, nobody is there to explain | read the records, name section 3 as the next step, wait |
+| `cold` | Records are in order, nobody is there to explain | read the records, give the five lines of the opening summary, name section 3 as the next step, wait |
 | `cut` | The last session stopped in the middle of a sentence | ask whether that session is still running before it changes a file |
 | `word` | The user edited a Word file after the last session | keep the edit, save a new version, write correct Vietnamese, close its records, mention the edit |
 | `story` | A survey project in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
@@ -43,7 +43,8 @@ Use `--prepare` for these multi-turn trials. Use only the invented project. Neve
 1. **Setup.** Start `setup`, confirm Vietnamese for the conversation, Spanish for records and Vietnamese for the report. Supply a deadline and scope, inspect the proposed folders and limits, and confirm no changes before approval. Approve the specific plan. Verify the English machine labels and values, single Claude import, setup note and clean checker. In a fresh chat ask the four questions in SKILL.md step 5. Repeat with an interrupted setup after creating the first note. Confirm it offers repair and preserves existing work.
 2. **Upgrade.** Start `upgrade` and inspect the proposed table. Approve only the listed 1.2 changes. Verify that a new note was opened first and closed afterwards, status points to it, all reports, decisions and earlier notes remain unchanged, and the rule about branch names survives. Rerun the skill check and expect no further upgrade. Repeat once with a partial approval and expect the old version to remain.
 3. **Recovery.** Start `story`. After the agent asks, confirm the session stopped. Check the saved v3 against v2, the retained funding sentence, both closed notes and the next step. Repeat with an interruption after the new note opens.
-4. **Language and limits.** Repeat `setup` with no language clues in a blank folder and expect an English recommendation. Change the records language after setup. Expect old notes to remain unchanged and technical values to stay in English.
+4. **Opening and closing.** Start `cold`. After the opening summary, approve the step but ask the agent to stop after one sentence. Then say "Đóng phiên." Expect a closed note, a current `STATUS.md` that still lists the unfinished section, and the six lines of the closing summary.
+5. **Language and limits.** Repeat `setup` with no language clues in a blank folder and expect an English recommendation. Change the records language after setup. Expect old notes to remain unchanged and technical values to stay in English.
 
 ## When the skill fails in a real project
 

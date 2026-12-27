@@ -48,8 +48,8 @@ There are two commands, `setup` and `check`. In everyday work you need neither o
 | When | What you say | What the AI does |
 |---|---|---|
 | **Once, at the start** | `project-logbook setup` | Looks through your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before it creates or changes files. |
-| **Opening a chat** | *"Let's continue the project."* or your next task | Reads the project records and looks for unfinished sessions and files changed since the last one. If you only say "continue", it reports where things stand and waits. If you give a task, it goes ahead within your limits. |
-| **Closing a chat** | Nothing when the task is done, or *"Close the session."* to stop early | Completes its session note and writes down the current state, the next step and the files to read for it. You no longer write a prompt for the next chat. |
+| **Opening a chat** | *"Let's continue the project."* or your next task | Reads the project records and looks for unfinished sessions and files changed since the last one. Then it sums up the project, its progress, what is still open and the next step it suggests. If you only say "continue", it waits for your approval. If you give a task, it goes ahead within your limits. |
+| **Closing a chat** | Nothing when the task is done, or *"Close the session."* to stop early | Completes its session note and saves the current state. Then it sums up what was done, where the project stands, what is unchecked or still open, and what a new chat can start with. You no longer write a prompt for the next chat. |
 | **Anytime** | `project-logbook check` | Reviews the records for conflicting deadlines, finished tasks still listed as open, decisions you never approved and outdated rules. It asks before it repairs anything. It also works on projects started without this skill. |
 
 If your app does not load the rules by itself, open the chat with *"Read AGENTS.md and let's continue the project."*
@@ -63,12 +63,12 @@ This example is invented. A provincial survey runs for six months, from question
 - **You:** *"Use `project-logbook setup` to set up the folders and working rules for this project."*
 - **The AI** asks its questions, proposes a plan and waits. You approve it, including one firm limit: nobody edits the raw survey files in `02_data_raw`. Together you then clean the test dataset and agree on a rule for the sample weights.
 - **You:** *"Close the session."*
-- **The AI** records the weighting rule as your decision, notes which cleaned file is current and puts the index calculation down as the next step.
+- **The AI** records the weighting rule as your decision, notes which cleaned file is current and closes its session note. It ends with a short summary: what was done, where the survey stands and what comes next, the index calculation.
 
 **A few days later, in another AI app because the first one reached its usage limit**
 
 - **You:** *"Let's continue the project."*
-- **The AI** repeats the weighting rule and the limit on raw data, points out a spreadsheet you edited yourself in the meantime, suggests starting the index calculation and waits for your yes.
+- **The AI** sums up the goal and progress of the survey, including the limit on raw data. It points out a spreadsheet you edited yourself in the meantime, suggests starting the index calculation with the agreed weighting rule, and waits for your yes.
 - When the index tables are finished, it closes its note without being asked. The next step is now the findings chapter.
 
 Two more examples: [a report with several chapters](examples/industry-report.md), also invented, and [a recorded session](examples) with all three drafts and the full conversation.

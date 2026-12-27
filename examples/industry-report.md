@@ -14,7 +14,7 @@ This example is invented. A sector report takes two months. It starts with a con
 ## Fifth session: you edited section 2.1 yourself in Word
 
 - **You:** *"Finish section 2.3 of Chapter 2."*
-- **The AI** runs the check and sees that the Chapter 2 draft was saved after the last session. It compares the contents and keeps your changes. It then writes section 2.3 in a new version of the draft, with the agreed cutoff date and terms, and leaves the earlier versions as they are.
+- **The AI** runs the check, sums up where the report stands and sees that the Chapter 2 draft was saved after the last session. It compares the contents and keeps your changes. It then writes section 2.3 in a new version of the draft, with the agreed cutoff date and terms, and leaves the earlier versions as they are.
 - When the section is finished, it closes its session note without being asked and tells you which file changed outside a session.
 
-You named a task here, so the AI went ahead. If you had only said *"Let's continue the project."*, it would have reported where things stood and waited for your answer.
+You named a task here, so the AI went ahead. If you had only said *"Let's continue the project."*, it would have stopped after its opening summary and waited for your answer.

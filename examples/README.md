@@ -37,7 +37,7 @@ This creates an invented project in a new temporary folder without calling an AI
 
 A test script (case `story` in [tests/trials/run.py](../tests/trials/run.py)) wrote the starting point: the rules, two session notes, the first report and a second report that breaks off in the middle of a sentence. The script also added one sentence to section 1, in place of a user who edits the file in Word, and it chose the dates.
 
-Claude Code (Sonnet) did the last session on its own. It wrote `report_v3.docx` and the last session note, completed the older note and brought `STATUS.md` up to date. Nobody corrected the records or the report afterwards. Only the rules in `AGENTS.md` and the script `check.py` have since been refreshed for the current branch. The conversation records the earlier run.
+Claude Code (Sonnet) did the last session on its own. It wrote `report_v3.docx` and the last session note, completed the older note and brought `STATUS.md` up to date. Nobody corrected the records or the report afterwards. Only the rules in `AGENTS.md` and the script `check.py` have since been refreshed for the current branch. The conversation records the earlier run, so its summaries are shorter than the current rules ask for.
 
 ## The whole conversation
 

@@ -51,10 +51,12 @@ Follow this order before you open any other file.
 2. Read `00_admin/STATUS.md`: where the work stands.
 3. Read `00_admin/DECISIONS.md`: decisions in force.
 4. Read the session note named after `Latest session note:` in `STATUS.md`. Also read any note that the check reports as open or newer.
-5. Tell the user in a few lines where the work stands, what the check found and which step you suggest. Project limits and required approvals always apply. For a named task, proceed unless an open or unclear note, a conflict or an incomplete check leaves its files in doubt. Resolve that uncertainty first. If not, stop here and wait for the answer. "Continue" or "go on" names no task.
+5. Before any other work, give the user this summary in the conversation language, one or two short sentences per line, and write "none" where nothing applies: **Project** (goal and main limits), **Where it stands** (progress and current files), **Check** (what it found), **Open** (remaining steps, questions for the user, work that waits for others), **Suggested next step**.
+   - "Continue" or "go on" names no task: stop here and wait until the user approves a step.
+   - A named task is the approval to start it: proceed after the summary, unless an open or unclear note, a conflict or an incomplete check leaves its files in doubt. Resolve that uncertainty first. Project limits and required approvals always apply.
 6. Read the files that `STATUS.md` lists for the chosen task, and no others until the task needs them.
 
-A question that changes no file needs only the reading that answers it, and no session note.
+A question that changes no file needs only the reading that answers it, without a summary or a session note.
 
 If another agent gave you a part of its task, leave out the steps for sessions. Keep to the limits, change nothing in `00_admin`, and report back to that agent.
 
@@ -80,7 +82,7 @@ Do this when the user says so, and also when the task they gave is finished. If 
 1. Complete the session note: what was done, what was checked and how, what was not checked, what failed, and the next step. Set `Status: closed`.
 2. Rewrite `STATUS.md` so that it is true now. Remove finished steps and answered questions.
 3. Repeat the start check. Investigate findings within your permissions. Keep unresolved questions in `STATUS.md` and report them.
-4. End your answer to the user with these four lines, in the conversation language, and write "none" where nothing applies: **Done**, **Not checked**, **Changed outside a session** (which file, and what you did with it), **Next**.
+4. End your answer to the user with this summary, in the conversation language, and write "none" where nothing applies: **Done** (in this session), **Where it stands** (progress of the whole project), **Not checked**, **Changed outside a session** (which file, and what you did with it), **Open** (questions for the user, work that waits for others), **Next** (what a new session can start with).
 
 ## Size limits
 

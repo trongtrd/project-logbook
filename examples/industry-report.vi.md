@@ -14,7 +14,7 @@
 ## Phiên thứ năm: bạn đã tự sửa mục 2.1 trong Word
 
 - **Bạn:** *"Viết nốt mục 2.3 của Chương 2."*
-- **AI** chạy rà soát và thấy bản thảo Chương 2 được lưu sau phiên trước. AI so sánh nội dung và giữ lại phần bạn đã sửa. Sau đó AI viết mục 2.3 trong một phiên bản mới của bản thảo, theo đúng mốc số liệu và thuật ngữ đã thống nhất, còn các phiên bản cũ được giữ nguyên.
+- **AI** chạy rà soát, tóm tắt tình hình báo cáo và thấy bản thảo Chương 2 được lưu sau phiên trước. AI so sánh nội dung và giữ lại phần bạn đã sửa. Sau đó AI viết mục 2.3 trong một phiên bản mới của bản thảo, theo đúng mốc số liệu và thuật ngữ đã thống nhất, còn các phiên bản cũ được giữ nguyên.
 - Viết xong, AI tự đóng nhật ký phiên và cho bạn biết tệp nào đã thay đổi ngoài phiên làm việc.
 
-Ở đây bạn giao một việc cụ thể nên AI làm luôn. Nếu bạn chỉ nhắn *"Hãy tiếp tục dự án."*, AI sẽ báo tình hình rồi chờ bạn trả lời.
+Ở đây bạn giao một việc cụ thể nên AI làm luôn. Nếu bạn chỉ nhắn *"Hãy tiếp tục dự án."*, AI sẽ dừng lại sau phần tóm tắt đầu phiên và chờ bạn trả lời.

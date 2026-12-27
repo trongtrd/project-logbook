@@ -48,8 +48,8 @@ Project Logbook có hai lệnh là `setup` và `check`. Hằng ngày bạn khôn
 | Khi nào | Bạn nhắn gì | AI làm gì |
 |---|---|---|
 | **Một lần lúc bắt đầu** | `project-logbook setup` | Xem qua thư mục, hỏi tối đa hai lượt ngắn rồi đề xuất cách chia thư mục và bộ quy tắc. AI chờ bạn đồng ý rồi mới tạo hoặc sửa tệp. |
-| **Mở phiên mới** | *"Hãy tiếp tục dự án."* hoặc giao luôn việc cần làm | Đọc hồ sơ dự án, tìm phiên còn dang dở và tệp đã thay đổi từ phiên trước. Nếu bạn chỉ nhắn "tiếp tục", AI báo tình hình rồi chờ. Nếu bạn giao việc cụ thể, AI bắt tay vào làm trong giới hạn bạn đã đặt. |
-| **Đóng phiên** | Không cần nhắn gì khi đã xong việc, hoặc *"Hãy đóng phiên."* nếu muốn dừng sớm | Hoàn tất nhật ký phiên, ghi lại hiện trạng, bước tiếp theo và các tệp cần đọc cho bước đó. Bạn không phải soạn prompt cho phiên sau nữa. |
+| **Mở phiên mới** | *"Hãy tiếp tục dự án."* hoặc giao luôn việc cần làm | Đọc hồ sơ dự án, tìm phiên còn dang dở và tệp đã thay đổi từ phiên trước. Sau đó AI tóm tắt dự án, tiến độ, những việc còn mở và đề xuất bước tiếp theo. Nếu bạn chỉ nhắn "tiếp tục", AI chờ bạn duyệt. Nếu bạn giao việc cụ thể, AI bắt tay vào làm trong giới hạn bạn đã đặt. |
+| **Đóng phiên** | Không cần nhắn gì khi đã xong việc, hoặc *"Hãy đóng phiên."* nếu muốn dừng sớm | Hoàn tất nhật ký phiên và lưu lại hiện trạng. Sau đó AI tóm tắt việc đã làm, tiến độ chung của dự án, những gì chưa kiểm tra hoặc còn mở và việc phiên sau có thể bắt đầu. Bạn không phải soạn prompt cho phiên sau nữa. |
 | **Bất cứ lúc nào** | `project-logbook check` | Soát hồ sơ để tìm thời hạn mâu thuẫn nhau, việc đã xong mà vẫn ghi là chưa, quyết định bạn chưa từng duyệt và quy tắc đã cũ. AI hỏi bạn trước khi sửa. Lệnh này dùng được cả với dự án không khởi tạo bằng skill này. |
 
 Nếu ứng dụng của bạn không tự nạp bộ quy tắc, hãy mở đầu phiên bằng câu *"Đọc AGENTS.md rồi hãy tiếp tục dự án."*
@@ -63,12 +63,12 @@ Nếu ứng dụng của bạn không tự nạp bộ quy tắc, hãy mở đầ
 - **Bạn:** *"Dùng `project-logbook setup` để thiết lập thư mục và quy tắc làm việc cho dự án này."*
 - **AI** đặt câu hỏi, đề xuất phương án rồi chờ. Bạn duyệt phương án, trong đó có một giới hạn dứt khoát: không ai được sửa dữ liệu khảo sát gốc trong `02_data_raw`. Sau đó bạn cùng AI làm sạch tệp dữ liệu thử và thống nhất quy tắc tính trọng số mẫu.
 - **Bạn:** *"Hãy đóng phiên."*
-- **AI** ghi quy tắc trọng số vào danh sách quyết định của bạn, ghi rõ tệp dữ liệu sạch nào đang dùng và đặt việc tính chỉ số làm bước tiếp theo.
+- **AI** ghi quy tắc trọng số vào danh sách quyết định của bạn, ghi rõ tệp dữ liệu sạch nào đang dùng rồi đóng nhật ký phiên. Cuối cùng là một bản tóm tắt ngắn: đã làm gì, cuộc khảo sát đang đến đâu và bước tiếp theo là tính chỉ số.
 
 **Vài ngày sau, trên một ứng dụng AI khác vì ứng dụng đầu đã hết hạn mức**
 
 - **Bạn:** *"Hãy tiếp tục dự án."*
-- **AI** nhắc lại quy tắc trọng số và giới hạn về dữ liệu gốc, chỉ ra một bảng tính bạn đã tự sửa trong thời gian đó, đề xuất bắt đầu tính chỉ số rồi chờ bạn đồng ý.
+- **AI** tóm tắt mục tiêu và tiến độ của cuộc khảo sát, kèm giới hạn về dữ liệu gốc. AI chỉ ra một bảng tính bạn đã tự sửa trong thời gian đó, đề xuất bắt đầu tính chỉ số theo quy tắc trọng số đã thống nhất rồi chờ bạn đồng ý.
 - Khi các bảng chỉ số đã xong, AI tự đóng nhật ký mà không cần nhắc. Bước tiếp theo lúc này là viết chương kết quả.
 
 Mời bạn xem thêm hai ví dụ: [một báo cáo nhiều chương](examples/industry-report.vi.md), cũng là giả định, và [một phiên làm việc được ghi lại](examples) kèm đủ ba bản thảo cùng toàn bộ hội thoại (bằng tiếng Anh).

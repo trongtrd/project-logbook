@@ -103,8 +103,8 @@ Use a subagent if the app has them. Otherwise give the user the question to past
 In a few lines:
 
 - Always open this top folder in the app, not a folder inside it. Codex and Antigravity do not look above the opened folder unless the project is a Git repository.
-- To start, just say what you want to do. `AGENTS.md` tells the agent what to read.
-- The agent closes its records when the task is finished, or when you say "close the session". If a session is cut off, the next one finds out and repairs the record.
+- To start, say "continue" to get a summary and choose the next step, or name a task to begin it at once. `AGENTS.md` tells the agent what to read.
+- The agent closes its records and sums up the session when the task is finished, or when you say "close the session". If a session is cut off, the next one finds out and repairs the record.
 - To change a rule, a folder or the language, just say so.
 
 ## check
