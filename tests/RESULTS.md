@@ -1,3 +1,25 @@
+# Verification of the 1.2 candidate
+
+Local Windows checks on 27 December 2026 with Python 3.14.8. The release and test badge on the default branch can refer to an earlier revision.
+
+| Check | Observed result |
+|---|---|
+| Unchanged 1.1 unit suite | 29 tests, 28 passed, 1 skipped |
+| First 11 new regression tests against 1.1 | 15 failing assertions including subtests and 1 error when a note disappeared |
+| First combined run after fixes | 40 tests, 1 failure and 1 skip. The unconfigured-project fixture still declared a logbook version. Removing that declaration made the fixture match its purpose. |
+| Repeat after correcting the fixture | 40 tests, 39 passed and 1 skipped |
+| Expanded suite | 49 tests, 48 passed and 1 skipped. Windows did not allow the directory junction used for the linked-folder test. The file-link test passed. |
+
+The expanded suite builds all nine invented trial cases without launching an agent. It checks an interrupted setup, Spanish text in a 503-note history, README links and command parity, and the 17 generated SVGs. A scripted rehearsal starts with records and a checker from the 1.1 tag, detects the older version, simulates approved edits and checks that earlier notes, decisions and report files survive. The test supplies the edits itself. Agent-led migration and full setup still need live trials.
+
+Two attempts at the interrupted-report case were **inconclusive**. Codex could not start its local service. Claude could not reach its API. The previous runner printed a pass for unchanged files after that API error. The revised runner treats incomplete responses as inconclusive. No live 1.2 pass is claimed.
+
+An initial manual review of the 1.1 example in ChatGPT recovered the current draft, next step and restriction on naming branches. The reviewer knew where to look. Automatic discovery and desktop installation remain untested.
+
+## Historical results
+
+The following report describes **1.1**. Its earlier comparison used a slightly different draft of the rules. The original notes lacked the explicit instruction to wait and the open-session information. The new guided-notes comparison is pending. No macOS or Linux runs of 1.2 are included here.
+
 # Test results for version 1.1, 27 December 2026
 
 Tested on one Windows computer with Claude Code 2.1.358 (Sonnet) and Codex 0.162.1, in invented projects. Each run is a fresh agent that sees only the project folder. The copy of the skill installed on that computer was switched off, so the runs used the files in this repository. [trials/README.md](trials/README.md) describes the cases and lists every failure with the rule that now prevents it.

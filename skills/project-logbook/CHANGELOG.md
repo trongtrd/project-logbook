@@ -5,7 +5,6 @@ The newest version comes first. An entry lists what a project set up with the ve
 ## 1.2 (unreleased)
 
 - **Check script:** report possible edits within a minute, compare against the latest named session by date, validate records and warn about incomplete scans. Use `--all` for all affected paths.
-
 - **Accented letters on Windows:** avoid risky conversions and follow project approval rules for cleanup.
 - **Start of a session, step 1:** use `--all` with 1.2, check the origin of unfamiliar scripts and disclose a partial fallback.
 - **Start of a session, step 5:** project limits and required approvals take precedence. Resolve affected unclear notes and incomplete checks.
