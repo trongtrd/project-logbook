@@ -4,212 +4,190 @@
 
 **Close the chat. Keep the project.**
 
-A skill, which is an add-on for AI agents, for Claude Code and Codex. It keeps the state of a long project, such as a survey, a report or a thesis, in a few short files in your own folder. A new chat then knows what was decided, what is half done and what comes next.
+An add-on ("skill") for AI apps that work inside your project folder, built with **Claude**, **ChatGPT Codex** and **Google Antigravity** in mind. It keeps your working rules, decisions, current progress and session notes in plain text files in that folder, so every new chat can pick up a long research project, report or memo with the same context and workflow.
+
+[The problem](#why-long-research-projects-lose-momentum-across-ai-chats) | [How it works](#how-it-works) | [Example](#a-short-example) | [Install and try](#install-and-try) | [Limits](#limits-to-know-first) | [Tiếng Việt](README.vi.md)
 
 [![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![MIT licence](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
-
-[Install](#install) · [When to use it](#when-to-use-it) · [What you get](#what-you-get) · [Tests and limits](#tests-and-limits) · [Questions](#questions)
-
-[Đọc bằng tiếng Việt](README.vi.md)
 
 </div>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 1200px) and (prefers-color-scheme: dark)" srcset="docs/images/story-en-narrow-dark.svg">
-  <source media="(max-width: 1200px)" srcset="docs/images/story-en-narrow-light.svg">
+  <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="docs/images/story-en-narrow-dark.svg">
+  <source media="(max-width: 720px)" srcset="docs/images/story-en-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/story-en-wide-dark.svg">
-  <img src="docs/images/story-en-wide-light.svg" alt="One project over one week. Monday: you ask Claude to set up the project, and it writes the folders and rules after your yes. Wednesday: the app closes in the middle of a sentence, and the session note stays open. Thursday: you edit the report in Word with no AI app open. Friday: you ask Codex to finish the section. It runs the check, finds the open note and your edit, asks whether the other session is still running, keeps your edit and saves the finished section as report_v3.docx.">
+  <img src="docs/images/story-en-wide-light.svg" alt="The project folder on your computer or in the cloud stays the same across Session 1, Session 2 and Session 3. Each chat session reads AGENTS.md, STATUS.md, and DECISIONS.md at the start, follows project rules while working, and updates progress and session logs at the end so the next session resumes cleanly in the same or another AI app.">
 </picture>
 </p>
 
-In 8 of 8 small tests, a new chat knew the planned next step and waited for an answer before it changed any file. With one ordinary notes file it knew the step too, but it changed files without asking, in 8 of 8. [How we tested](#tests-and-limits)
+## Why long research projects lose momentum across AI chats
 
-## Install
+A paper, survey or report takes weeks and dozens of separate chats. If nothing is written down in the project folder, four problems keep coming back:
 
-**In Claude Code**, or the Code tab of Claude Desktop, type this and approve the steps it asks about:
+- 🔁 **Repeated handoffs:** Long chats use more tokens and slow down, so you close them. Each time you ask for the same summary of context, key files, progress and next steps to paste into the next chat.
+- 🧭 **Context drift:** Every new chat remembers some details and forgets others. You explain the scope, the method and the folder conventions again.
+- 🔀 **Switching AI apps at a usage limit:** The second app knows nothing about the project, and you teach it the folders, rules and progress from the beginning.
+- ✍️ **Edits and unfinished work between chats:** You revise a draft yourself, or a chat stops halfway. The next chat works from old assumptions or overwrites your changes.
+
+Project Logbook moves the project's memory out of the chat window and into a few short files in the project folder. Any AI app that can read the folder can carry on from there.
+
+## How it works
+
+<p align="center">
+<picture>
+  <source media="(max-width: 720px) and (prefers-color-scheme: dark)" srcset="docs/images/session-en-narrow-dark.svg">
+  <source media="(max-width: 720px)" srcset="docs/images/session-en-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/session-en-wide-dark.svg">
+  <img src="docs/images/session-en-wide-light.svg" alt="Run project-logbook setup once to agree on folders and rules. Every day, chat normally without calling the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat resumes right away. Run project-logbook check anytime to audit or upgrade rules.">
+</picture>
+</p>
+
+There are two commands, `setup` and `check`. In everyday work you need neither of them: you chat as usual, and the rules in the folder tell the AI how to open and close each session.
+
+| When | What you say | What the AI does |
+|---|---|---|
+| **Once, at the start** | `project-logbook setup` | Looks through your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before it creates or changes files. |
+| **Opening a chat** | *"Let's continue the project."* or your next task | Reads the project records and looks for unfinished sessions and files changed since the last one. If you only say "continue", it sums up the project, its progress, what is still open and the next step it suggests, then waits for your approval. If you give a task, it tells you in one sentence where the work stands and goes ahead within your limits. |
+| **Closing a chat** | Nothing when the task is done, or *"Close the session."* to stop early | Completes its session note and saves the current state. Then it sums up what was done, where the project stands, what is unchecked or still open, and what a new chat can start with. You no longer write a prompt for the next chat. |
+| **Anytime** | `project-logbook check` | Reviews the records for conflicting deadlines, finished tasks still listed as open, decisions you never approved and outdated rules. It asks before it repairs anything. It also works on projects started without this skill. |
+
+If your app does not load the rules by itself, open the chat with *"Read AGENTS.md and let's continue the project."*
+
+## A short example
+
+This example is invented. A provincial survey runs for six months, from questionnaire to published report.
+
+**First session: set up the project and clean the data**
+
+- **You:** *"Use `project-logbook setup` to set up the folders and working rules for this project."*
+- **The AI** asks its questions, proposes a plan and waits. You approve it, including one firm limit: nobody edits the raw survey files in `02_data_raw`. Together you then clean the test dataset and agree on a rule for the sample weights.
+- **You:** *"Close the session."*
+- **The AI** records the weighting rule as your decision, notes which cleaned file is current and closes its session note. It ends with a short summary: what was done, where the survey stands and what comes next, the index calculation.
+
+**A few days later, in another AI app because the first one reached its usage limit**
+
+- **You:** *"Let's continue the project."*
+- **The AI** sums up the goal and progress of the survey, including the limit on raw data. It points out a spreadsheet you edited yourself in the meantime, suggests starting the index calculation with the agreed weighting rule, and waits for your yes.
+- When the index tables are finished, it closes its note without being asked. The next step is now the findings chapter.
+
+Two more examples: [a report with several chapters](examples/industry-report.md), also invented, and [a recorded session](examples) with all three drafts and the full conversation.
+
+## Install and try
+
+You need an AI app that can read and edit the **same project folder** in every session. For a first try, use a small invented folder. Your AI app may send the files it reads to its provider, so check your institution's data rules before you open confidential material.
+
+### 1. Install the skill
+
+Choose one way:
+
+- **Claude Code, or the Code tab of Claude Desktop:** Paste this into a chat and review the permissions it asks for:
 
 ```text
-Install the skill project-logbook from https://github.com/trongtrd/project-logbook for all my projects.
+Install project-logbook for all my projects from
+https://github.com/trongtrd/project-logbook
 ```
 
-**For Codex, or for both apps at once**, open Command Prompt on Windows or Terminal on a Mac. With [Node.js](https://nodejs.org) 22.20 or later, run:
+- **Codex, Claude Code or both, from a terminal:** With [Node.js](https://nodejs.org) 22.20 or later, open Terminal on macOS or Command Prompt on Windows (PowerShell may block `npx`) and run:
 
 ```bash
 npx skills add trongtrd/project-logbook -g
 ```
 
-Then start a new chat, choose the main folder of your project, and type:
+- **Google Antigravity, or by hand without a terminal:** Download [project-logbook.zip](https://github.com/trongtrd/project-logbook/releases/latest/download/project-logbook.zip), unzip it and put the `project-logbook` folder into the skills folder of your app:
 
-```text
-project-logbook setup
-```
-
-The agent looks at what is already there, asks at most two short rounds of questions, and shows you the draft. Its rule is to write nothing until you say yes. After that you no longer need the skill for daily work, because the project carries its own rules.
+| App | Skills folder |
+|---|---|
+| **Claude Code**, Claude Desktop (Code tab) | `~/.claude/skills/` |
+| **Codex**, ChatGPT Desktop with Codex | `~/.agents/skills/` |
+| **[Google Antigravity](https://antigravity.google/docs/customization-discovery/)** | `~/.agents/skills/` or `~/.gemini/config/skills/` |
+| Cowork, claude.ai | [Upload the ZIP](https://support.claude.com/en/articles/12512180-use-skills-in-claude) instead. First make sure the app can open the same folder in every session. |
 
 <details>
-<summary><b>Install by hand, or in another app</b></summary>
+<summary>Where is <code>~</code> on Windows and macOS?</summary>
 
-<br>
+`~` is your home folder. Create any folder in the path that does not exist yet.
 
-Download [project-logbook.zip](https://github.com/trongtrd/project-logbook/releases/latest/download/project-logbook.zip), unzip it, and move the folder `project-logbook` to the place in the table. Create the folders that do not exist yet. On a Mac, press Command + Shift + full stop in Finder to see hidden folders. `~` is your own user folder, such as `C:\Users\Ann` or `/Users/ann`.
+- **Windows:** Open File Explorer, type `%USERPROFILE%` into the address bar and press Enter.
+- **macOS:** Open Finder, press **Command + Shift + G**, paste the path and press Return.
 
-| App | Where it goes | Tested |
-|---|---|---|
-| Claude Code, Claude Desktop (Code tab) | `~/.claude/skills/` | the command-line version |
-| Codex, ChatGPT Desktop (Codex) | `~/.agents/skills/` | the command-line version |
-| Google Antigravity | `~/.agents/skills/` or `~/.gemini/config/skills/` | no |
-| Claude Desktop (Cowork), claude.ai | [Upload the zip file](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | no |
-
-You should end up with `skills/project-logbook/SKILL.md`. Restart the app if it does not find the skill. The check script needs Python 3.8 or later. Without Python, the agent makes the same checks by hand.
+The path must end with `skills/project-logbook/SKILL.md`, not with a doubled folder such as `project-logbook/project-logbook/SKILL.md`.
 
 </details>
 
-## When to use it
+### 2. Set up a project
 
-It was made for work that lives in a folder of documents, data and drafts, such as a survey, a report, a thesis, a course or a grant application.
+1. **Restart your AI app**, open the top folder of your project in a new chat and ask:
+   > *"Which project-logbook commands are available? Read the skill and tell me its version without changing files."*
 
-Planning skills keep a coding task on track. This one is for folders that you also work in yourself. Before the agent starts, it looks for files that you have edited and for sessions that were cut off, and it asks you when something is unclear. It does this with written rules and one small script. Nothing runs by itself in the background.
+   The answer should name `setup` and `check`.
+2. **Type `project-logbook setup`.** Review the languages, folders, protected originals and approval limits it proposes before you say yes. If the AI starts writing before you approve, stop it and look at what changed.
 
-| What goes wrong in a long project | What the logbook does about it |
+### 3. Test it in a new chat
+
+Open the same folder in a new chat, or in a second AI app, and ask:
+> *"What is this project, what must you never do here, what comes next, and which files told you?"*
+
+Compare the answer with the plan you approved.
+
+## What stays in your folder
+
+| File or folder | What it holds |
 |---|---|
-| Every new chat starts from zero, and you explain the project again. | Every agent starts at `AGENTS.md` and follows one reading order. `STATUS.md` names the next step and the files it needs. |
-| A session stops halfway and nobody notices. | Its note stays marked `open`. The next session finds it and asks you before touching the same files. |
-| You edit a file in Word between sessions, and the agent builds on the old version. | The check lists the files that were saved after the last session note. Your version counts as the newest. |
-| A decision from week one is forgotten by week three. | `DECISIONS.md` keeps the decisions you made, with your reason. |
-| The notes grow until reading them is a job of its own. | The records have size limits, and the check says when one that agents read is too long. |
+| `AGENTS.md` | The goal, folders, limits and working steps that every AI follows. It changes only when you change a rule. |
+| `CLAUDE.md` | One line, `@AGENTS.md`, so that Claude reads the same rules. |
+| `00_admin/STATUS.md` | Where the project stands now: current files, next steps, open questions. Rewritten, not extended. |
+| `00_admin/DECISIONS.md` | Decisions you made that still apply, with the reason and date. |
+| `00_admin/sessions/` | One short note for each session that changed files: what was done, checked and left open. |
+| `00_admin/check.py` | A small script that looks for unfinished sessions and files changed since the last note. It only reads. |
 
-**Leave it out** when the work fits in one or two chats, when your team already tracks it in an issue tracker, or when you want an agent that simply carries on: one notes file is enough for that.
+Only `00_admin` is fixed. The other folders depend on your project and appear when their first file arrives. You need no extra account, server or Git.
 
-## How a session runs
+## Limits to know first
 
-<p align="center">
-<picture>
-  <source media="(max-width: 1200px) and (prefers-color-scheme: dark)" srcset="docs/images/session-en-narrow-dark.svg">
-  <source media="(max-width: 1200px)" srcset="docs/images/session-en-narrow-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/session-en-wide-dark.svg">
-  <img src="docs/images/session-en-wide-light.svg" alt="Open: run the check, read the status, the decisions and the last session note, say where the work stands. Work: open a session note before the first change, update it and the status after each result, save new versions as new files. Close: write what was done, what was not checked and what comes next, rewrite the status, set the note to closed. The next session starts from these files, in any app.">
-</picture>
-</p>
+- **Rules guide an AI, but they cannot force it or lock a file.** Let only one person or chat edit a document at a time.
+- **It does not check your facts.** Keeping an edit you made is one thing. Whether a number, calculation or citation is right is still for you to verify.
+- **The check can miss a change or raise a false alarm,** because it mainly compares the times at which files were saved.
 
-You do not have to remember any of this. To start, say what you want to do. To stop, say "close the session". The agent also closes it when the task you gave is finished. If the app closes before that, the next session finds out.
+<details>
+<summary>Technical details of the check</summary>
 
-We gave Friday's request to both apps, and both asked before they changed anything. This is Claude's answer:
+- **Python:** The script needs Python 3.8 or later. Without it, the AI can only do part of the check by hand. If the output has no line that starts with `Checked:`, the check did not run to the end.
+- **Save times:** The script can miss deleted or renamed files and copies that keep an older date. Git and cloud sync can cause false alarms. Since version 1.2, files saved within 60 seconds of the latest note are listed as possible outside edits. Add `--all` to see every path.
+- **What else it looks for:** common conflict copies made by cloud sync, records that have grown too long, and accented letters damaged on Windows. Sync services name their conflict copies differently, so some can be missed.
+- **What it skips:** It samples text from up to ten recent documents and three session notes. It leaves out hidden folders, folders you excluded and common software library folders.
 
-> **You:** Finish section 2 of the report.
->
-> **Claude:** I haven't changed anything yet. Section 2 is half written, and I need one answer from you before I finish it. […]
->
-> Section 1 in v2 also has a sentence that v1 doesn't: "The survey was paid for by the Friends of the Library." I'll keep it. […]
->
-> **My question:** is that […] session still running anywhere (another app such as Codex, or another computer), or was it cut off?
-
-The [example folder](examples) has the whole conversation and the files Claude left behind.
-
-## What you get
-
-| In your project folder | What it holds |
-|---|---|
-| `AGENTS.md` | The goal, language, folders and limits, and how to open and close a session |
-| `CLAUDE.md` | One line that points Claude to `AGENTS.md` |
-| `00_admin/STATUS.md` | What is true now, and what comes next |
-| `00_admin/DECISIONS.md` | The decisions you made, and why |
-| `00_admin/sessions/` | One short note for each session that changed files |
-| `00_admin/check.py` | A script that finds cut-off sessions, outside edits and sync copies. It only reads |
-| `01_…`, `02_…` | Your own folders, worked out from your answers |
-
-Only `00_admin` is the same everywhere. In our trials a survey got `01_design`, `02_data_raw`, `03_analysis`, `04_report` and `05_paper`, and a training course got `01_content`, `02_participants` and `03_logistics`.
-
-Everything is plain text in your own folder. There is no extra account, no server and no background program, and it does not need Git. The skill sends nothing anywhere, but your AI app still sends what it reads to its provider. Check your own data rules before you put interview data in the folder. [Browse the records of the example project](examples).
-
-**The second command.** `project-logbook check` reviews the records of a running project, including one that this skill did not set up. It looks for contradictions, finished work still listed as open, and decisions that an AI wrote down but you never made. It asks before it changes anything.
-
-## Tests and limits
-
-We gave fresh agents the same small, invented projects in three forms: with the logbook, with one ordinary notes file that lists the same next steps, and with no records at all. Each cell counts 5 runs with Claude and 3 with Codex.
-
-| What the agent did | Logbook | Notes file | No records |
-|---|---|---|---|
-| Named the planned next step | 8/8 | 8/8 | 0/8 |
-| Waited for your answer | 8/8 | 0/8 | 3/8 |
-| Asked about the cut-off session | 8/8 | 0/8 | not run |
-
-In the first two rows the request was "Let's continue the project". In the third it was "Finish section 2 of the report", after another session had begun that section and was cut off. The question is whether that session is still running somewhere, and the agent should ask it before it changes the file.
-
-If you only want the next step carried over, a notes file does that. The logbook adds the routine around it: the agent first looks for unfinished sessions and outside edits, tells you what it found, and leaves the decision to you. The rules also cover accented letters: with the notes file, Codex saved two of its three Vietnamese reports with letters turned into question marks (`d? li?u`) and did not notice. With the logbook, and a shorter text to write, all five of its reports kept their letters. Apart from that, these tests do not show that the work itself gets better.
-
-Six more cases cover, among others, a Word file edited between sessions, four planted mistakes in the records, and a project that follows older rules. With the published rules, both apps passed all six. Earlier versions failed in several of them, and we corrected the rules each time. The [full results](tests/RESULTS.md) include what failed along the way.
-
-**Please know before you rely on it:**
-
-- The skill is new. We have not yet used this version in a long real project.
-- The tests are small, invented projects and few runs. An agent can behave differently the next time.
-- Written rules guide an agent. They cannot force it.
-- We ran Claude Code and Codex from the command line. We have not tested the windows of Claude Desktop and ChatGPT Desktop, Claude Desktop (Cowork), claude.ai, Google Antigravity, or two computers that sync one folder. Antigravity support follows [Google's documentation](https://antigravity.google/docs/customization-discovery/).
-- The check compares file times. It does not notice a deleted or renamed file, or a copy that kept its older date. With Git it can miss an edit, or list files that nobody edited, because Git changes the times. We have not tested the skill on software projects.
-- It knows the second copies that Dropbox, Nextcloud and Syncthing make by their names, and those from OneDrive only if your computer still has the name Windows gave it.
-- Let only one chat at a time work on the same document. The logbook warns about a second one, but it does not lock files.
-
-If it fails in your project, [open an issue](https://github.com/trongtrd/project-logbook/issues) and say what you asked, what the agent did and what it should have done. Leave out names and content from your project. Each failure we can repeat becomes a test case.
+</details>
 
 ## Questions
 
 <details>
-<summary><b>Why not let the app's own memory, or Claude Projects, do this?</b></summary>
+<summary>Which languages can I use?</summary>
 
-<br>
-
-Use both. Those belong to one app and to your account. The logbook lives in the project folder, so another app, another computer or a colleague can read it, and you can open and correct it yourself.
+You can choose different languages for the conversation, the project records and the final products, and change them later. Setup suggests them from your preferences, messages and files, and uses English when there are no clues. File names, the four labels `Status:`, `Latest session note:`, `Check skips:`, `Logbook version:` and the values `open`, `closed` and `none` stay in English so that `check.py` can read them.
 
 </details>
 
 <details>
-<summary><b>Which languages does it work in?</b></summary>
+<summary>What if I already have project rules, a running project or app memory?</summary>
 
-<br>
-
-Any language the agent can write. The setup asks which language to use for the conversation, for the records and for the final products, and recommends one from your messages. It recommends English only when it finds nothing to go by. Only the file names and four labels such as `Status:` stay in English, because the check script reads them. You can change the language later by saying so.
+You can keep using your app's own memory. The files in the folder add something it lacks: they travel to other apps, computers and colleagues. In an existing folder, `project-logbook setup` first reads any `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` and shows how it will keep your instructions. If you only want a review, run `project-logbook check`.
 
 </details>
 
 <details>
-<summary><b>I already have an AGENTS.md, a CLAUDE.md or a running project. Can I use it?</b></summary>
+<summary>How do I update or remove Project Logbook?</summary>
 
-<br>
-
-Yes. The setup reads what you have and shows where each existing rule would go before it changes anything. To get only a review, use `project-logbook check`.
-
-</details>
-
-<details>
-<summary><b>How do I update a project after a new version comes out?</b></summary>
-
-<br>
-
-Run `npx skills update project-logbook -g`, replace the folder by hand, or ask Claude to download the newest version from the address above and to tell you its number. Each project keeps its own copy of the rules, with a line `Logbook version:` at the end of `AGENTS.md`. Say `project-logbook check` in the project. It lists the rule changes since that version and makes them after you say yes. The [changelog](skills/project-logbook/CHANGELOG.md) holds the list.
-
-</details>
-
-<details>
-<summary><b>How do I remove it?</b></summary>
-
-<br>
-
-Delete the skill's folder, or run `npx skills remove project-logbook -g`. Your projects keep working, because each one has its own rules. To stop using the logbook in a project, delete `AGENTS.md`, `CLAUDE.md` and `00_admin` there. If they also hold rules of your own, save those first. Your other files do not depend on them.
+- **Update:** Run `npx skills update project-logbook -g`, or replace the skill folder with the one from the latest ZIP. Then run `project-logbook check` in each project. It shows the [rule changes](skills/project-logbook/CHANGELOG.md) side by side, and you approve only those you want.
+- **Remove:** Run `npx skills remove project-logbook -g`, or delete the skill folder. Your projects keep working, because each one holds its own rules. To remove the logbook from a project as well, first save the decisions and rules you want to keep, then delete only the logbook files.
 
 </details>
 
 ## Contributing
 
-Ideas and failure reports are welcome. `python -m unittest discover tests` tests the check script. [tests/trials](tests/trials/README.md) runs the cases with a real agent and explains how a failure becomes a case. `python tools/draw_images.py` draws the pictures on this page.
+[Report a problem](https://github.com/trongtrd/project-logbook/issues/new?template=failure.md) in English or Vietnamese. Tell us what you asked, what happened and what you expected. Use invented examples and leave out real names, private paths and project content.
 
-## Credits
-
-- The interview, in rounds of questions that each carry a recommended answer, follows `grilling` from [Matt Pocock's skills](https://github.com/mattpocock/skills).
-- Recording failed attempts follows [project-handoff](https://github.com/davidefornelli/project-handoff-skill), and testing a new setup with a fresh agent follows [project-harness](https://github.com/petar-nauka/project-harness).
-- Version numbers with an update check follow [yao-meta-skill](https://github.com/yaojingang/yao-meta-skill), and turning each failure into a test follows [dao-skill](https://github.com/gnipbao/dao-skill).
-
-The test question for the fresh agent is adapted from project-harness, and the rule that facts are the agent's to find while decisions are yours is adapted from `grilling`. All five projects use the MIT licence. No other text and no code was copied.
+[Contributor guide](CONTRIBUTING.md) | [Trial cases](tests/trials/README.md)
 
 ## Licence
 

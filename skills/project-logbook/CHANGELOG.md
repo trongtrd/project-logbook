@@ -2,6 +2,21 @@
 
 The newest version comes first. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`.
 
+## 1.2 (2026-12-27)
+
+- **Check script:** report possible edits within a minute, compare against the latest named session by date, validate records and warn about incomplete scans. A folder that `AGENTS.md` lists may be missing until its first file arrives. Use `--all` for all affected paths.
+- **Accented letters on Windows:** avoid risky conversions and follow project approval rules for cleanup.
+- **Start of a session, step 1:** use `--all` with 1.2, check the origin of unfamiliar scripts and disclose a partial fallback.
+- **Start of a session, step 5:** after "continue" the agent gives an opening summary of five fixed lines, ends its turn and waits for approval. A named task is the approval to start it: the agent sends one sentence before the first change and carries on. Project limits and required approvals take precedence. Resolve affected unclear notes and incomplete checks.
+- **Start of a session, questions:** a question that changes no file needs no summary.
+- **Start of a session, open notes:** open a new note before repairing a confirmed interruption.
+- **Start of a session, outside edits:** compare contents because save times alone cannot identify an edit.
+- **During a session, first change:** include small corrections, use a unique name in the project time zone, group long lists and preserve unresolved changes.
+- **During a session, versions:** keep document versions unless explicit project rules say otherwise for Git-tracked documents.
+- **End of a session, first paragraph:** the user gets the closing summary on request, also when the note is already closed.
+- **End of a session, step 3:** investigate findings within permissions and report unresolved questions.
+- **End of a session, step 4:** the closing summary has two new lines, for the progress of the whole project and for open questions.
+
 ## 1.1 (2026-12-27)
 
 First public version.

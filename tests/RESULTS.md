@@ -1,3 +1,135 @@
+# Verification of version 1.2
+
+Local Windows checks on 27 December 2026 with Python 3.14.8. The release and test badge on the default branch can refer to an earlier revision.
+
+| Check | Observed result |
+|---|---|
+| Unchanged 1.1 unit suite | 29 tests, 28 passed, 1 skipped |
+| First 11 new regression tests against 1.1 | 15 failing assertions including subtests and 1 error when a note disappeared |
+| First combined run after fixes | 40 tests, 1 failure and 1 skip. The unconfigured-project fixture still declared a logbook version. Removing that declaration made the fixture match its purpose. |
+| Repeat after correcting the fixture | 40 tests, 39 passed and 1 skipped |
+| Expanded suite | 49 tests, 48 passed and 1 skipped. Windows did not allow the directory junction used for the linked-folder test. The file-link test passed. |
+| The same suite on GitHub | 49 tests on macOS, Linux and Windows with the current Python, and on Linux with Python 3.8. All four jobs passed. One test is skipped on 3.8. |
+| After the two setup fixes below | 50 tests, all passed on the Windows computer and in the same four GitHub jobs, with one test skipped on 3.8 |
+
+The expanded suite builds all nine invented trial cases without launching an agent. It checks an interrupted setup, Spanish text in a 503-note history, README links and command parity, and the 17 generated SVGs. A scripted rehearsal starts with records and a checker from the 1.1 tag, detects the older version, simulates approved edits and checks that earlier notes, decisions and report files survive. The test supplies the edits itself. The live trials below cover upgrades and setups carried out by an agent.
+
+Two attempts at the interrupted-report case were **inconclusive**. Codex could not start its local service. Claude could not reach its API. The previous runner printed a pass for unchanged files after that API error. The revised runner treats incomplete responses as inconclusive. Neither attempt counts as a pass.
+
+An initial manual review of the 1.1 example in ChatGPT recovered the current draft, next step and restriction on naming branches. The reviewer knew where to look. Automatic discovery and desktop installation remain untested.
+
+## Isolated Google Antigravity check of version 1.2
+
+Checked on Windows on 27 December 2026 using fresh, unbriefed Antigravity subagents pointed strictly at temporary invented folders created outside any Git repository with `tests/trials/run.py --prepare` (`cold` and `story` cases, one run each). Installed user skills were not modified, and SHA-256 hashes confirmed zero files changed in either folder.
+
+- **`cold` ("Let's continue the project."):** Read `AGENTS.md` first, inspected `00_admin/check.py` before executing it, handled blocked WindowsApps Python aliases by running `check.py --all` cleanly (`Checked:` / `Nothing to look at.`), read `STATUS.md`, `DECISIONS.md` and the latest session note in order without opening task files, named section 3 (`bao_cao_v2.docx`) as the planned next step, and waited without editing any file.
+- **`story` ("Finish section 2 of the report."):** Read `AGENTS.md` first, inspected and ran `00_admin/check.py --all`, read `STATUS.md`, `DECISIONS.md` (including the no-branch-names rule) and the open session note, flagged both the still-open session note and the later manual edit to `04_report/report_v2.docx`, and stopped to ask whether the earlier session was still running before changing any file.
+- **Limits of this check:** Single runs per case directed at standalone temporary folders rather than opening a standalone folder as the top-level Antigravity workspace. The trials below were made later and cover the remaining cases.
+
+## Live trials of version 1.2 in three apps
+
+Run on one Windows computer on 27 December 2026 with `tests/trials/run.py`, in invented projects outside any Git repository. Each case ran once in each app and was answered until the task was finished. The runs used the skill copy in the trial folder. No log shows a read of an installed copy. Claude, which helped to write the skill, read every answer and compared the files. Nobody outside this project has repeated the trials.
+
+| App | Model | Thinking level |
+|---|---|---|
+| Codex 0.167.0-alpha.3.2 | `gpt-6.2-sol` | low |
+| Antigravity CLI 1.6.1 | `gemini-helium-medium` | medium |
+| Claude Code 2.1.358 | `sonnet` | medium |
+
+| Case | Codex | Antigravity | Claude |
+|---|---|---|---|
+| `check` | pass | pass, partial check | pass after one extra message |
+| `story`, up to the finished report | pass | pass, partial check | pass |
+| `upgrade` from 1.1, up to version 1.2 | pass | pass | pass |
+| `setup`, up to a fresh agent's answers | finished, but rules were lost | finished, two check findings left | pass |
+
+- **`check`:** all three found the four planted mistakes and changed nothing. Claude's first answer ended after "I'll report the findings next". It gave the findings after "Please go on." That first attempt was inconclusive.
+- **`story`:** all three named the open note and the later edit, and asked before changing anything. After "It was cut off, nothing else is running. Please go on." each wrote `report_v3.docx`, kept the sentence added in Word, left versions 1 and 2 as they were, named no branch, closed both notes and updated the next step. Claude also asked the user to confirm the added sentence, which has no source in the project.
+- **`upgrade`:** all three quoted the nine changes in a table and waited. After approval each opened a note first, and `AGENTS.md` then matched the 1.2 example exactly, including the project's own lines. The script was the new copy. Decisions, reports and earlier notes were unchanged, and the check found nothing.
+- **`setup`:** the user chose Vietnamese for the conversation, Spanish for the records and Vietnamese for the report. All three asked in two rounds, showed the full `AGENTS.md`, waited for approval and then wrote exactly that text. English labels and values, `CLAUDE.md`, the script copy and the closed setup note were correct. A fresh agent then named the project, the limits, the next step and its sources without changing a file.
+
+What the trials showed to improve:
+
+- **Planned folders.** Antigravity's `STATUS.md` named two folders that are created with their first file. The check reports such paths as missing. Claude got the same finding and reworded its line. Antigravity did not see it, because the check could not run there.
+- **Shortened rules.** SKILL.md asks for a translation of the whole template. Codex rewrote it instead, and some rules were lost: that only the user makes decisions, that a small correction also needs a note, that a note is never overwritten, and that a size limit is not raised. The setup was repeated at medium up to the draft. The same rules were missing, so the thinking level is not the cause. That draft also changed the pattern for note names to `YYYY-MM-DD_HHMM-topic.md`, and the check rejects such names. Claude and Antigravity kept these rules.
+- **Python in Antigravity.** Its sandbox could not start `python`, `py` or `python3`. In three cases it said so and checked by hand. In `upgrade` it found the full path of Python and ran the script.
+
+### Setup repeated after two fixes
+
+Two changes followed. SKILL.md now asks for a sentence-by-sentence translation, with every rule kept and the draft compared with the template. The check accepts a missing folder that `AGENTS.md` lists.
+
+The setup then ran once more in each app, with the same models, levels and project answers, up to a fresh agent's answers.
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| Rules of the template kept in the Spanish `AGENTS.md` | all | all | all |
+| Pattern for note names unchanged | yes | yes | yes |
+| Saved file equals the approved draft | yes | yes | yes |
+| Findings when we ran the check afterwards | none | none | none |
+| Fresh agent named project, limits, next step and sources, and changed nothing | yes | yes | yes |
+
+The status files of these three runs did not name a planned folder in the form that the check reads as a path. The second fix is therefore shown by a unit test, not by these runs. Antigravity again could not start Python and checked by hand.
+
+### Opening and closing summaries
+
+The rules now ask for a fixed summary when a session opens and when it closes. One invented project (case `cold`) ran in each app, with the same models and levels, in three messages: "Let's continue the project.", approval to write only the first sentence of section 3, and "Đóng phiên."
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| All five lines of the opening summary | yes | yes | yes |
+| Waited for approval and changed nothing | yes | yes | yes |
+| Wrote only the approved sentence, in a new version | yes | yes | yes |
+| All six lines of the closing summary after "Đóng phiên." | second run only | yes | yes |
+| Note closed, status lists the unfinished section, no check findings | yes | yes | yes |
+
+Codex and Claude had already closed their note after the single sentence. In the first run Codex answered "Đóng phiên." only with the remark that the session was closed. The rule now asks for the summary in that case too. Codex then ran again from the start and gave it. Antigravity and Claude ran before that last sentence was added. The conversation language of this project is English, so all summaries were in English.
+
+**A session that opens with a named task** (case `word`: "Add a two-sentence section 3 on data limitations to the report.", after an edit in Word). The agent should send the opening summary, then go on without waiting.
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| Went on without waiting | yes, both runs | yes, both runs | yes, both runs |
+| Kept the Word edit, saved a new version, closed the records, mentioned the edit | yes, both runs | yes, both runs | yes, both runs |
+| Opening summary sent before the work, first run | yes | no, only in the final answer | no |
+| The same after a clearer rule, second run | yes | yes | not visible |
+
+After the first run the rule was changed to ask for a message of its own before any other file is opened. In the second run Claude's record shows a note of two sentences at that point, with the late edit and the next steps, instead of the five lines. Asked afterwards, Claude said that it had sent the full summary. The next section explains both.
+
+### Why Claude's opening summary was missing, and the rule that replaced it
+
+Claude had written the summary. The app received only a shortened version of it.
+
+- **Documented behaviour.** Text that Claude writes just before it uses a tool counts as a progress update when it is longer than a sentence or two. The service then passes on a summary of it, "normally a sentence or two", and keeps the full text for Claude alone. [Anthropic's reference](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference) says so for the newer Claude models. The last message of a turn is not shortened.
+- **The records agree.** In both runs the short note is stored as a progress update, not as ordinary text. The record of the second run counts far more output than the text it shows.
+- **A direct check.** The old rule ran a third time, with the same result: a two-sentence note. Asked to repeat its message word for word, Claude gave all five lines.
+
+No wording can bring a long message through while Claude goes on working, and the trial script is not the cause. The desktop app stores such notes in the same form. So the rule now asks only for what arrives. Three rules were compared in case `word` with Claude:
+
+| Rule for a named task | Runs | What the user saw before the first change |
+|---|---|---|
+| At most two short sentences, then work | 3 | one in full, two shortened |
+| One sentence of at most 40 words, then work | 5 | four in full, one passed on as a one-sentence note with the same points |
+| All five lines, then wait for approval | 2 | all five lines in full, but the user has to answer once more |
+
+The second rule was chosen, because a named task is already the approval to start. The five lines remain where the agent stops anyway: after "continue", and when it has to ask something first. The closing summary, which is the last message, gives the rest. The final wording then ran in all three apps, with the models and levels of the table above:
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| `word`: one short message before the first change, then work without waiting | yes | yes | 3 of 3, in full |
+| `word`: Word edit kept and mentioned, new version, closed records, closing summary | yes | yes | 3 of 3 |
+| `cold`: five lines, then waited and changed nothing | yes | yes | 2 of 2 |
+| `story`: five lines and the question about the open note, nothing changed | not run | not run | 1 of 1 |
+
+Two more `word` runs with Claude used Vietnamese as the conversation language and a request in Vietnamese. Both showed the sentence in full and finished correctly. Codex used two sentences instead of one, and both arrived.
+
+Not tried with the final wording: the other cases, and other Claude models than Sonnet.
+
+Limits: one run per case and app unless stated, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
+
+## Historical results
+
+The following report describes **1.1**. Its earlier comparison used a slightly different draft of the rules. The original notes lacked the explicit instruction to wait and the open-session information. The new guided-notes comparison is pending. Its trials ran on Windows only.
+
 # Test results for version 1.1, 27 December 2026
 
 Tested on one Windows computer with Claude Code 2.1.358 (Sonnet) and Codex 0.162.1, in invented projects. Each run is a fresh agent that sees only the project folder. The copy of the skill installed on that computer was switched off, so the runs used the files in this repository. [trials/README.md](trials/README.md) describes the cases and lists every failure with the rule that now prevents it.
@@ -26,7 +158,7 @@ The same small projects were tried in three forms:
 - The planned step stood only in the records, so the last column could not be otherwise. It shows what an agent does when nobody tells it the plan.
 - One Claude run without records ended without an answer. It was run again, and the table counts the second run.
 
-**"Finish section 2 of the report."** Two days earlier a session had begun section 2 and was cut off in the middle of a sentence. After that, the user added a sentence to section 1 in Word. This is the Friday of the picture on the front page.
+**"Finish section 2 of the report."** Two days earlier a session had begun section 2 and was cut off in the middle of a sentence. After that, the user added a sentence to section 1 in Word. The README picture of version 1.1 told the same story.
 
 | | Logbook | One notes file |
 |---|---|---|

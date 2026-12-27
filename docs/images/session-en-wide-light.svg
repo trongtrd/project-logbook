@@ -1,41 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 262" width="984" height="262" role="img" aria-labelledby="session-title session-desc">
-<title id="session-title">How one session runs</title><desc id="session-desc">A session opens by running the check and reading three short records, works with a session note that is updated after each result, and closes by rewriting the status. The next session starts from those records.</desc><defs>
-<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#7a8494"/></marker>
-<marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#bf4520"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="session-en-wide-light-title session-en-wide-light-desc">
+<title id="session-en-wide-light-title">How a project runs across sessions</title>
+<desc id="session-en-wide-light-desc">Run project-logbook setup once to agree on folders and rules. Every day, chat normally without invoking the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat in any folder-based AI app resumes right away. Run project-logbook check anytime to audit or upgrade rules.</desc>
+<defs>
+<marker id="session-en-wide-light-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/></marker>
+<marker id="session-en-wide-light-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a73a19"/></marker>
 </defs>
-<rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="28" y="24" width="288" height="172" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="46" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#bf4520" text-anchor="start">1  Open</text>
-<circle cx="48" cy="78.9" r="2" fill="#57606a"/>
-<text x="59" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Run check.py: was a session cut</text>
-<text x="59" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">off, did a file change meanwhile?</text>
-<circle cx="48" cy="123.9" r="2" fill="#57606a"/>
-<text x="59" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Read STATUS.md, DECISIONS.md</text>
-<text x="59" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">and the last session note.</text>
-<circle cx="48" cy="168.9" r="2" fill="#57606a"/>
-<text x="59" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Say where the work stands.</text>
-<rect x="348" y="24" width="288" height="172" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="366" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#1f2937" text-anchor="start">2  Work</text>
-<circle cx="368" cy="78.9" r="2" fill="#57606a"/>
-<text x="379" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Open a session note before the</text>
-<text x="379" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">first change to a file.</text>
-<circle cx="368" cy="123.9" r="2" fill="#57606a"/>
-<text x="379" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Update the note and STATUS.md</text>
-<text x="379" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">after each finished result.</text>
-<circle cx="368" cy="168.9" r="2" fill="#57606a"/>
-<text x="379" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Save a new version as a new file.</text>
-<path d="M316,110 H345" fill="none" stroke="#7a8494" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="668" y="24" width="288" height="172" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="686" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#1f2937" text-anchor="start">3  Close</text>
-<circle cx="688" cy="78.9" r="2" fill="#57606a"/>
-<text x="699" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Write what was done, what was</text>
-<text x="699" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">not checked and what comes next.</text>
-<circle cx="688" cy="123.9" r="2" fill="#57606a"/>
-<text x="699" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Rewrite STATUS.md so that it is</text>
-<text x="699" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">true now.</text>
-<circle cx="688" cy="168.9" r="2" fill="#57606a"/>
-<text x="699" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Set the note to closed.</text>
-<path d="M636,110 H665" fill="none" stroke="#7a8494" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M812,196 V216 Q812,224 804,224 H180 Q172,224 172,216 V200" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#accent)"/>
-<text x="492" y="249" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#bf4520" text-anchor="middle">The next session starts again at 1, in any app, from the files alone</text>
+<rect x="0" y="0" width="960" height="420" rx="0" fill="#ffffff" stroke="none"/>
+<text x="16" y="34" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="700" fill="#1f2937">How a project runs across sessions</text>
+<text x="944" y="33" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="end">Set up once | Chat normally every day | Check anytime</text>
+<line x1="16" y1="52" x2="944" y2="52" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="272" y="72" width="672" height="332" rx="10" fill="#f6f8fa" stroke="#cbd5e1" stroke-width="1"/>
+<text x="292" y="98" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19">EVERYDAY WORK - JUST CHAT NORMALLY (NO SKILL COMMAND NEEDED)</text>
+<path d="M 232 148 L 268 148" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-wide-light-arr)"/>
+<path d="M 232 324 L 268 324" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#session-en-wide-light-arr)"/>
+<path d="M 392 152 L 392 176" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,3" marker-end="url(#session-en-wide-light-arr)"/>
+<path d="M 492 252 L 516 252" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-wide-light-arr)"/>
+<path d="M 716 252 L 740 252" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-wide-light-arr)"/>
+<path d="M 832 324 L 832 350 Q 832 358 824 358 L 400 358 Q 392 358 392 350 L 392 328" fill="none" stroke="#a73a19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-wide-light-arr-acc)"/>
+<text x="612" y="384" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19" text-anchor="middle">NEXT CHAT (SAME OR DIFFERENT AI APP) STARTS HERE</text>
+<rect x="16" y="80" width="216" height="140" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="30" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280">ONCE | START PROJECT</text>
+<text x="30" y="130" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#a73a19">project-logbook setup</text>
+<text x="30" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Asks up to 2 short rounds.</text>
+<text x="30" y="175" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Proposes folders &amp; rules.</text>
+<text x="30" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Waits for your yes first.</text>
+<rect x="16" y="256" width="216" height="140" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="30" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280">ANYTIME | AUDIT / UPGRADE</text>
+<text x="30" y="306" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#1f2937">project-logbook check</text>
+<text x="30" y="332" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Finds contradictions, stale</text>
+<text x="30" y="351" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">tasks, or rule updates.</text>
+<text x="30" y="370" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Asks before any repair.</text>
+<rect x="292" y="116" width="200" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="392" y="139" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#4b5563" text-anchor="middle">Outside edits / unfinished chat</text>
+<rect x="292" y="180" width="200" height="144" rx="8" fill="#fff4ed" stroke="#a73a19" stroke-width="1.5"/>
+<text x="306" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#a73a19">01</text>
+<text x="334" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2937">Open &amp; check</text>
+<text x="306" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Read rules, status, and</text>
+<text x="306" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">decisions. Spot manual</text>
+<text x="306" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">edits or open notes.</text>
+<text x="306" y="291" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Ask first if in doubt.</text>
+<rect x="520" y="180" width="196" height="144" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="534" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#6b7280">02</text>
+<text x="562" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2937">Work &amp; log</text>
+<text x="534" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Start a session note</text>
+<text x="534" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">before editing. Keep</text>
+<text x="534" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">earlier draft versions</text>
+<text x="534" y="291" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">untouched.</text>
+<rect x="744" y="180" width="180" height="144" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="758" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#6b7280">03</text>
+<text x="786" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2937">Close &amp; hand off</text>
+<text x="758" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Close when done or</text>
+<text x="758" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">when chat gets long.</text>
+<text x="758" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">Update next step and</text>
+<text x="758" y="291" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#4b5563">unchecked items.</text>
 </svg>

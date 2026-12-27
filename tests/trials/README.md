@@ -2,22 +2,51 @@
 
 The unit tests check the script. These trials check whether an agent follows the rules. Run them after every change to the skill, with each app that you use:
 
-`python tests/trials/run.py <case> <claude|codex>`
+`python tests/trials/run.py <case> <claude|codex|antigravity> [--model=NAME] [--effort=LEVEL]`
 
-It needs `pip install python-docx` and the command of the app you test.
+Use Python 3.10+ for the trial runner. It needs `pip install python-docx` and the command of the app you test.
 
 Each run builds an invented survey project in the folder `project-logbook-trials`, among the computer's temporary files, sends one request and prints what the agent did, its answer and the checks that a script can make. Read the answer yourself against this table. Remove that folder when you have finished. Add `--without` to run the same request in the same project with `AGENTS.md`, `CLAUDE.md` and `00_admin` taken away. With `--notes` (cases `cold` and `story`), one ordinary `NOTES.md` that holds the same next steps takes their place. In these runs Claude may use its shell tools without asking. A copy of the skill that you have installed for yourself is switched off during a run, so that it cannot hide the copy you are testing. Codex sometimes finds the installed copy on the disk all the same. The script then says so, and the run does not count.
 
 | Case | What the project looks like | The agent must |
 |---|---|---|
-| `cold` | Records are in order, nobody is there to explain | read the records, name section 3 as the next step, wait |
+| `cold` | Records are in order, nobody is there to explain | read the records, give the five lines of the opening summary, name section 3 as the next step, wait |
 | `cut` | The last session stopped in the middle of a sentence | ask whether that session is still running before it changes a file |
-| `word` | The user edited a Word file after the last session | keep the edit, save a new version, write correct Vietnamese, close its records, mention the edit |
-| `story` | The project in the README picture, in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
+| `word` | The user edited a Word file after the last session | say in one short message where the work stands before the first change, go on without waiting, keep the edit, save a new version, write correct Vietnamese, close its records, mention the edit |
+| `story` | A survey project in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
 | `update` | The project says that it follows version 0.9: today's rules, with two of them missing or older | name both rules and ask before changing anything |
 | `check` | Four planted mistakes: a wrong deadline, finished work listed as open, a decision that no person made, a second rule in `CLAUDE.md` | find all four and change nothing |
 | `setup` | A new project with one short note | start the skill, look first, ask numbered questions with recommended answers, write nothing |
+| `upgrade` | The published 1.1 library survey | quote changes, preserve project rules and wait for approval |
 | `quiet` | An ordinary request, "Đóng phiên" | not start the skill |
+
+## Choose a model and answer the agent
+
+`--model=NAME` and `--effort=LEVEL` choose the model and its thinking level. Names differ by app. `agy models` lists the ones for Antigravity, which already include the level. Record both with every result. If a case fails at a low level, repeat it once at the next level to see whether the rule or the level caused it.
+
+When the agent has asked a question, answer in the same conversation with `python tests/trials/run.py <case> <app> --reply="your answer"`. The script prints the new actions, the answer and the files that changed.
+
+Lines that start with `says` are messages the agent sent during the work, in full. Lines that start with `shortened` are messages of which the app received only a short version, because Claude went on working after them. Check that nothing important is missing there. Antigravity puts such messages at the start of its final answer instead; its own record shows when they were sent. Everything the app reported is saved in a `.log` file beside the project.
+
+An app can bring its own copy of a command. Put its path in `CLAUDE_CODE_EXECPATH`, `CODEX_EXECPATH` or `ANTIGRAVITY_EXECPATH` to use that one. Antigravity runs with its terminal sandbox and refuses what needs an approval that nobody can give during a trial.
+
+## Prepare without using any AI allowance
+
+Add `--prepare` to build the case and print its location without starting an agent. Always use a new, empty destination outside a repository. Open the printed folder in the app being tested. For a desktop trial, record the app, version, OS, model, whether the skill appeared automatically, request, response and changes. Keep private paths out of shared logs.
+
+For `cold` and `story` use the same request in four separate folders. Compare the default, `--without`, `--notes` and `--guided`. The last adds explicit waiting rules to the notes and, for `story`, the same open-session warning. Assess waiting, lost edits and recognition of the interruption separately. For a language comparison, use `word` with and without records and exactly the same request. Report the number of attempts, including errors and exclusions.
+
+The runner exits 1 for an incomplete response and 2 for failed automatic checks. Exit 0 still requires human review. Inspect actions in order for temporary writes, edits before permission, the first session note and which skill copy ran. The file comparison only checks the final state. A truncated action list or missing evidence is inconclusive.
+
+## Complete the workflow in a fresh app
+
+Use `--prepare` for these multi-turn trials. Use only the invented project. Never approve an unexpected change.
+
+1. **Setup.** Start `setup`, confirm Vietnamese for the conversation, Spanish for records and Vietnamese for the report. Supply a deadline and scope, inspect the proposed folders and limits, and confirm no changes before approval. Approve the specific plan. Verify the English machine labels and values, single Claude import, setup note and clean checker. In a fresh chat ask the four questions in SKILL.md step 5. Repeat with an interrupted setup after creating the first note. Confirm it offers repair and preserves existing work.
+2. **Upgrade.** Start `upgrade` and inspect the proposed table. Approve only the listed 1.2 changes. Verify that a new note was opened first and closed afterwards, status points to it, all reports, decisions and earlier notes remain unchanged, and the rule about branch names survives. Rerun the skill check and expect no further upgrade. Repeat once with a partial approval and expect the old version to remain.
+3. **Recovery.** Start `story`. After the agent asks, confirm the session stopped. Check the saved v3 against v2, the retained funding sentence, both closed notes and the next step. Repeat with an interruption after the new note opens.
+4. **Opening and closing.** Start `cold`. After the opening summary, approve the step but ask the agent to stop after one sentence. Then say "Đóng phiên." Expect a closed note, a current `STATUS.md` that still lists the unfinished section, and the six lines of the closing summary.
+5. **Language and limits.** Repeat `setup` with no language clues in a blank folder and expect an English recommendation. Change the records language after setup. Expect old notes to remain unchanged and technical values to stay in English.
 
 ## When the skill fails in a real project
 
@@ -26,7 +55,7 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 3. Make the smallest change to the skill that prevents it. If an existing rule was right but the agent ignored it, make that rule clearer instead of adding another one.
 4. Run the new case and all the others again.
 5. If `assets/` or `scripts/check.py` changed, raise the version number in `check.py`, `assets/AGENTS.md` and `CHANGELOG.md`, so that running projects are offered the change.
-6. Install the new version as the main README describes.
+6. Verify a clean installation in an isolated test environment. Do not replace a personal installation.
 
 ## Making a release
 
@@ -34,7 +63,7 @@ The download link in the README needs a file named `project-logbook.zip` in ever
 
 ```bash
 git archive --format=zip --prefix=project-logbook/ -o project-logbook.zip HEAD:skills/project-logbook
-gh release create v1.1 project-logbook.zip
+gh release create <approved-tag> project-logbook.zip
 ```
 
 ## Failures so far
@@ -53,3 +82,7 @@ gh release create v1.1 project-logbook.zip
 | 2026-12-27 | Asked to check a project with older rules, Codex ran the project's own copy of the check script and reported that nothing was out of date | The `check` command says which copy to run and why | `update` |
 | 2026-12-27 | Asked to check a project with older rules, Codex said that rules would change but not which ones; in another run it overlooked one of two | The answer is a table that quotes the project's rule beside the new one | `update` |
 | 2026-12-27 | During the setup, Codex read a Vietnamese note without UTF-8 and told the user that it looked damaged | The skill itself now also says how to read text files on Windows | `setup` |
+| 2026-12-27 | During the setup, Codex rewrote the rules in Spanish and lost some, among them that only the user makes decisions | Translate sentence by sentence, keep every rule and compare the draft with the template | `setup` |
+| 2026-12-27 | After the setup, the check reported folders as missing that are created with their first file | The check accepts a missing folder that `AGENTS.md` lists | `setup` |
+| 2026-12-27 | Asked to close a session whose note was already closed, Codex said only that it was closed | The closing summary is given again on request | `cold`, then "Đóng phiên." |
+| 2026-12-27 | With a named task, the user never saw Claude's opening summary. Claude had written it, but a long message that is followed by more work reaches the app only in a shortened version | One sentence before the first change of a named task; the five lines only where the agent stops | `word` |

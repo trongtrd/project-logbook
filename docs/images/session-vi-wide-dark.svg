@@ -1,41 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 262" width="984" height="262" role="img" aria-labelledby="session-title session-desc">
-<title id="session-title">Một phiên làm việc diễn ra thế nào</title><desc id="session-desc">Mở phiên bằng cách chạy kiểm tra và đọc ba file ghi chép ngắn, làm việc với một ghi chép phiên được cập nhật mỗi khi xong một phần việc, và đóng phiên bằng cách viết lại hiện trạng. Phiên sau bắt đầu từ các file đó.</desc><defs>
-<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#8b949e"/></marker>
-<marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#f0885e"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="session-vi-wide-dark-title session-vi-wide-dark-desc">
+<title id="session-vi-wide-dark-title">Cách một dự án vận hành qua nhiều phiên</title>
+<desc id="session-vi-wide-dark-desc">Chạy project-logbook setup một lần để chốt thư mục và quy tắc. Hằng ngày, bạn chỉ cần trao đổi bình thường mà không cần gọi skill: AI tự đọc hồ sơ để nắm lại ngữ cảnh, kiểm tra tệp bạn tự sửa hoặc phiên chưa đóng, ghi nhật ký trước khi sửa tệp, rồi đóng phiên gọn gàng để phiên sau trên cùng ứng dụng hay ứng dụng AI khác tiếp nối ngay. Dùng project-logbook check bất cứ khi nào cần rà soát hoặc cập nhật quy tắc.</desc>
+<defs>
+<marker id="session-vi-wide-dark-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8b949e"/></marker>
+<marker id="session-vi-wide-dark-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ff996e"/></marker>
 </defs>
-<rect width="100%" height="100%" fill="#0d1117"/>
-<rect x="28" y="24" width="288" height="172" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="46" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#f0885e" text-anchor="start">1  Mở phiên</text>
-<circle cx="48" cy="78.9" r="2" fill="#9aa4b2"/>
-<text x="59" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Chạy check.py: có phiên nào bị</text>
-<text x="59" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">ngắt, có file nào đã thay đổi?</text>
-<circle cx="48" cy="123.9" r="2" fill="#9aa4b2"/>
-<text x="59" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Đọc STATUS.md, DECISIONS.md</text>
-<text x="59" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">và ghi chép phiên gần nhất.</text>
-<circle cx="48" cy="168.9" r="2" fill="#9aa4b2"/>
-<text x="59" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Báo công việc đã đến đâu.</text>
-<rect x="348" y="24" width="288" height="172" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="366" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#e6edf3" text-anchor="start">2  Làm việc</text>
-<circle cx="368" cy="78.9" r="2" fill="#9aa4b2"/>
-<text x="379" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Tạo ghi chép phiên trước khi</text>
-<text x="379" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">sửa file đầu tiên.</text>
-<circle cx="368" cy="123.9" r="2" fill="#9aa4b2"/>
-<text x="379" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Cập nhật ghi chép và STATUS.md</text>
-<text x="379" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">mỗi khi xong một phần việc.</text>
-<circle cx="368" cy="168.9" r="2" fill="#9aa4b2"/>
-<text x="379" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Lưu bản mới thành file mới.</text>
-<path d="M316,110 H345" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="668" y="24" width="288" height="172" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="686" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#e6edf3" text-anchor="start">3  Đóng phiên</text>
-<circle cx="688" cy="78.9" r="2" fill="#9aa4b2"/>
-<text x="699" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Ghi việc đã làm, việc chưa kiểm</text>
-<text x="699" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">tra và bước tiếp theo.</text>
-<circle cx="688" cy="123.9" r="2" fill="#9aa4b2"/>
-<text x="699" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Viết lại STATUS.md cho đúng</text>
-<text x="699" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">hiện trạng.</text>
-<circle cx="688" cy="168.9" r="2" fill="#9aa4b2"/>
-<text x="699" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Chuyển ghi chép sang closed.</text>
-<path d="M636,110 H665" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M812,196 V216 Q812,224 804,224 H180 Q172,224 172,216 V200" fill="none" stroke="#f0885e" stroke-width="1.5" marker-end="url(#accent)"/>
-<text x="492" y="249" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#f0885e" text-anchor="middle">Phiên sau bắt đầu lại từ bước 1, ở ứng dụng nào cũng được, chỉ cần các file này</text>
+<rect x="0" y="0" width="960" height="420" rx="0" fill="#0d1117" stroke="none"/>
+<text x="16" y="34" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="700" fill="#edf2f7">Cách một dự án vận hành qua nhiều phiên</text>
+<text x="944" y="33" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#8b949e" text-anchor="end">Thiết lập 1 lần | Chat tự nhiên hằng ngày | Rà soát bất cứ lúc nào</text>
+<line x1="16" y1="52" x2="944" y2="52" stroke="#21262d" stroke-width="1"/>
+<rect x="272" y="72" width="672" height="332" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="292" y="98" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#ff996e">LÀM VIỆC HẰNG NGÀY - CHAT BÌNH THƯỜNG (KHÔNG CẦN GỌI SKILL)</text>
+<path d="M 232 148 L 268 148" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-vi-wide-dark-arr)"/>
+<path d="M 232 324 L 268 324" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#session-vi-wide-dark-arr)"/>
+<path d="M 392 152 L 392 176" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,3" marker-end="url(#session-vi-wide-dark-arr)"/>
+<path d="M 492 252 L 516 252" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-vi-wide-dark-arr)"/>
+<path d="M 716 252 L 740 252" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-vi-wide-dark-arr)"/>
+<path d="M 832 324 L 832 350 Q 832 358 824 358 L 400 358 Q 392 358 392 350 L 392 328" fill="none" stroke="#ff996e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-vi-wide-dark-arr-acc)"/>
+<text x="612" y="384" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#ff996e" text-anchor="middle">PHIÊN MỚI (CÙNG HOẶC KHÁC ỨNG DỤNG AI) BẮT ĐẦU TẠI ĐÂY</text>
+<rect x="16" y="80" width="216" height="140" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="30" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#8b949e">MỘT LẦN | KHỞI TẠO</text>
+<text x="30" y="130" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#ff996e">project-logbook setup</text>
+<text x="30" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Hỏi tối đa 2 lượt ngắn.</text>
+<text x="30" y="175" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Đề xuất thư mục &amp; quy tắc.</text>
+<text x="30" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Chỉ tạo tệp khi bạn đồng ý.</text>
+<rect x="16" y="256" width="216" height="140" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="30" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#8b949e">BẤT CỨ LÚC NÀO | RÀ SOÁT</text>
+<text x="30" y="306" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#edf2f7">project-logbook check</text>
+<text x="30" y="332" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Tìm điểm vênh, việc cũ còn</text>
+<text x="30" y="351" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">tồn hoặc bản cập nhật mới.</text>
+<text x="30" y="370" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Hỏi ý kiến bạn trước khi sửa.</text>
+<rect x="292" y="116" width="200" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="392" y="139" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#b4bec9" text-anchor="middle">Tệp bạn tự sửa / phiên chưa đóng</text>
+<rect x="292" y="180" width="200" height="144" rx="8" fill="#2b1b14" stroke="#ff996e" stroke-width="1.5"/>
+<text x="306" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#ff996e">01</text>
+<text x="334" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#edf2f7">Mở &amp; nắm bối cảnh</text>
+<text x="306" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Đọc quy tắc, tiến độ &amp;</text>
+<text x="306" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">quyết định. Soát tệp tự</text>
+<text x="306" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">sửa &amp; phiên còn mở.</text>
+<text x="306" y="291" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Hỏi lại nếu chưa rõ.</text>
+<rect x="520" y="180" width="196" height="144" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="534" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#8b949e">02</text>
+<text x="562" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#edf2f7">Làm &amp; ghi chép</text>
+<text x="534" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Mở nhật ký phiên trước</text>
+<text x="534" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">khi sửa tệp. Lưu bản</text>
+<text x="534" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">thảo mới, không ghi đè</text>
+<text x="534" y="291" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">bản cũ.</text>
+<rect x="744" y="180" width="180" height="144" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="758" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#8b949e">03</text>
+<text x="786" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#edf2f7">Đóng &amp; bàn giao</text>
+<text x="758" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Đóng phiên khi xong</text>
+<text x="758" y="253" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">hoặc khi chat đã dài.</text>
+<text x="758" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">Cập nhật bước tiếp &amp;</text>
+<text x="758" y="291" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b4bec9">phần chưa kiểm tra.</text>
 </svg>

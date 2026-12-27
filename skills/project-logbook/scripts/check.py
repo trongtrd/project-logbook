@@ -1,12 +1,15 @@
 """Check the records of a project set up with project-logbook. It reads and never writes.
 
-Usage: python check.py [project folder]
+Usage: python check.py [--all] [project folder]
+Use --all to list every finding instead of the first ten paths per group.
 Without a folder it checks the project that contains this file's 00_admin folder,
 or else the current folder. It needs Python 3.8 or later and nothing else.
 
 It compares file times. It cannot see a deleted file, a copy that kept its older date,
 or an edit that Git has checked out again, because Git gives every file a new time.
 """
+import argparse
+from collections import deque
 import os
 import re
 import stat
@@ -15,7 +18,7 @@ import time
 import zipfile
 from pathlib import Path
 
-VERSION = "1.1"  # the same number stands in assets/AGENTS.md and at the top of CHANGELOG.md
+VERSION = "1.2"  # the same number stands in assets/AGENTS.md and at the top of CHANGELOG.md
 LIMITS = {"AGENTS.md": 10000, "00_admin/STATUS.md": 4000, "00_admin/DECISIONS.md": 12000}  # characters
 NOTE_LIMIT = 3000
 SCAN_SECONDS = 10  # stop here on very large folders, and say so
@@ -51,10 +54,10 @@ def read(path):
 
 
 def document_text(path):
-    """The first part of a .docx, .md or .txt file, or nothing if it cannot be read or is not on this computer."""
+    """The first part of a .docx, .md or .txt file, or None if it cannot be read or is not on this computer."""
     try:
         if getattr(path.stat(), "st_file_attributes", 0) & NOT_ON_DISK:
-            return ""
+            return None
         if path.suffix.lower() == ".docx":
             with zipfile.ZipFile(path) as package, package.open("word/document.xml") as part:
                 xml = part.read(5_000_000).decode("utf-8", errors="replace")
@@ -64,7 +67,7 @@ def document_text(path):
         utf16 = path.suffix.lower() == ".txt" and start.startswith((b"\xff\xfe", b"\xfe\xff"))
         return start.decode("utf-16" if utf16 else "utf-8-sig", errors="replace")
     except Exception:  # a damaged document must not stop the whole check
-        return ""
+        return None
 
 
 def is_damaged(text):
@@ -73,10 +76,16 @@ def is_damaged(text):
     return len(DAMAGED.findall(text)) >= 3 or len(LOST.findall(plain)) >= 3
 
 
+def values(text, name):
+    """Labels must occupy their own lines. Allow Markdown lists and bold."""
+    pattern = r"^[ \t>*-]*%s\**:\**[ \t]*(.*)$" % re.escape(name)
+    return [v.strip().strip("*`").strip()
+            for v in re.findall(pattern, text, re.M | re.I)]
+
+
 def label(text, name):
-    """Value of a 'Name: value' line. Bold and list marks around the name are allowed."""
-    found = re.search(r"^[\s>*-]*%s\**:\**[ \t]*(.*)$" % re.escape(name), text, re.M | re.I)
-    return found.group(1).strip().strip("*`").strip() if found else ""
+    matches = values(text, name)
+    return matches[0] if len(matches) == 1 else ""
 
 
 def day(seconds):
@@ -86,53 +95,72 @@ def day(seconds):
         return "impossible date"
 
 
-def is_link(entry):
-    if entry.is_symlink():
+def linked(path):
+    """Do not follow file links, directory links or Windows junctions."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return False
+    except OSError:
         return True
-    tag = getattr(entry.stat(follow_symlinks=False), "st_reparse_tag", 0)
-    return tag != 0 and tag == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", None)  # a Windows junction
+    return (stat.S_ISLNK(info.st_mode) or
+            getattr(info, "st_reparse_tag", 0) == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", -1))
 
 
-def scan(root, skips):
-    """Files under root as (relative path, modified time), and the folders that were not read."""
-    files, unread, stop = [], [], time.monotonic() + SCAN_SECONDS
-    folders = [root]
+def scan(root, skips, deadline, admin=False):
+    files, unread = [], []
+    folders = deque([root / "00_admin" if admin else root])
     while folders:
-        folder = folders.pop(0)
-        if time.monotonic() > stop:
-            unread.append(folder.relative_to(root).as_posix())
+        folder = folders.popleft()
+        relative = folder.relative_to(root).as_posix()
+        if time.monotonic() > deadline:
+            unread.append(relative + " (time limit reached, scan incomplete)")
+            break
+        if linked(folder):
+            unread.append(relative)
             continue
         try:
-            entries = list(os.scandir(folder))
-        except OSError:
-            unread.append(folder.relative_to(root).as_posix())
-            continue
-        if any(entry.name == "pyvenv.cfg" for entry in entries):
-            continue
-        for entry in entries:
-            path = Path(entry.path)
-            relative = path.relative_to(root).as_posix()
-            try:
-                if entry.is_dir():
-                    if entry.name.startswith(".") or entry.name.lower() in SKIP_FOLDERS or relative.lower() in skips:
+            if not admin and folder != root and (folder / "pyvenv.cfg").is_file():
+                continue
+            with os.scandir(folder) as entries:
+                for entry in entries:
+                    if time.monotonic() > deadline:
+                        unread.append(relative + " (time limit reached, scan incomplete)")
+                        return files, unread
+                    path = Path(entry.path)
+                    name = path.relative_to(root).as_posix()
+                    if not admin and (entry.name.startswith((".", "~$")) or name.lower() in skips):
                         continue
-                    (unread if is_link(entry) else folders).append(relative if is_link(entry) else path)
-                elif entry.is_file() and not (entry.name.startswith((".", "~$")) or entry.name.lower() in SKIP_FILES):
-                    files.append((relative, entry.stat().st_mtime))
-            except OSError:
-                unread.append(relative)
+                    try:
+                        if linked(path):
+                            unread.append(name)
+                        elif entry.is_dir(follow_symlinks=False):
+                            if admin or entry.name.lower() not in SKIP_FOLDERS:
+                                folders.append(path)
+                        elif entry.is_file(follow_symlinks=False):
+                            if admin or entry.name.lower() not in SKIP_FILES:
+                                files.append((name, entry.stat(follow_symlinks=False).st_mtime))
+                    except OSError:
+                        unread.append(name)
+        except OSError:
+            unread.append(relative)
     return files, unread
 
 
-def check_records(root, notes, problems):
+def check_records(root, notes, problems, deadline):
     """Records that are empty, still hold the template's {placeholders}, or are too long."""
     records = [(name, root / name, limit) for name, limit in LIMITS.items()]
-    records += [("00_admin/sessions/" + note.name, note, NOTE_LIMIT) for note in notes[-3:]]
+    records += [("00_admin/sessions/" + note.name, note, NOTE_LIMIT) for note in notes]
     for name, path, limit in records:
+        if time.monotonic() > deadline:
+            problems.append("Not scanned: remaining records (time limit reached).")
+            break
         if not path.is_file():
             continue
         text = read(path)
         left = re.findall(r"\{[^{}\n]+\}", re.sub(r"`[^`\n]*`", "", text))
+        if "{path}" in text and "{path}" not in left:
+            left.append("{path}")
         if not text.strip():
             problems.append("%s is empty or cannot be opened. Find out why before you rely on the other records." % name)
         elif left:
@@ -141,18 +169,37 @@ def check_records(root, notes, problems):
             problems.append("%s has %d characters and the limit is %d. Shorten it." % (name, len(text), limit))
 
 
-def check_text(root, notes, files, problems):
+def check_text(root, notes, files, problems, deadline):
     newest = sorted((f for f in files if f[0].lower().endswith(TEXT_FILES)), key=lambda f: -f[1])[:SHOW]
     paths = [*(root / name for name in LIMITS), *notes[-3:], *(root / name for name, _ in newest)]
-    damaged = [path.relative_to(root).as_posix() for path in dict.fromkeys(paths) if is_damaged(document_text(path))]
+    damaged = []
+    for path in dict.fromkeys(paths):
+        if time.monotonic() > deadline:
+            problems.append("Not scanned: remaining text samples (time limit reached).")
+            break
+        if not path.exists():
+            continue
+        if linked(path):
+            problems.append("Not scanned: linked file %s." % path.relative_to(root))
+            continue
+        sample = document_text(path)
+        if sample is None:
+            problems.append("Could not read text from %s. Check it manually." % path.relative_to(root).as_posix())
+        elif is_damaged(sample):
+            damaged.append(path.relative_to(root).as_posix())
     if damaged:
         problems.append("Damaged accented letters in: %s. The text seems to have been saved with the wrong encoding. Look at it, and write it again if it is damaged." % "; ".join(damaged))
 
 
 def check_version(root, problems):
-    if not (root / "00_admin/check.py").is_file():
+    if not (root / "00_admin/check.py").is_file() and not values(read(root / "AGENTS.md"), "Logbook version"):
         return  # not set up with project-logbook
-    found = re.match(r"\d+(\.\d+)+", label(read(root / "AGENTS.md"), "Logbook version"))
+    found = re.fullmatch(r"[0-9]{1,6}(\.[0-9]{1,6}){1,3}", label(read(root / "AGENTS.md"), "Logbook version"))
+    script = root / "00_admin/check.py"
+    if found and script.is_file():
+        version = re.search(r'^VERSION = "([^"]+)"', read(script), re.M)
+        if not version or version.group(1) != found.group():
+            problems.append("The project checker version is missing or differs from AGENTS.md. Review the upgrade before relying on it.")
     if not found:
         problems.append("AGENTS.md has no line 'Logbook version: <number>', so nobody can tell which rules this project follows.")
     elif found.group() != VERSION:
@@ -173,75 +220,138 @@ def check_claude_file(root, problems):
             return
 
 
+def planned_folders(root):
+    """The folders in the table of AGENTS.md. Each one is created when its first file arrives."""
+    rows = re.findall(r"^\|\s*`([^`.\n]+)`\s*\|", read(root / "AGENTS.md"), re.M)
+    return {row.replace("\\", "/").strip("/") for row in rows}
+
+
+def check_reference(root, text, problems):
+    for base in (root, root / "00_admin"):
+        candidate = base
+        for part in Path(text).parts:
+            candidate = candidate / part
+            if linked(candidate):
+                problems.append("Not scanned: linked STATUS.md reference %s." % text)
+                return
+        if candidate.exists():
+            return
+    if text.strip("/") in planned_folders(root):
+        return
+    problems.append("STATUS.md points to `%s`, which does not exist. Correct the path, unless the file is still to be made." % text)
+
+
 def check_status(root, notes, problems):
     status = read(root / "00_admin/STATUS.md")
     if not status.strip():
         return  # check_records reports it
     named = label(status, "Latest session note")
-    found = NOTE_NAME.search(named)
+    target = re.fullmatch(r"\[[^]]*\]\(([^)]+)\)", named)
+    ref = (target.group(1) if target else named).replace("\\", "/")
     newest = notes[-1].name if notes else ""
-    if (found.group() if found else "") != newest:
+    if not newest or ref not in ("sessions/" + newest, "00_admin/sessions/" + newest):
         problems.append("STATUS.md names '%s' as the latest session note, but the newest one is %s. Read both and correct STATUS.md." % (named or "nothing", newest or "missing"))
     for text in dict.fromkeys(re.findall(r"`([^`\n]+)`", status)):
-        first = text.replace("\\", "/").split("/")[0]
+        text = text.replace("\\", "/")
+        if ".." in text.split("/") or text.startswith("/") or re.match(r"^[A-Za-z]:", text):
+            problems.append("Check the out-of-project reference in STATUS.md: %s." % text)
+            continue
+        first = text.split("/")[0]
         looks_like_path = "/" in text and not re.search(r"[{}*<>|]", text) and (
             re.match(r"\d\d_", first) or (first and ((root / first).is_dir() or (root / "00_admin" / first).is_dir())))
-        if looks_like_path and not ((root / text).exists() or (root / "00_admin" / text).exists()):
-            problems.append("STATUS.md points to `%s`, which does not exist. Correct the path, unless the file is still to be made." % text)
+        if looks_like_path:
+            check_reference(root, text, problems)
 
 
-def check_notes(root, problems):
+def check_notes(root, problems, records, deadline):
     folder = root / "00_admin/sessions"
-    found = sorted(p for p in folder.glob("*.md") if not p.name.startswith("_")) if folder.is_dir() else []
+    found = sorted(root / name for name in records if (root / name).parent == folder
+                   and name.endswith(".md") and (root / name).name != "_template.md")
     notes = [p for p in found if NOTE_NAME.fullmatch(p.name) and not CONFLICT.search(p.name)]
+    valid = set(notes)
     for path in found:
-        if path not in notes and not CONFLICT.search(path.name):
+        if path not in valid and not CONFLICT.search(path.name):
             problems.append("Session note '%s' is not named YYYY-MM-DD_HHMM_topic.md, so it cannot be put in order." % path.name)
     for path in notes:
+        if time.monotonic() > deadline:
+            problems.append("Not scanned: remaining session states (time limit reached).")
+            break
         state = label(read(path), "Status").lower()
-        if not state.startswith("closed"):
-            problems.append("Session note %s is %s. That session was cut off or is still running. Ask the user which before you change its files." % (path.name, "open" if state.startswith("open") else "without a clear Status line"))
+        if state != "closed":
+            problems.append("Session note %s is %s. That session was cut off or is still running. Ask the user which before you change its files." % (path.name, "open" if state == "open" else "without a clear Status line"))
     return notes
 
 
-def check_files(root, notes, problems):
+def check_files(root, notes, problems, records=(), deadline=None, show=SHOW):
+    if deadline is None:
+        deadline = time.monotonic() + SCAN_SECONDS
     skips = label(read(root / "AGENTS.md"), "Check skips")
     skips = {re.sub(r"^(\./)+", "", s.strip(" `").replace("\\", "/")).strip("/").lower() for s in skips.split(",")} - {"", "none"}
-    files, unread = scan(root, skips)
-    admin = root / "00_admin"
-    records = [p.relative_to(root).as_posix() for p in admin.rglob("*") if p.is_file()] if admin.is_dir() else []
-
-    copies = [name for name in [f[0] for f in files] + records if CONFLICT.search(Path(name).name)]
+    files, unread = scan(root, skips, deadline)
+    names = [name for name, _ in files] + list(records)
     own = re.compile(r"(AGENTS|00_admin/STATUS|00_admin/DECISIONS)[ (_-].*\.md", re.I)
-    copies += [n for n in [f[0] for f in files] + records if own.fullmatch(n) and n not in copies]
+    copies = [n for n in names if CONFLICT.search(Path(n).name) or own.fullmatch(n)]
     if copies:
-        more = "" if len(copies) <= SHOW else " and %d more" % (len(copies) - SHOW)
-        problems.append("%d file(s) look like second copies made by a sync program: %s%s. Compare each with its original and let the user choose." % (len(copies), "; ".join(copies[:SHOW]), more))
+        more = "" if len(copies) <= show else " and %d more (use --all)" % (len(copies) - show)
+        problems.append("%d file(s) look like second copies made by a sync program: %s%s. Compare each with its original and let the user choose." % (len(copies), "; ".join(copies[:show]), more))
 
     if notes:
-        last = max(p.stat().st_mtime for p in notes)
-        if last > time.time() + 86400:
-            problems.append("The latest session note was saved on %s, which is in the future, so files changed after it cannot be found. Check the computer's clock and compare the dates yourself." % day(last))
-        changed = sorted((f for f in files if f[1] > last + GRACE_SECONDS), key=lambda f: -f[1])
-        if changed:
-            shown = ["%s (%s)" % (name, day(when)) for name, when in changed[:SHOW]]
-            more = "" if len(changed) <= SHOW else " and %d more" % (len(changed) - SHOW)
-            problems.append("%d file(s) changed after the latest session note was saved: %s%s. Treat them as the newest versions." % (len(changed), "; ".join(shown), more))
+        try:
+            last = notes[-1].stat().st_mtime
+        except OSError:
+            problems.append("Cannot read %s. Check outside edits manually." % notes[-1].name)
+        else:
+            if last > time.time() + GRACE_SECONDS:
+                problems.append("The latest session note was saved on %s, which is in the future. Check the clock and compare dates manually." % day(last))
+            changes = sorted((f for f in files if f[1] > last), key=lambda f: -f[1])
+            for possible in (False, True):
+                group = [(name, stamp) for name, stamp in changes if (stamp <= last + GRACE_SECONDS) == possible]
+                if group:
+                    title = "Possible outside edits (within 60 seconds)" if possible else "file(s) changed after the latest session note was saved"
+                    shown = ["%s (%s)" % (name, day(stamp)) for name, stamp in group[:show]]
+                    more = "" if len(group) <= show else " and %d more (use --all)" % (len(group) - show)
+                    problems.append("%d %s: %s%s. Compare contents before using these files." % (len(group), title, "; ".join(shown), more))
     if unread:
-        problems.append("Not scanned, because it is a link, cannot be opened or took longer than %d seconds: %s. Look there yourself, or name the folder after 'Check skips:' in AGENTS.md." % (SCAN_SECONDS, ", ".join(unread[:SHOW])))
+        problems.append("Not scanned, because it is a link, cannot be opened or took longer than %d seconds: %s. Look there yourself, or name the folder after 'Check skips:' in AGENTS.md." % (SCAN_SECONDS, ", ".join(unread[:show])))
     return files
 
 
-def run(root):
+def run(root, show=SHOW):
     problems = []
-    missing = [n for n in [*LIMITS, "00_admin/sessions"] if not (root / n).exists()]
+    deadline = time.monotonic() + SCAN_SECONDS
+    admin = root / "00_admin"
+    template = "00_admin/sessions/_template.md"
+    core = [*LIMITS, "00_admin/sessions"]
+    required = [*core, template, "00_admin/check.py", "CLAUDE.md"]
+    for name in ["00_admin", *required]:
+        if linked(root / name):
+            return [], ["Not scanned: linked or inaccessible record %s. Check it manually." % name]
+    configured = bool(label(read(root / "AGENTS.md"), "Logbook version")) or (admin / "check.py").is_file()
+    files = required if configured else core
+    missing = [n for n in files if not ((root / n).is_dir() if n == "00_admin/sessions" else (root / n).is_file())]
     if missing:
         problems.append("Missing: %s." % ", ".join(missing))
-    notes = check_notes(root, problems)
-    check_records(root, notes, problems)
+    if len(values(read(root / "AGENTS.md"), "Check skips")) > 1:
+        return [], ["Duplicate Check skips labels. Resolve the intended exclusions before scanning."]
+    if configured and not label(read(root / "AGENTS.md"), "Check skips"):
+        problems.append("AGENTS.md needs a Check skips line. Specify exclusions or none.")
+    if configured and template not in missing and label(read(root / template), "Status") != "open":
+        problems.append("%s needs a single Status: open line." % template)
+    records = []
+    if admin.is_dir():
+        entries, unread = scan(root, set(), deadline, admin=True)
+        records = [name for name, _ in entries]
+        if unread:
+            problems.append("Not scanned in 00_admin: %s" % ", ".join(unread[:show]))
+    notes = check_notes(root, problems, records, deadline)
+    if len(notes) > 1 and notes[-1].name[:15] == notes[-2].name[:15]:
+        problems.append("Two latest notes share a minute. Confirm their order and check outside edits manually.")
+    if configured and not notes:
+        problems.append("No session notes found. Check the setup or recover missing notes.")
+    check_records(root, notes, problems, deadline)
     check_status(root, notes, problems)
-    files = check_files(root, notes, problems)
-    check_text(root, notes, files, problems)
+    files = check_files(root, notes, problems, records, deadline, show)
+    check_text(root, notes, files, problems, deadline)
     check_version(root, problems)
     check_claude_file(root, problems)
     return notes, problems
@@ -252,13 +362,18 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     here = Path(__file__).resolve().parent
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent if here.name == "00_admin" else Path.cwd()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all", action="store_true", help="show every affected path")
+    parser.add_argument("folder", nargs="?", type=Path)
+    args = parser.parse_args()
+    root = args.folder or (here.parent if here.name == "00_admin" else Path.cwd())
     if not root.is_dir():
         sys.exit("There is no folder at %s." % root)
     root = root.resolve()
-    notes, problems = run(root)
+    notes, problems = run(root, sys.maxsize if args.all else SHOW)
     print("Checked: %s" % root)
     print("Latest session note: %s" % (notes[-1].name if notes else "none"))
+    print("Scope: records and file times; text samples from up to 10 recent documents and 3 notes. Skips apply.")
     if not problems:
         print("Nothing to look at.")
         return

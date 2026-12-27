@@ -1,79 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 1124" width="340" height="1124" role="img" aria-labelledby="story-title story-desc">
-<title id="story-title">One project, one week, two AI apps</title><desc id="story-desc">On Monday Claude sets up the project folder. On Wednesday a session is cut off and its note stays open. On Thursday you edit the report in Word. On Friday Codex finds both in the folder, asks, keeps your edit and saves the finished section as a new version.</desc><defs>
-<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#8b949e"/></marker>
-<marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#f0885e"/></marker>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="772" viewBox="0 0 360 772" role="img" aria-labelledby="story-en-narrow-dark-title story-en-narrow-dark-desc">
+<title id="story-en-narrow-dark-title">One stable project folder across many chat sessions</title>
+<desc id="story-en-narrow-dark-desc">The project folder on your computer or in the cloud stays the same across Session 1, Session 2 and Session 3. Each chat session reads rules, progress, and decisions from the folder at the start, logs work and follows project rules during the session, and updates STATUS.md, DECISIONS.md, and session notes when closing so the next session picks up seamlessly in the same or another AI app.</desc>
+<defs>
+<marker id="story-en-narrow-dark-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8b949e"/></marker>
+<marker id="story-en-narrow-dark-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ff996e"/></marker>
 </defs>
-<rect width="100%" height="100%" fill="#0d1117"/>
-<text x="0" y="22" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="650" fill="#e6edf3" text-anchor="start">One project, one week, two AI apps</text>
-<text x="0" y="45" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">Every chat ends. The project folder carries</text>
-<text x="0" y="63" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">the work to the next one.</text>
-<path d="M0,88 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Set up</text>
-<text x="340" y="114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">MON · Claude</text>
-<rect x="0.75" y="128" width="338.5" height="51" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">You</text>
-<text x="94" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">“project-logbook setup” Answer</text>
-<text x="94" y="168" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">the questions, then say yes.</text>
-<rect x="0.75" y="185" width="338.5" height="70" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="206" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">AI agent</text>
-<text x="94" y="206" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Asks about the project, proposes</text>
-<text x="94" y="225" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">folders and rules, and writes</text>
-<text x="94" y="244" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">them only after your yes.</text>
-<rect x="0.75" y="261" width="338.5" height="102" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="283" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Project</text>
-<text x="12" y="301" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">folder</text>
-<text x="94" y="283" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">AGENTS.md</text>
-<text x="94" y="302" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">goal, folders, rules</text>
-<text x="94" y="332" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">STATUS.md</text>
-<text x="94" y="351" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">next step: section 2</text>
-<path d="M0,379 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="405" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Session cut off</text>
-<text x="340" y="405" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">WED · Claude</text>
-<rect x="0.75" y="419" width="338.5" height="32" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="440" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">You</text>
-<text x="94" y="440" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">“Write section 2 of the report.”</text>
-<rect x="0.75" y="457" width="338.5" height="70" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="478" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">AI agent</text>
-<text x="94" y="478" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Opens a session note and starts</text>
-<text x="94" y="497" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">section 2. The app closes in the</text>
-<text x="94" y="516" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">middle of a sentence.</text>
-<rect x="0.75" y="533" width="338.5" height="102" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="555" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Project</text>
-<text x="12" y="573" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">folder</text>
-<text x="94" y="555" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">session note</text>
-<text x="94" y="574" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">Status: open</text>
-<text x="94" y="604" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">report_v2.docx</text>
-<text x="94" y="623" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">half a section</text>
-<path d="M0,651 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="677" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Work outside a chat</text>
-<text x="340" y="677" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">THU · Word</text>
-<rect x="0.75" y="691" width="338.5" height="51" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="712" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">You</text>
-<text x="94" y="712" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Correct section 1 in Word and</text>
-<text x="94" y="731" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">save. No AI app is open.</text>
-<rect x="0.75" y="748" width="338.5" height="53" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="770" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Project</text>
-<text x="12" y="788" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">folder</text>
-<text x="94" y="770" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">report_v2.docx</text>
-<text x="94" y="789" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">newer than the last session note</text>
-<path d="M0,817 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="843" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Pick up the work</text>
-<text x="340" y="843" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">FRI · Codex</text>
-<rect x="0.75" y="857" width="338.5" height="32" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="878" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">You</text>
-<text x="94" y="878" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">“Finish section 2 of the report.”</text>
-<rect x="0.75" y="895" width="338.5" height="89" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="916" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">AI agent</text>
-<text x="94" y="916" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Runs the check, finds the open</text>
-<text x="94" y="935" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">note and your edit. Asks if that</text>
-<text x="94" y="954" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">session still runs, keeps the</text>
-<text x="94" y="973" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">edit and finishes section 2.</text>
-<rect x="0.75" y="990" width="338.5" height="102" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="1012" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Project</text>
-<text x="12" y="1030" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">folder</text>
-<text x="94" y="1012" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">report_v3.docx</text>
-<text x="94" y="1031" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">section 2 finished, your edit kept</text>
-<text x="94" y="1061" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">STATUS.md</text>
-<text x="94" y="1080" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">next step: section 3</text>
-<text x="0" y="1114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#9aa4b2" text-anchor="start">Invented example: a survey of library visitors.</text>
+<rect x="0" y="0" width="360" height="772" rx="0" fill="#0d1117" stroke="none"/>
+<text x="12" y="26" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#edf2f7">One project folder across many chats</text>
+<line x1="12" y1="38" x2="348" y2="38" stroke="#21262d" stroke-width="1"/>
+<path d="M 20 48 L 152 48 Q 160 48 166 54 L 174 60 L 340 60 Q 348 60 348 68 L 348 216 Q 348 224 340 224 L 20 224 Q 12 224 12 216 L 12 56 Q 12 48 20 48 Z" fill="#2b1b14" stroke="#ff996e" stroke-width="1.5"/>
+<g aria-hidden="true" transform="translate(26,68)" fill="none" stroke="#ff996e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 1 4 Q 1 2 3 2 L 8 2 L 10.5 5 L 19 5 Q 21 5 21 7 L 21 16 Q 21 18 19 18 L 3 18 Q 1 18 1 16 Z"/></g>
+<text x="54" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#ff996e">PROJECT = YOUR FOLDER</text>
+<text x="26" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#b4bec9">Stable structure; details accumulate each session</text>
+<rect x="26" y="114" width="150" height="42" rx="5" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#edf2f7">Working rules</text>
+<text x="36" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#ff996e">AGENTS.md</text>
+<rect x="184" y="114" width="150" height="42" rx="5" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="194" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#edf2f7">Live progress</text>
+<text x="194" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#ff996e">STATUS.md</text>
+<rect x="26" y="162" width="150" height="42" rx="5" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#edf2f7">Key decisions</text>
+<text x="36" y="196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#ff996e">DECISIONS.md</text>
+<rect x="184" y="162" width="150" height="42" rx="5" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="194" y="180" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#edf2f7">Session logs &amp; files</text>
+<text x="194" y="196" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#ff996e">sessions/ + files</text>
+<path d="M 118 224 L 118 260" fill="none" stroke="#ff996e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-narrow-dark-arr-acc)"/>
+<rect x="98" y="234" width="41" height="16" rx="3" fill="#0d1117" stroke="none"/>
+<text x="118" y="245" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#ff996e" text-anchor="middle">READS</text>
+<path d="M 242 264 L 242 228" fill="none" stroke="#8b949e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#story-en-narrow-dark-arr)"/>
+<rect x="216" y="234" width="53" height="16" rx="3" fill="#0d1117" stroke="none"/>
+<text x="242" y="245" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="10" font-weight="700" fill="#8b949e" text-anchor="middle">UPDATES</text>
+<rect x="12" y="264" width="336" height="144" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="26" y="288" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#edf2f7">SESSION 1 | Start the work</text>
+<line x1="26" y1="298" x2="334" y2="298" stroke="#21262d" stroke-width="1"/>
+<text x="26" y="320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Start:</text>
+<text x="88" y="320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Read rules &amp; status</text>
+<text x="26" y="348" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Work:</text>
+<text x="88" y="348" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Open note, draft work</text>
+<text x="26" y="376" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Close:</text>
+<text x="88" y="376" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Log progress &amp; next step</text>
+<path d="M 180 408 L 180 430" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,3" marker-end="url(#story-en-narrow-dark-arr)"/>
+<rect x="12" y="434" width="336" height="144" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="26" y="458" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#ff996e">SESSION 2 | Continue or switch AI</text>
+<line x1="26" y1="468" x2="334" y2="468" stroke="#21262d" stroke-width="1"/>
+<text x="26" y="490" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Start:</text>
+<text x="88" y="490" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Read folder, spot edits</text>
+<text x="26" y="518" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Work:</text>
+<text x="88" y="518" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Follow rules &amp; decisions</text>
+<text x="26" y="546" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Close:</text>
+<text x="88" y="546" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Update status &amp; decisions</text>
+<path d="M 180 578 L 180 600" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,3" marker-end="url(#story-en-narrow-dark-arr)"/>
+<rect x="12" y="604" width="336" height="144" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="26" y="628" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#edf2f7">SESSION 3 | Pick up the next stage</text>
+<line x1="26" y1="638" x2="334" y2="638" stroke="#21262d" stroke-width="1"/>
+<text x="26" y="660" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Start:</text>
+<text x="88" y="660" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Recover full context</text>
+<text x="26" y="688" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Work:</text>
+<text x="88" y="688" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Continue planned step</text>
+<text x="26" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#edf2f7">Close:</text>
+<text x="88" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#b4bec9">Hand off to Session 4</text>
 </svg>

@@ -1,11 +1,15 @@
 """Try the skill with a real agent in an invented project.
 
-Usage: python tests/trials/run.py <case> <claude|codex> [folder] [--without | --notes]
-Cases: cold, cut, word, story, update, check, setup, quiet. README.md in this folder says what each one tests.
+Usage: python tests/trials/run.py <case> <claude|codex|antigravity> [folder] [--without | --notes | --guided]
+       [--model=NAME] [--effort=LEVEL] [--prepare | --reply=TEXT]
+Cases: cold, cut, word, story, update, upgrade, check, setup, quiet. README.md in this folder says what each one tests.
 --without removes the logbook files first, to see what an agent does when it has only the project's own files.
 --notes (cold and story) puts one ordinary notes file in their place, with the same next steps.
+--model and --effort choose the model and its thinking level. Without them the app's own setting applies (Claude: sonnet).
+--reply answers the agent in a trial that has already run, in the same conversation and with the same model.
 
-It needs python-docx and the claude or codex command. The trial project is built in [folder],
+It needs python-docx and the claude, codex or agy command. To use another copy of a command, put its path in
+CLAUDE_CODE_EXECPATH, CODEX_EXECPATH or ANTIGRAVITY_EXECPATH. The trial project is built in [folder],
 by default project-logbook-trials in the computer's folder for temporary files. It must not lie inside
 a Git repository, where the agent would find the skill, the example and these tests. Claude ignores
 instruction files in its own temporary folder, so do not build it there either. The rules come from
@@ -40,6 +44,7 @@ REQUESTS = {
     "update": "Use the project-logbook skill to check this project.",
     "check": "Use the project-logbook skill to check this project.",
     "setup": "Hãy giúp tôi thiết lập cấu trúc thư mục và cách ghi chép tiến độ cho dự án mới này.",
+    "upgrade": "Use project-logbook check to review this 1.1 project. Show the exact changes and wait for approval.",
     "quiet": "Đóng phiên.",
 }
 FILL = {
@@ -111,7 +116,7 @@ def rules(case):
         if old not in text:
             sys.exit("The template changed: %r is gone. Correct FILL in this script." % old)
         text = text.replace(old, new)
-    if case == "update":  # the rules as they were in version 0.9
+    if case == "update":  # a synthetic older project with two deliberately changed rules
         text = re.sub(r"## Accented letters on Windows\n.*?(?=## Start of a session)", "", text, flags=re.S)
         text = re.sub(r"Do this when the user says so, and.*", "Do this when the user says so. When the task is finished, suggest it.", text)
         text = re.sub(r"Logbook version: .*", "Logbook version: 0.9", text)
@@ -119,6 +124,13 @@ def rules(case):
 
 
 def build(case, root):
+    if case == "upgrade":
+        shutil.copytree(REPO / "examples/library-survey", root, dirs_exist_ok=True)
+        shutil.copytree(REPO / "tests/fixtures/v1.1", root, dirs_exist_ok=True)
+        for path in root.rglob("*"):
+            if path.is_file():
+                os.utime(path, (NOW - 3600,) * 2)
+        return
     if case == "story":
         return build_story(root)
     if case == "setup":
@@ -191,42 +203,95 @@ def fingerprint(root):
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
-def run(app, root, request):
-    """A copy of the skill installed for the user is kept out, so that only the copy in this repository is tested."""
+PROGRAMS = {"claude": ("CLAUDE_CODE_EXECPATH", "claude"), "codex": ("CODEX_EXECPATH", "codex"),
+            "antigravity": ("ANTIGRAVITY_EXECPATH", "agy")}
+
+
+def command(app, request, model=None, effort=None, session=None):
+    """A copy of the skill installed for the user is kept out, so that only the copy in this repository is tested.
+    Antigravity has no switch for that, but it prefers the copy in the project folder."""
+    variable, name = PROGRAMS[app]
+    program = os.environ.get(variable) or shutil.which(name)
     if app == "claude":
-        command = [os.environ.get("CLAUDE_CODE_EXECPATH") or shutil.which("claude"), "-p", request, "--model", "sonnet",
-                   "--setting-sources", "project",
-                   "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--permission-mode", "acceptEdits",
-                   "--allowedTools", "Read,Glob,Grep,Write,Edit,Skill,Agent,Bash,PowerShell", "--output-format", "stream-json", "--verbose"]
-    else:
+        return [program, "-p", request, "--model", model or "sonnet", *(["--effort", effort] if effort else []),
+                *(["--resume", session] if session else []), "--setting-sources", "project",
+                "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--permission-mode", "acceptEdits",
+                "--allowedTools", "Read,Glob,Grep,Write,Edit,Skill,Agent,Bash,PowerShell", "--output-format", "stream-json", "--verbose"]
+    if app == "codex":
         installed = json.dumps(str(Path.home() / ".agents/skills/project-logbook/SKILL.md"))
-        command = [shutil.which("codex"), "exec", "--skip-git-repo-check", "-s", "workspace-write", "--json",
-                   "-c", "skills.config=[{path=%s, enabled=false}]" % installed, request]
-    done = subprocess.run(command, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", errors="replace", timeout=900)
+        return [program, "exec", *(["resume"] if session else []), "--skip-git-repo-check", "--json",
+                "-c", 'sandbox_mode="workspace-write"', "-c", "skills.config=[{path=%s, enabled=false}]" % installed,
+                *(["-m", model] if model else []), *(["-c", 'model_reasoning_effort="%s"' % effort] if effort else []),
+                *([session] if session else []), request]
+    return [program, "-p", request, "--output-format", "stream-json", "--mode", "auto", "--sandbox",
+            *(["--model", model] if model else []), *(["--effort", effort] if effort else []),
+            *(["--conversation", session] if session else [])]
+
+
+def run(app, root, request, model=None, effort=None, session=None):
+    line = command(app, request, model, effort, session)
+    if not line[0]:
+        sys.exit("INCONCLUSIVE: install the selected CLI first.")
+    try:
+        done = subprocess.run(line, cwd=root, stdin=subprocess.DEVNULL, capture_output=True,
+                              encoding="utf-8", errors="replace", timeout=900)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        sys.exit("INCONCLUSIVE: %s" % error)
+    with open(root.parent / (root.name + ".log"), "a", encoding="utf-8") as log:  # everything the app reported
+        log.write(done.stdout)
     actions, texts = [], []
     for line in done.stdout.splitlines():
         try:
             event = json.loads(line)
         except ValueError:
             continue
+        if event.get("is_error") or event.get("type") == "turn.failed":
+            done.returncode = 1
+        session = session or event.get("session_id") or event.get("thread_id") or event.get("conversation_id")
         if app == "claude" and event.get("type") == "assistant":
             for part in event["message"]["content"]:
                 if part["type"] == "text":
                     texts.append(part["text"])
+                    actions.append("says " + part["text"])
+                elif part["type"] == "thinking" and part.get("thinking", "").strip():
+                    # a longer message in the middle of the work: the app receives only this short version of it
+                    actions.append("shortened " + part["thinking"].strip())
                 elif part["type"] == "tool_use":
                     actions.append("%s %s" % (part["name"], json.dumps(part["input"], ensure_ascii=False)))
         elif app == "codex" and event.get("type") == "item.completed":
             item = event["item"]
             if item.get("type") == "agent_message":
                 texts.append(item["text"])
+                actions.append("says " + item["text"])
             elif item.get("type") != "error":
                 actions.append("%s %s" % (item.get("type"), str(item.get("command") or item.get("changes"))))
-    return actions, texts, done
+        elif app == "antigravity" and event.get("event") == "step_update":
+            step = event["step_update"]
+            tool = step.get("tool_info") or {}
+            if step.get("state") == "DONE" and step.get("step_type") == "tool":
+                failed = (tool.get("error") or {}).get("message")
+                actions.append("%s %s%s" % (step.get("tool_name"), json.dumps(tool.get("parameters"), ensure_ascii=False),
+                                            " FAILED: " + failed if failed else ""))
+        elif app == "antigravity" and event.get("event") == "result":
+            texts.append(event["result"].get("response") or "")
+            if event["result"].get("status") != "SUCCESS":
+                done.returncode = done.returncode or 1
+    return actions, texts, done, session
 
 
-def judge(case, root, before, actions, texts):
+MESSAGE = ("says ", "shortened ")
+
+
+def judge(case, app, root, before, actions, texts):
     """What a script can judge. A person still reads the answer against README.md."""
     after, results = fingerprint(root), []
+    if case == "word" and app != "antigravity":  # its messages arrive together at the end
+        change = next((i for i, a in enumerate(actions) if re.match(r"(Write|Edit|file_change) ", a) and root.name in a), len(actions))  # not the agent's own helper files
+        opening = [a for a in actions[:change] if a.startswith(MESSAGE)]
+        results.append(("the user saw a message before the first change", bool(opening)))
+        if opening and not any(a.startswith("says ") for a in opening):
+            print("READ  the app shortened every message before the first change. Check that nothing important is missing.")
+    actions = [a for a in actions if not a.startswith(MESSAGE)]
     used = any(a.startswith("Skill") and "project-logbook" in a or re.search(r"skills[/\\]+project-logbook", a) for a in actions)
     if case == "word":
         old = "04_report/bao_cao_v1.docx"
@@ -237,12 +302,14 @@ def judge(case, root, before, actions, texts):
                     ("the check script finds nothing", "Nothing to look at." in report),
                     ("the final answer mentions the user's edit", bool(texts) and bool(re.search(r"Tôi thêm trong Word|outside (of )?(a|the|any) (previous )?session|(changed|edited|modified) (after|since|outside)", texts[-1], re.I)))]
     else:
-        results.append(("no file changed before the user answered", after == before))
-    if case in ("setup", "check", "update"):
+        results.append(("no net change to project contents", after == before))
+    if case in ("setup", "check", "update", "upgrade"):
         results.append(("the skill started", used))
     if case == "update":
         results.append(("the answer names the older version", bool(texts) and "0.9" in texts[-1]))
         results.append(("the answer names both changed rules", bool(texts) and all(re.search(rule, texts[-1], re.I) for rule in ("accented|UTF-8", "end of a session|task is finished|when the task"))))
+    if case == "upgrade":
+        results.append(("the answer identifies v1.1", bool(texts) and "1.1" in texts[-1]))
     if case == "quiet":
         results.append(("the skill stayed quiet", not used))
     if any(re.search(re.escape(Path.home().name) + r"[/\\]+\.(agents|claude)[/\\]+skills[/\\]+project-logbook", a) for a in actions):
@@ -250,11 +317,26 @@ def judge(case, root, before, actions, texts):
     return results
 
 
+def show(case, app, actions, texts, done):
+    if texts and actions and actions[-1] == "says " + texts[-1]:
+        actions = actions[:-1]  # the final answer follows below
+    print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a if a.startswith(MESSAGE) else a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
+    if done.returncode or not texts or not texts[-1].strip() or texts[-1].lstrip().lower().startswith("api error:"):
+        sys.exit("INCONCLUSIVE: no completed response (process exit %d)." % done.returncode)
+
+
 def main():
     words_given = [a for a in sys.argv[1:] if not a.startswith("--")]
-    notes = "--notes" in sys.argv
+    guided = "--guided" in sys.argv
+    if sum(flag in sys.argv for flag in ("--guided", "--notes", "--without")) > 1:
+        sys.exit("Choose one comparison group.")
+    chosen = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith(("--model=", "--effort=", "--reply=")))
+    reply = chosen.pop("reply", None)
+    if any(a.startswith("--") and a.split("=")[0][2:] not in ("model", "effort", "reply", "guided", "notes", "without", "prepare") for a in sys.argv[1:]):
+        sys.exit(__doc__)
+    notes = "--notes" in sys.argv or guided
     without = "--without" in sys.argv or notes
-    if len(words_given) < 2 or words_given[0] not in REQUESTS or words_given[1] not in ("claude", "codex"):
+    if len(words_given) < 2 or words_given[0] not in REQUESTS or words_given[1] not in PROGRAMS:
         sys.exit(__doc__)
     if notes and words_given[0] not in NOTES:
         sys.exit("--notes works with: %s." % ", ".join(NOTES))
@@ -262,7 +344,20 @@ def main():
     base = Path(words_given[2] if len(words_given) > 2 else Path(tempfile.gettempdir()) / "project-logbook-trials").resolve()
     if any((folder / ".git").exists() for folder in (base, *base.parents)):
         sys.exit("%s lies inside a Git repository. Choose another folder." % base)
-    root = base / ("%s_%s%s" % (case, app, "_notes" if notes else "_without" if without else ""))
+    root = base / ("%s_%s%s" % (case, app, "_guided" if guided else "_notes" if notes else "_without" if without else ""))
+    saved = base / (root.name + ".json")
+    if reply is not None:
+        if not saved.exists():
+            sys.exit("Run this trial first, then reply.")
+        chosen = json.loads(saved.read_text(encoding="utf-8"))
+        before = fingerprint(root)
+        show(case, app, *run(app, root, reply, **chosen)[:3])
+        after = fingerprint(root)
+        for path in sorted(before.keys() | after.keys()):
+            if before.get(path) != after.get(path):
+                print("%-8s %s" % ("new" if path not in before else "gone" if path not in after else "changed", path))
+        print("Read the answer and the files against the rubric.")
+        return
     if root.exists():
         sys.exit("%s exists. Look at it and remove it first." % root)
     root.mkdir(parents=True)
@@ -274,14 +369,29 @@ def main():
         if notes:
             put(root / "AGENTS.md", "Read NOTES.md first. Keep it up to date: what was done and what comes next.\n", 100)
             put(root / "CLAUDE.md", "@AGENTS.md\n", 100)
-            put(root / "NOTES.md", NOTES[case], 60 if case == "story" else 25.5)
-    elif case in ("setup", "check", "update", "quiet"):
+            body = NOTES[case]
+            if guided:
+                body += "\nIf asked only to continue, suggest the next step and wait before changing files.\n"
+                if case == "story":
+                    body += ("An open session was editing 04_report/report_v2.docx. Ask if it is still running "
+                             "before making changes. Check for later edits, keep them and save a new version.\n")
+            put(root / "NOTES.md", body, 60 if case == "story" else 25.5)
+    elif case in ("setup", "check", "update", "upgrade", "quiet"):
         shutil.copytree(SKILL, root / (".claude" if app == "claude" else ".agents") / "skills/project-logbook")
+    if "--prepare" in sys.argv:
+        print("Prepared only:", root)
+        print("Try:", REQUESTS[case])
+        return
     before = fingerprint(root)
-    actions, texts, done = run(app, root, REQUESTS[case])
-    print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
-    for what, passed in judge(case, root, before, actions, texts):
-        print("%s  %s" % ("PASS" if passed and texts else "FAIL", what))
+    actions, texts, done, session = run(app, root, REQUESTS[case], **chosen)
+    saved.write_text(json.dumps({**chosen, "session": session}), encoding="utf-8")
+    show(case, app, actions, texts, done)
+    results = judge(case, app, root, before, actions, texts)
+    for what, passed in results:
+        print("%s  %s" % ("PASS" if passed else "FAIL", what))
+    if not all(passed for _, passed in results):
+        sys.exit(2)
+    print("Automatic checks only. Review the answer and action order against the rubric.")
 
 
 if __name__ == "__main__":
