@@ -2,7 +2,7 @@
 
 The newest version comes first. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`.
 
-## 1.2 (unreleased)
+## 1.2 (2026-12-27)
 
 - **Check script:** report possible edits within a minute, compare against the latest named session by date, validate records and warn about incomplete scans. A folder that `AGENTS.md` lists may be missing until its first file arrives. Use `--all` for all affected paths.
 - **Accented letters on Windows:** avoid risky conversions and follow project approval rules for cleanup.

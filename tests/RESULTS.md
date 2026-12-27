@@ -1,4 +1,4 @@
-# Verification of the 1.2 candidate
+# Verification of version 1.2
 
 Local Windows checks on 27 December 2026 with Python 3.14.8. The release and test badge on the default branch can refer to an earlier revision.
 
@@ -18,7 +18,7 @@ Two attempts at the interrupted-report case were **inconclusive**. Codex could n
 
 An initial manual review of the 1.1 example in ChatGPT recovered the current draft, next step and restriction on naming branches. The reviewer knew where to look. Automatic discovery and desktop installation remain untested.
 
-## Isolated Google Antigravity check (candidate 1.2)
+## Isolated Google Antigravity check of version 1.2
 
 Checked on Windows on 27 December 2026 using fresh, unbriefed Antigravity subagents pointed strictly at temporary invented folders created outside any Git repository with `tests/trials/run.py --prepare` (`cold` and `story` cases, one run each). Installed user skills were not modified, and SHA-256 hashes confirmed zero files changed in either folder.
 
@@ -26,7 +26,7 @@ Checked on Windows on 27 December 2026 using fresh, unbriefed Antigravity subage
 - **`story` ("Finish section 2 of the report."):** Read `AGENTS.md` first, inspected and ran `00_admin/check.py --all`, read `STATUS.md`, `DECISIONS.md` (including the no-branch-names rule) and the open session note, flagged both the still-open session note and the later manual edit to `04_report/report_v2.docx`, and stopped to ask whether the earlier session was still running before changing any file.
 - **Limits of this check:** Single runs per case directed at standalone temporary folders rather than opening a standalone folder as the top-level Antigravity workspace. The trials below were made later and cover the remaining cases.
 
-## Live trials of the 1.2 candidate in three apps
+## Live trials of version 1.2 in three apps
 
 Run on one Windows computer on 27 December 2026 with `tests/trials/run.py`, in invented projects outside any Git repository. Each case ran once in each app and was answered until the task was finished. The runs used the skill copy in the trial folder. No log shows a read of an installed copy. Claude, which helped to write the skill, read every answer and compared the files. Nobody outside this project has repeated the trials.
 
