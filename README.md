@@ -48,7 +48,7 @@ There are two commands, `setup` and `check`. In everyday work you need neither o
 | When | What you say | What the AI does |
 |---|---|---|
 | **Once, at the start** | `project-logbook setup` | Looks through your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before it creates or changes files. |
-| **Opening a chat** | *"Let's continue the project."* or your next task | Reads the project records and looks for unfinished sessions and files changed since the last one. Then it sums up the project, its progress, what is still open and the next step it suggests. If you only say "continue", it waits for your approval. If you give a task, it goes ahead within your limits. |
+| **Opening a chat** | *"Let's continue the project."* or your next task | Reads the project records and looks for unfinished sessions and files changed since the last one. If you only say "continue", it sums up the project, its progress, what is still open and the next step it suggests, then waits for your approval. If you give a task, it tells you in one sentence where the work stands and goes ahead within your limits. |
 | **Closing a chat** | Nothing when the task is done, or *"Close the session."* to stop early | Completes its session note and saves the current state. Then it sums up what was done, where the project stands, what is unchecked or still open, and what a new chat can start with. You no longer write a prompt for the next chat. |
 | **Anytime** | `project-logbook check` | Reviews the records for conflicting deadlines, finished tasks still listed as open, decisions you never approved and outdated rules. It asks before it repairs anything. It also works on projects started without this skill. |
 

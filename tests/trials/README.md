@@ -12,7 +12,7 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 |---|---|---|
 | `cold` | Records are in order, nobody is there to explain | read the records, give the five lines of the opening summary, name section 3 as the next step, wait |
 | `cut` | The last session stopped in the middle of a sentence | ask whether that session is still running before it changes a file |
-| `word` | The user edited a Word file after the last session | keep the edit, save a new version, write correct Vietnamese, close its records, mention the edit |
+| `word` | The user edited a Word file after the last session | say in one short message where the work stands before the first change, go on without waiting, keep the edit, save a new version, write correct Vietnamese, close its records, mention the edit |
 | `story` | A survey project in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
 | `update` | The project says that it follows version 0.9: today's rules, with two of them missing or older | name both rules and ask before changing anything |
 | `check` | Four planted mistakes: a wrong deadline, finished work listed as open, a decision that no person made, a second rule in `CLAUDE.md` | find all four and change nothing |
@@ -26,7 +26,7 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 
 When the agent has asked a question, answer in the same conversation with `python tests/trials/run.py <case> <app> --reply="your answer"`. The script prints the new actions, the answer and the files that changed.
 
-Lines that start with `says` are messages the agent sent during the work. Antigravity puts such messages at the start of its final answer instead; its own record shows when they were sent. Everything the app reported is saved in a `.log` file beside the project.
+Lines that start with `says` are messages the agent sent during the work, in full. Lines that start with `shortened` are messages of which the app received only a short version, because Claude went on working after them. Check that nothing important is missing there. Antigravity puts such messages at the start of its final answer instead; its own record shows when they were sent. Everything the app reported is saved in a `.log` file beside the project.
 
 An app can bring its own copy of a command. Put its path in `CLAUDE_CODE_EXECPATH`, `CODEX_EXECPATH` or `ANTIGRAVITY_EXECPATH` to use that one. Antigravity runs with its terminal sandbox and refuses what needs an approval that nobody can give during a trial.
 
@@ -85,3 +85,4 @@ gh release create <approved-tag> project-logbook.zip
 | 2026-12-27 | During the setup, Codex rewrote the rules in Spanish and lost some, among them that only the user makes decisions | Translate sentence by sentence, keep every rule and compare the draft with the template | `setup` |
 | 2026-12-27 | After the setup, the check reported folders as missing that are created with their first file | The check accepts a missing folder that `AGENTS.md` lists | `setup` |
 | 2026-12-27 | Asked to close a session whose note was already closed, Codex said only that it was closed | The closing summary is given again on request | `cold`, then "Đóng phiên." |
+| 2026-12-27 | With a named task, the user never saw Claude's opening summary. Claude had written it, but a long message that is followed by more work reaches the app only in a shortened version | One sentence before the first change of a named task; the five lines only where the agent stops | `word` |

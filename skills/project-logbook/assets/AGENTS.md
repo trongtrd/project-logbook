@@ -51,9 +51,10 @@ Follow this order before you open any other file.
 2. Read `00_admin/STATUS.md`: where the work stands.
 3. Read `00_admin/DECISIONS.md`: decisions in force.
 4. Read the session note named after `Latest session note:` in `STATUS.md`. Also read any note that the check reports as open or newer.
-5. Now send the user this summary as a message of its own, before you open or change any other file. Do this also when the user has named a task: in the final answer it comes too late. Use the conversation language, one or two short sentences per line, and "none" where nothing applies: **Project** (goal and main limits), **Where it stands** (progress and current files), **Check** (what it found), **Open** (remaining steps, questions for the user, work that waits for others), **Suggested next step**.
-   - "Continue" or "go on" names no task: stop here and wait until the user approves a step.
-   - A named task is the approval to start it: proceed after the summary, unless an open or unclear note, a conflict or an incomplete check leaves its files in doubt. Resolve that uncertainty first. Project limits and required approvals always apply.
+5. Tell the user where things stand, in the conversation language.
+   - "Continue" or "go on" names no task. Before you open any other file, give this summary, with one or two short sentences per line and "none" where nothing applies: **Project** (goal and main limits), **Where it stands** (progress and current files), **Check** (what it found), **Open** (remaining steps, questions for the user, work that waits for others), **Suggested next step**. End your turn there and wait until the user approves a step.
+   - A named task is the approval to start it. Before the first change, send one sentence of at most 40 words: where the work stands, what the check found and what you do now. Then carry on without waiting. Do not send more at this point, because some apps shorten a longer message that is followed by more work. The summary at the end of the session gives the rest.
+   - If an open or unclear note, a conflict or an incomplete check leaves the files of a named task in doubt, resolve that first. If you need the user for it, give the full summary with your question, end your turn and wait. Project limits and required approvals always apply.
 6. Read the files that `STATUS.md` lists for the chosen task, and no others until the task needs them.
 
 A question that changes no file needs only the reading that answers it, without a summary or a session note.

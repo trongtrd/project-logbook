@@ -48,7 +48,7 @@ Project Logbook có hai lệnh là `setup` và `check`. Hằng ngày bạn khôn
 | Khi nào | Bạn nhắn gì | AI làm gì |
 |---|---|---|
 | **Một lần lúc bắt đầu** | `project-logbook setup` | Xem qua thư mục, hỏi tối đa hai lượt ngắn rồi đề xuất cách chia thư mục và bộ quy tắc. AI chờ bạn đồng ý rồi mới tạo hoặc sửa tệp. |
-| **Mở phiên mới** | *"Hãy tiếp tục dự án."* hoặc giao luôn việc cần làm | Đọc hồ sơ dự án, tìm phiên còn dang dở và tệp đã thay đổi từ phiên trước. Sau đó AI tóm tắt dự án, tiến độ, những việc còn mở và đề xuất bước tiếp theo. Nếu bạn chỉ nhắn "tiếp tục", AI chờ bạn duyệt. Nếu bạn giao việc cụ thể, AI bắt tay vào làm trong giới hạn bạn đã đặt. |
+| **Mở phiên mới** | *"Hãy tiếp tục dự án."* hoặc giao luôn việc cần làm | Đọc hồ sơ dự án, tìm phiên còn dang dở và tệp đã thay đổi từ phiên trước. Nếu bạn chỉ nhắn "tiếp tục", AI tóm tắt dự án, tiến độ, những việc còn mở, đề xuất bước tiếp theo rồi chờ bạn duyệt. Nếu bạn giao việc cụ thể, AI báo ngắn gọn trong một câu công việc đang đến đâu rồi bắt tay vào làm trong giới hạn bạn đã đặt. |
 | **Đóng phiên** | Không cần nhắn gì khi đã xong việc, hoặc *"Hãy đóng phiên."* nếu muốn dừng sớm | Hoàn tất nhật ký phiên và lưu lại hiện trạng. Sau đó AI tóm tắt việc đã làm, tiến độ chung của dự án, những gì chưa kiểm tra hoặc còn mở và việc phiên sau có thể bắt đầu. Bạn không phải soạn prompt cho phiên sau nữa. |
 | **Bất cứ lúc nào** | `project-logbook check` | Soát hồ sơ để tìm thời hạn mâu thuẫn nhau, việc đã xong mà vẫn ghi là chưa, quyết định bạn chưa từng duyệt và quy tắc đã cũ. AI hỏi bạn trước khi sửa. Lệnh này dùng được cả với dự án không khởi tạo bằng skill này. |
 

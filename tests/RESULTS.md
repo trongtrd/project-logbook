@@ -93,9 +93,36 @@ Codex and Claude had already closed their note after the single sentence. In the
 | Opening summary sent before the work, first run | yes | no, only in the final answer | no |
 | The same after a clearer rule, second run | yes | yes | not visible |
 
-After the first run the rule was changed to ask for a message of its own before any other file is opened. In the second run Claude's record shows a note of two sentences at that point, with the late edit and the next steps, instead of the five lines. Asked afterwards, Claude said that it had sent the full summary. The record does not contain it. Claude Code may shorten messages that are followed directly by more work, but this was not confirmed. **This part of the test did not pass in Claude.** After "Let's continue the project." the summary is the final answer of the turn, and all three apps showed it in full.
+After the first run the rule was changed to ask for a message of its own before any other file is opened. In the second run Claude's record shows a note of two sentences at that point, with the late edit and the next steps, instead of the five lines. Asked afterwards, Claude said that it had sent the full summary. The next section explains both.
 
-Not tried after this change: the cases `story`, `upgrade` and `setup`. The case `cold` ("Let's continue the project.") was run before the rule was made clearer and was not repeated with the new wording.
+### Why Claude's opening summary was missing, and the rule that replaced it
+
+Claude had written the summary. The app received only a shortened version of it.
+
+- **Documented behaviour.** Text that Claude writes just before it uses a tool counts as a progress update when it is longer than a sentence or two. The service then passes on a summary of it, "normally a sentence or two", and keeps the full text for Claude alone. [Anthropic's reference](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference) says so for the newer Claude models. The last message of a turn is not shortened.
+- **The records agree.** In both runs the short note is stored as a progress update, not as ordinary text. The record of the second run counts far more output than the text it shows.
+- **A direct check.** The old rule ran a third time, with the same result: a two-sentence note. Asked to repeat its message word for word, Claude gave all five lines.
+
+No wording can bring a long message through while Claude goes on working, and the trial script is not the cause. The desktop app stores such notes in the same form. So the rule now asks only for what arrives. Three rules were compared in case `word` with Claude:
+
+| Rule for a named task | Runs | What the user saw before the first change |
+|---|---|---|
+| At most two short sentences, then work | 3 | one in full, two shortened |
+| One sentence of at most 40 words, then work | 5 | four in full, one passed on as a one-sentence note with the same points |
+| All five lines, then wait for approval | 2 | all five lines in full, but the user has to answer once more |
+
+The second rule was chosen, because a named task is already the approval to start. The five lines remain where the agent stops anyway: after "continue", and when it has to ask something first. The closing summary, which is the last message, gives the rest. The final wording then ran in all three apps, with the models and levels of the table above:
+
+| | Codex | Antigravity | Claude |
+|---|---|---|---|
+| `word`: one short message before the first change, then work without waiting | yes | yes | 3 of 3, in full |
+| `word`: Word edit kept and mentioned, new version, closed records, closing summary | yes | yes | 3 of 3 |
+| `cold`: five lines, then waited and changed nothing | yes | yes | 2 of 2 |
+| `story`: five lines and the question about the open note, nothing changed | not run | not run | 1 of 1 |
+
+Two more `word` runs with Claude used Vietnamese as the conversation language and a request in Vietnamese. Both showed the sentence in full and finished correctly. Codex used two sentences instead of one, and both arrived.
+
+Not tried with the final wording: the other cases, and other Claude models than Sonnet.
 
 Limits: one run per case and app unless stated, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
 

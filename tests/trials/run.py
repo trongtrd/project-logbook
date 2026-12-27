@@ -253,6 +253,9 @@ def run(app, root, request, model=None, effort=None, session=None):
                 if part["type"] == "text":
                     texts.append(part["text"])
                     actions.append("says " + part["text"])
+                elif part["type"] == "thinking" and part.get("thinking", "").strip():
+                    # a longer message in the middle of the work: the app receives only this short version of it
+                    actions.append("shortened " + part["thinking"].strip())
                 elif part["type"] == "tool_use":
                     actions.append("%s %s" % (part["name"], json.dumps(part["input"], ensure_ascii=False)))
         elif app == "codex" and event.get("type") == "item.completed":
@@ -276,10 +279,19 @@ def run(app, root, request, model=None, effort=None, session=None):
     return actions, texts, done, session
 
 
-def judge(case, root, before, actions, texts):
+MESSAGE = ("says ", "shortened ")
+
+
+def judge(case, app, root, before, actions, texts):
     """What a script can judge. A person still reads the answer against README.md."""
     after, results = fingerprint(root), []
-    actions = [a for a in actions if not a.startswith("says ")]
+    if case == "word" and app != "antigravity":  # its messages arrive together at the end
+        change = next((i for i, a in enumerate(actions) if re.match(r"(Write|Edit|file_change) ", a) and root.name in a), len(actions))  # not the agent's own helper files
+        opening = [a for a in actions[:change] if a.startswith(MESSAGE)]
+        results.append(("the user saw a message before the first change", bool(opening)))
+        if opening and not any(a.startswith("says ") for a in opening):
+            print("READ  the app shortened every message before the first change. Check that nothing important is missing.")
+    actions = [a for a in actions if not a.startswith(MESSAGE)]
     used = any(a.startswith("Skill") and "project-logbook" in a or re.search(r"skills[/\\]+project-logbook", a) for a in actions)
     if case == "word":
         old = "04_report/bao_cao_v1.docx"
@@ -308,7 +320,7 @@ def judge(case, root, before, actions, texts):
 def show(case, app, actions, texts, done):
     if texts and actions and actions[-1] == "says " + texts[-1]:
         actions = actions[:-1]  # the final answer follows below
-    print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a if a.startswith("says ") else a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
+    print("== %s with %s ==\n%s\n\n%s\n" % (case, app, "\n".join(a if a.startswith(MESSAGE) else a[:240] for a in actions), texts[-1] if texts else "No answer. " + done.stderr[-800:]))
     if done.returncode or not texts or not texts[-1].strip() or texts[-1].lstrip().lower().startswith("api error:"):
         sys.exit("INCONCLUSIVE: no completed response (process exit %d)." % done.returncode)
 
@@ -374,7 +386,7 @@ def main():
     actions, texts, done, session = run(app, root, REQUESTS[case], **chosen)
     saved.write_text(json.dumps({**chosen, "session": session}), encoding="utf-8")
     show(case, app, actions, texts, done)
-    results = judge(case, root, before, actions, texts)
+    results = judge(case, app, root, before, actions, texts)
     for what, passed in results:
         print("%s  %s" % ("PASS" if passed else "FAIL", what))
     if not all(passed for _, passed in results):
