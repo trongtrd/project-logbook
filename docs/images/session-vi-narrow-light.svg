@@ -1,41 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 597" width="340" height="597" role="img" aria-labelledby="session-title session-desc">
-<title id="session-title">Một phiên làm việc diễn ra thế nào</title><desc id="session-desc">Mở phiên bằng cách chạy kiểm tra và đọc ba file ghi chép ngắn, làm việc với một ghi chép phiên được cập nhật mỗi khi xong một phần việc, và đóng phiên bằng cách viết lại hiện trạng. Phiên sau bắt đầu từ các file đó.</desc><defs>
-<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#7a8494"/></marker>
-<marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#bf4520"/></marker>
-</defs>
-<rect width="100%" height="100%" fill="#ffffff"/>
-<rect x="0.75" y="1" width="338.5" height="162" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="14" y="29" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16.5" font-weight="650" fill="#bf4520" text-anchor="start">1  Mở phiên</text>
-<circle cx="16" cy="50.24" r="2" fill="#57606a"/>
-<text x="27" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Chạy check.py: có phiên nào bị ngắt,</text>
-<text x="27" y="74" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">có file nào đã thay đổi?</text>
-<circle cx="16" cy="93.24" r="2" fill="#57606a"/>
-<text x="27" y="98" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Đọc STATUS.md, DECISIONS.md và ghi</text>
-<text x="27" y="117" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">chép phiên gần nhất.</text>
-<circle cx="16" cy="136.24" r="2" fill="#57606a"/>
-<text x="27" y="141" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Báo công việc đã đến đâu.</text>
-<path d="M170,163 V186" fill="none" stroke="#7a8494" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="0.75" y="189" width="338.5" height="162" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="14" y="217" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16.5" font-weight="650" fill="#1f2937" text-anchor="start">2  Làm việc</text>
-<circle cx="16" cy="238.24" r="2" fill="#57606a"/>
-<text x="27" y="243" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Tạo ghi chép phiên trước khi sửa file</text>
-<text x="27" y="262" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">đầu tiên.</text>
-<circle cx="16" cy="281.24" r="2" fill="#57606a"/>
-<text x="27" y="286" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Cập nhật ghi chép và STATUS.md mỗi khi</text>
-<text x="27" y="305" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">xong một phần việc.</text>
-<circle cx="16" cy="324.24" r="2" fill="#57606a"/>
-<text x="27" y="329" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Lưu bản mới thành file mới.</text>
-<path d="M170,351 V374" fill="none" stroke="#7a8494" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="0.75" y="377" width="338.5" height="162" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="14" y="405" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16.5" font-weight="650" fill="#1f2937" text-anchor="start">3  Đóng phiên</text>
-<circle cx="16" cy="426.24" r="2" fill="#57606a"/>
-<text x="27" y="431" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Ghi việc đã làm, việc chưa kiểm tra và</text>
-<text x="27" y="450" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">bước tiếp theo.</text>
-<circle cx="16" cy="469.24" r="2" fill="#57606a"/>
-<text x="27" y="474" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Viết lại STATUS.md cho đúng hiện</text>
-<text x="27" y="493" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">trạng.</text>
-<circle cx="16" cy="512.24" r="2" fill="#57606a"/>
-<text x="27" y="517" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Chuyển ghi chép sang closed.</text>
-<text x="170" y="565" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#bf4520" text-anchor="middle">Phiên sau bắt đầu lại từ bước 1, ở ứng</text>
-<text x="170" y="584" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#bf4520" text-anchor="middle">dụng nào cũng được, chỉ cần các file này</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="512" viewBox="0 0 340 512" role="img" aria-labelledby="title desc">
+<title id="title">Một phiên làm việc</title><desc id="desc">Mở phiên Kiểm tra các thay đổi và phiên còn mở. Đọc kế hoạch hiện tại. STATUS.md Làm việc Mở nhật ký trước khi sửa tệp. Cập nhật sau mỗi phần việc. sessions/ Đóng phiên Ghi những gì chưa kiểm tra. Cập nhật bước tiếp theo rồi kiểm tra lại. Status: closed</desc>
+<rect x="0" y="0" width="340" height="512" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="2" y="2" width="336" height="164" rx="10" fill="#ffffff" stroke="#b9c3cd"/>
+<text x="18" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#a73a19">01</text>
+<text x="56" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2937">Mở phiên</text>
+<text x="18" y="56" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">Kiểm tra các thay đổi</text>
+<text x="18" y="78" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">và phiên còn mở.</text>
+<text x="18" y="100" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">Đọc kế hoạch hiện tại.</text>
+<text x="18" y="151" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#a73a19">STATUS.md</text>
+<rect x="2" y="174" width="336" height="164" rx="10" fill="#ffffff" stroke="#b9c3cd"/>
+<text x="18" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#a73a19">02</text>
+<text x="56" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2937">Làm việc</text>
+<text x="18" y="228" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">Mở nhật ký trước khi</text>
+<text x="18" y="250" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">sửa tệp. Cập nhật sau</text>
+<text x="18" y="272" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">mỗi phần việc.</text>
+<text x="18" y="323" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#a73a19">sessions/</text>
+<rect x="2" y="346" width="336" height="164" rx="10" fill="#fff3eb" stroke="#a73a19"/>
+<text x="18" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#a73a19">03</text>
+<text x="56" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2937">Đóng phiên</text>
+<text x="18" y="400" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">Ghi những gì chưa</text>
+<text x="18" y="422" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">kiểm tra. Cập nhật</text>
+<text x="18" y="444" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">bước tiếp theo rồi</text>
+<text x="18" y="466" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">kiểm tra lại.</text>
+<text x="18" y="495" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#a73a19">Status: closed</text>
 </svg>

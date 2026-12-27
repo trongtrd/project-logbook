@@ -1,79 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 1124" width="340" height="1124" role="img" aria-labelledby="story-title story-desc">
-<title id="story-title">One project, one week, two AI apps</title><desc id="story-desc">On Monday Claude sets up the project folder. On Wednesday a session is cut off and its note stays open. On Thursday you edit the report in Word. On Friday Codex finds both in the folder, asks, keeps your edit and saves the finished section as a new version.</desc><defs>
-<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#7a8494"/></marker>
-<marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#bf4520"/></marker>
-</defs>
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="0" y="22" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="650" fill="#1f2937" text-anchor="start">One project, one week, two AI apps</text>
-<text x="0" y="45" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">Every chat ends. The project folder carries</text>
-<text x="0" y="63" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">the work to the next one.</text>
-<path d="M0,88 H340" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="0" y="114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#1f2937" text-anchor="start">Set up</text>
-<text x="340" y="114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#57606a" text-anchor="end">MON · Claude</text>
-<rect x="0.75" y="128" width="338.5" height="51" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="12" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#57606a" text-anchor="start">You</text>
-<text x="94" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">“project-logbook setup” Answer</text>
-<text x="94" y="168" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">the questions, then say yes.</text>
-<rect x="0.75" y="185" width="338.5" height="70" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="12" y="206" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#57606a" text-anchor="start">AI agent</text>
-<text x="94" y="206" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Asks about the project, proposes</text>
-<text x="94" y="225" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">folders and rules, and writes</text>
-<text x="94" y="244" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">them only after your yes.</text>
-<rect x="0.75" y="261" width="338.5" height="102" rx="6" fill="#fdf4ef" stroke="#bf4520"/>
-<text x="12" y="283" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">Project</text>
-<text x="12" y="301" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">folder</text>
-<text x="94" y="283" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">AGENTS.md</text>
-<text x="94" y="302" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">goal, folders, rules</text>
-<text x="94" y="332" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">STATUS.md</text>
-<text x="94" y="351" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">next step: section 2</text>
-<path d="M0,379 H340" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="0" y="405" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#1f2937" text-anchor="start">Session cut off</text>
-<text x="340" y="405" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#57606a" text-anchor="end">WED · Claude</text>
-<rect x="0.75" y="419" width="338.5" height="32" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="12" y="440" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#57606a" text-anchor="start">You</text>
-<text x="94" y="440" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">“Write section 2 of the report.”</text>
-<rect x="0.75" y="457" width="338.5" height="70" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="12" y="478" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#57606a" text-anchor="start">AI agent</text>
-<text x="94" y="478" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Opens a session note and starts</text>
-<text x="94" y="497" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">section 2. The app closes in the</text>
-<text x="94" y="516" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">middle of a sentence.</text>
-<rect x="0.75" y="533" width="338.5" height="102" rx="6" fill="#fdf4ef" stroke="#bf4520"/>
-<text x="12" y="555" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">Project</text>
-<text x="12" y="573" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">folder</text>
-<text x="94" y="555" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">session note</text>
-<text x="94" y="574" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">Status: open</text>
-<text x="94" y="604" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">report_v2.docx</text>
-<text x="94" y="623" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">half a section</text>
-<path d="M0,651 H340" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="0" y="677" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#1f2937" text-anchor="start">Work outside a chat</text>
-<text x="340" y="677" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#57606a" text-anchor="end">THU · Word</text>
-<rect x="0.75" y="691" width="338.5" height="51" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="12" y="712" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#57606a" text-anchor="start">You</text>
-<text x="94" y="712" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Correct section 1 in Word and</text>
-<text x="94" y="731" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">save. No AI app is open.</text>
-<rect x="0.75" y="748" width="338.5" height="53" rx="6" fill="#fdf4ef" stroke="#bf4520"/>
-<text x="12" y="770" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">Project</text>
-<text x="12" y="788" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">folder</text>
-<text x="94" y="770" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">report_v2.docx</text>
-<text x="94" y="789" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">newer than the last session note</text>
-<path d="M0,817 H340" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="0" y="843" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#1f2937" text-anchor="start">Pick up the work</text>
-<text x="340" y="843" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#57606a" text-anchor="end">FRI · Codex</text>
-<rect x="0.75" y="857" width="338.5" height="32" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="12" y="878" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#57606a" text-anchor="start">You</text>
-<text x="94" y="878" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">“Finish section 2 of the report.”</text>
-<rect x="0.75" y="895" width="338.5" height="89" rx="6" fill="#ffffff" stroke="#afb8c1"/>
-<text x="12" y="916" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#57606a" text-anchor="start">AI agent</text>
-<text x="94" y="916" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Runs the check, finds the open</text>
-<text x="94" y="935" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">note and your edit. Asks if that</text>
-<text x="94" y="954" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">session still runs, keeps the</text>
-<text x="94" y="973" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">edit and finishes section 2.</text>
-<rect x="0.75" y="990" width="338.5" height="102" rx="6" fill="#fdf4ef" stroke="#bf4520"/>
-<text x="12" y="1012" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">Project</text>
-<text x="12" y="1030" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#bf4520" text-anchor="start">folder</text>
-<text x="94" y="1012" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">report_v3.docx</text>
-<text x="94" y="1031" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">section 2 finished, your edit kept</text>
-<text x="94" y="1061" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#1f2937" text-anchor="start">STATUS.md</text>
-<text x="94" y="1080" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">next step: section 3</text>
-<text x="0" y="1114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">Invented example: a survey of library visitors.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="512" viewBox="0 0 340 512" role="img" aria-labelledby="title desc">
+<title id="title">One report, three moments</title><desc id="desc">Chat interrupted Section 2 stops halfway. The session note stays open. Status: open You edit in Word You correct section 1 and save the unfinished report. report_v2.docx A new chat checks It asks if the first chat is still working. Once you confirm it stopped, it keeps your edit in v3. report_v3.docx</desc>
+<rect x="0" y="0" width="340" height="512" rx="0" fill="#ffffff" stroke="none"/>
+<rect x="2" y="2" width="336" height="164" rx="10" fill="#ffffff" stroke="#b9c3cd"/>
+<text x="18" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#a73a19">01</text>
+<text x="56" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2937">Chat interrupted</text>
+<text x="18" y="56" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">Section 2 stops halfway.</text>
+<text x="18" y="78" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">The session note stays</text>
+<text x="18" y="100" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">open.</text>
+<text x="18" y="151" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#a73a19">Status: open</text>
+<rect x="2" y="174" width="336" height="164" rx="10" fill="#ffffff" stroke="#b9c3cd"/>
+<text x="18" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#a73a19">02</text>
+<text x="56" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2937">You edit in Word</text>
+<text x="18" y="228" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">You correct section 1</text>
+<text x="18" y="250" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">and save the unfinished</text>
+<text x="18" y="272" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">report.</text>
+<text x="18" y="323" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#a73a19">report_v2.docx</text>
+<rect x="2" y="346" width="336" height="164" rx="10" fill="#fff3eb" stroke="#a73a19"/>
+<text x="18" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#a73a19">03</text>
+<text x="56" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#1f2937">A new chat checks</text>
+<text x="18" y="400" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">It asks if the first chat</text>
+<text x="18" y="422" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">is still working. Once you</text>
+<text x="18" y="444" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">confirm it stopped, it</text>
+<text x="18" y="466" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#465565">keeps your edit in v3.</text>
+<text x="18" y="495" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#a73a19">report_v3.docx</text>
 </svg>

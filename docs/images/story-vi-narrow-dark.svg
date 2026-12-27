@@ -1,79 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 1124" width="340" height="1124" role="img" aria-labelledby="story-title story-desc">
-<title id="story-title">Một dự án, một tuần, hai ứng dụng AI</title><desc id="story-desc">Thứ Hai, Claude thiết lập thư mục dự án. Thứ Tư, một phiên bị ngắt giữa chừng và ghi chép phiên vẫn chưa đóng. Thứ Năm, bạn sửa báo cáo trong Word. Thứ Sáu, Codex nhận ra cả hai việc từ thư mục, hỏi lại, giữ phần bạn sửa và lưu mục 2 đã xong thành bản mới.</desc><defs>
-<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#8b949e"/></marker>
-<marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#f0885e"/></marker>
-</defs>
-<rect width="100%" height="100%" fill="#0d1117"/>
-<text x="0" y="22" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="650" fill="#e6edf3" text-anchor="start">Một dự án, một tuần, hai ứng dụng AI</text>
-<text x="0" y="45" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">Cuộc trò chuyện nào rồi cũng kết thúc. Nhờ</text>
-<text x="0" y="63" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">thư mục dự án, phiên sau vẫn làm tiếp được.</text>
-<path d="M0,88 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Thiết lập</text>
-<text x="340" y="114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">THỨ HAI · Claude</text>
-<rect x="0.75" y="128" width="338.5" height="51" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">Bạn</text>
-<text x="94" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">“project-logbook setup” Trả lời</text>
-<text x="94" y="168" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">câu hỏi, rồi nói đồng ý.</text>
-<rect x="0.75" y="185" width="338.5" height="70" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="206" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">AI agent</text>
-<text x="94" y="206" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Hỏi về dự án, đề xuất thư mục và</text>
-<text x="94" y="225" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">quy tắc, chỉ ghi file sau khi bạn</text>
-<text x="94" y="244" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">đồng ý.</text>
-<rect x="0.75" y="261" width="338.5" height="102" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="283" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Thư mục</text>
-<text x="12" y="301" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">dự án</text>
-<text x="94" y="283" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">AGENTS.md</text>
-<text x="94" y="302" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">mục tiêu, thư mục, quy tắc</text>
-<text x="94" y="332" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">STATUS.md</text>
-<text x="94" y="351" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">bước tiếp theo: mục 2</text>
-<path d="M0,379 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="405" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Phiên bị ngắt</text>
-<text x="340" y="405" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">THỨ TƯ · Claude</text>
-<rect x="0.75" y="419" width="338.5" height="32" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="440" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">Bạn</text>
-<text x="94" y="440" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">“Viết mục 2 của báo cáo.”</text>
-<rect x="0.75" y="457" width="338.5" height="70" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="478" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">AI agent</text>
-<text x="94" y="478" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Tạo ghi chép phiên và bắt đầu</text>
-<text x="94" y="497" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">viết mục 2. Ứng dụng tắt khi đang</text>
-<text x="94" y="516" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">viết dở một câu.</text>
-<rect x="0.75" y="533" width="338.5" height="102" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="555" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Thư mục</text>
-<text x="12" y="573" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">dự án</text>
-<text x="94" y="555" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">ghi chép phiên</text>
-<text x="94" y="574" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">Status: open</text>
-<text x="94" y="604" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">report_v2.docx</text>
-<text x="94" y="623" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">mới viết được nửa mục</text>
-<path d="M0,651 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="677" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Làm ngoài phiên</text>
-<text x="340" y="677" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">THỨ NĂM · Word</text>
-<rect x="0.75" y="691" width="338.5" height="51" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="712" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">Bạn</text>
-<text x="94" y="712" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Sửa mục 1 trong Word rồi lưu.</text>
-<text x="94" y="731" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Không mở ứng dụng AI nào.</text>
-<rect x="0.75" y="748" width="338.5" height="53" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="770" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Thư mục</text>
-<text x="12" y="788" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">dự án</text>
-<text x="94" y="770" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">report_v2.docx</text>
-<text x="94" y="789" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">mới hơn ghi chép phiên gần nhất</text>
-<path d="M0,817 H340" fill="none" stroke="#3d444d" stroke-width="1.5"/>
-<text x="0" y="843" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start">Làm tiếp</text>
-<text x="340" y="843" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#9aa4b2" text-anchor="end">THỨ SÁU · Codex</text>
-<rect x="0.75" y="857" width="338.5" height="32" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="878" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">Bạn</text>
-<text x="94" y="878" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">“Viết nốt mục 2 của báo cáo.”</text>
-<rect x="0.75" y="895" width="338.5" height="89" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="12" y="916" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#9aa4b2" text-anchor="start">AI agent</text>
-<text x="94" y="916" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">Chạy kiểm tra, thấy ghi chép chưa</text>
-<text x="94" y="935" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">đóng và phần bạn sửa. Hỏi phiên</text>
-<text x="94" y="954" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">kia còn chạy không, giữ phần sửa</text>
-<text x="94" y="973" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start">rồi viết nốt mục 2.</text>
-<rect x="0.75" y="990" width="338.5" height="102" rx="6" fill="#2b1b14" stroke="#f0885e"/>
-<text x="12" y="1012" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">Thư mục</text>
-<text x="12" y="1030" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#f0885e" text-anchor="start">dự án</text>
-<text x="94" y="1012" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">report_v3.docx</text>
-<text x="94" y="1031" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">mục 2 đã xong, giữ phần bạn sửa</text>
-<text x="94" y="1061" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start">STATUS.md</text>
-<text x="94" y="1080" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#9aa4b2" text-anchor="start">bước tiếp theo: mục 3</text>
-<text x="0" y="1114" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#9aa4b2" text-anchor="start">Ví dụ giả định: khảo sát người dùng thư viện.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="512" viewBox="0 0 340 512" role="img" aria-labelledby="title desc">
+<title id="title">Một báo cáo qua ba bước</title><desc id="desc">Phiên bị ngắt Mục 2 còn viết dở. Nhật ký phiên vẫn ở trạng thái mở. Status: open Bạn sửa trong Word Bạn sửa mục 1 rồi lưu lại bản báo cáo còn dang dở. report_v2.docx Phiên mới kiểm tra AI hỏi phiên trước còn chạy không. Khi bạn xác nhận phiên đã dừng, AI giữ phần bạn sửa ở bản 3. report_v3.docx</desc>
+<rect x="0" y="0" width="340" height="512" rx="0" fill="#0d1117" stroke="none"/>
+<rect x="2" y="2" width="336" height="164" rx="10" fill="#0d1117" stroke="#465565"/>
+<text x="18" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#ff996e">01</text>
+<text x="56" y="29" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#edf2f7">Phiên bị ngắt</text>
+<text x="18" y="56" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">Mục 2 còn viết dở.</text>
+<text x="18" y="78" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">Nhật ký phiên vẫn ở</text>
+<text x="18" y="100" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">trạng thái mở.</text>
+<text x="18" y="151" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#ff996e">Status: open</text>
+<rect x="2" y="174" width="336" height="164" rx="10" fill="#0d1117" stroke="#465565"/>
+<text x="18" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#ff996e">02</text>
+<text x="56" y="201" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#edf2f7">Bạn sửa trong Word</text>
+<text x="18" y="228" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">Bạn sửa mục 1 rồi</text>
+<text x="18" y="250" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">lưu lại bản báo cáo</text>
+<text x="18" y="272" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">còn dang dở.</text>
+<text x="18" y="323" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#ff996e">report_v2.docx</text>
+<rect x="2" y="346" width="336" height="164" rx="10" fill="#301f19" stroke="#ff996e"/>
+<text x="18" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="17" font-weight="700" fill="#ff996e">03</text>
+<text x="56" y="373" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="700" fill="#edf2f7">Phiên mới kiểm tra</text>
+<text x="18" y="400" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">AI hỏi phiên trước còn</text>
+<text x="18" y="422" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">chạy không. Khi bạn xác</text>
+<text x="18" y="444" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">nhận phiên đã dừng, AI</text>
+<text x="18" y="466" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="400" fill="#bbc6d2">giữ phần bạn sửa ở bản 3.</text>
+<text x="18" y="495" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="16" font-weight="700" fill="#ff996e">report_v3.docx</text>
 </svg>

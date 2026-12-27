@@ -1,41 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 262" width="984" height="262" role="img" aria-labelledby="session-title session-desc">
-<title id="session-title">How one session runs</title><desc id="session-desc">A session opens by running the check and reading three short records, works with a session note that is updated after each result, and closes by rewriting the status. The next session starts from those records.</desc><defs>
-<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#8b949e"/></marker>
-<marker id="accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#f0885e"/></marker>
-</defs>
-<rect width="100%" height="100%" fill="#0d1117"/>
-<rect x="28" y="24" width="288" height="172" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="46" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#f0885e" text-anchor="start">1  Open</text>
-<circle cx="48" cy="78.9" r="2" fill="#9aa4b2"/>
-<text x="59" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Run check.py: was a session cut</text>
-<text x="59" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">off, did a file change meanwhile?</text>
-<circle cx="48" cy="123.9" r="2" fill="#9aa4b2"/>
-<text x="59" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Read STATUS.md, DECISIONS.md</text>
-<text x="59" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">and the last session note.</text>
-<circle cx="48" cy="168.9" r="2" fill="#9aa4b2"/>
-<text x="59" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Say where the work stands.</text>
-<rect x="348" y="24" width="288" height="172" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="366" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#e6edf3" text-anchor="start">2  Work</text>
-<circle cx="368" cy="78.9" r="2" fill="#9aa4b2"/>
-<text x="379" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Open a session note before the</text>
-<text x="379" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">first change to a file.</text>
-<circle cx="368" cy="123.9" r="2" fill="#9aa4b2"/>
-<text x="379" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Update the note and STATUS.md</text>
-<text x="379" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">after each finished result.</text>
-<circle cx="368" cy="168.9" r="2" fill="#9aa4b2"/>
-<text x="379" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Save a new version as a new file.</text>
-<path d="M316,110 H345" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="668" y="24" width="288" height="172" rx="6" fill="#161b22" stroke="#57606a"/>
-<text x="686" y="55" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17.5" font-weight="650" fill="#e6edf3" text-anchor="start">3  Close</text>
-<circle cx="688" cy="78.9" r="2" fill="#9aa4b2"/>
-<text x="699" y="84" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Write what was done, what was</text>
-<text x="699" y="104" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">not checked and what comes next.</text>
-<circle cx="688" cy="123.9" r="2" fill="#9aa4b2"/>
-<text x="699" y="129" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Rewrite STATUS.md so that it is</text>
-<text x="699" y="149" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">true now.</text>
-<circle cx="688" cy="168.9" r="2" fill="#9aa4b2"/>
-<text x="699" y="174" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Set the note to closed.</text>
-<path d="M636,110 H665" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M812,196 V216 Q812,224 804,224 H180 Q172,224 172,216 V200" fill="none" stroke="#f0885e" stroke-width="1.5" marker-end="url(#accent)"/>
-<text x="492" y="249" font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#f0885e" text-anchor="middle">The next session starts again at 1, in any app, from the files alone</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="322" viewBox="0 0 984 322" role="img" aria-labelledby="title desc">
+<title id="title">How a session works</title><desc id="desc">Open Check for outside edits and open sessions. Read the current plan. STATUS.md Work Start a note before editing. Record progress after each result. sessions/ Close Record what remains unchecked. Update the next step and run the check again. Status: closed</desc>
+<rect x="0" y="0" width="984" height="322" rx="0" fill="#0d1117" stroke="none"/>
+<text x="12" y="38" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="29" font-weight="700" fill="#edf2f7">How a session works</text>
+<text x="628" y="37" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="18" font-weight="400" fill="#bbc6d2">The records stay in your folder</text>
+<rect x="10" y="65" width="310" height="245" rx="10" fill="#0d1117" stroke="#465565"/>
+<text x="26" y="104" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="700" fill="#ff996e">01</text>
+<text x="64" y="104" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="22" font-weight="700" fill="#edf2f7">Open</text>
+<text x="26" y="148" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">Check for outside edits</text>
+<text x="26" y="174" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">and open sessions.</text>
+<text x="26" y="200" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">Read the current plan.</text>
+<text x="26" y="286" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#ff996e">STATUS.md</text>
+<rect x="336" y="65" width="310" height="245" rx="10" fill="#0d1117" stroke="#465565"/>
+<text x="352" y="104" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="700" fill="#ff996e">02</text>
+<text x="390" y="104" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="22" font-weight="700" fill="#edf2f7">Work</text>
+<text x="352" y="148" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">Start a note before</text>
+<text x="352" y="174" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">editing. Record progress</text>
+<text x="352" y="200" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">after each result.</text>
+<text x="352" y="286" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#ff996e">sessions/</text>
+<rect x="662" y="65" width="310" height="245" rx="10" fill="#301f19" stroke="#ff996e"/>
+<text x="678" y="104" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="700" fill="#ff996e">03</text>
+<text x="716" y="104" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="22" font-weight="700" fill="#edf2f7">Close</text>
+<text x="678" y="148" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">Record what remains</text>
+<text x="678" y="174" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">unchecked. Update the</text>
+<text x="678" y="200" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">next step and run the</text>
+<text x="678" y="226" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="400" fill="#bbc6d2">check again.</text>
+<text x="678" y="286" font-family="'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#ff996e">Status: closed</text>
 </svg>
