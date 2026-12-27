@@ -87,4 +87,4 @@ Do this when the user says so, and also when the task they gave is finished. If 
 
 `AGENTS.md` 10,000 characters, `STATUS.md` 4,000, `DECISIONS.md` 12,000, each session note 3,000. The check counts them. When a file is too large, shorten it; do not raise the limit. Decisions no longer in force move to `00_admin/archive/`.
 
-Logbook version: 1.1
+Logbook version: 1.2

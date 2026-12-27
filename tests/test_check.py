@@ -24,7 +24,10 @@ class CheckTest(unittest.TestCase):
         admin = self.root / "00_admin"
         (admin / "sessions").mkdir(parents=True)
         (self.root / "01_report").mkdir()
-        self.write("01_report/draft_1.docx", "x", age=3600)
+        draft = self.root / "01_report/draft_1.docx"
+        with zipfile.ZipFile(draft, "w") as package:
+            package.writestr("word/document.xml", "<p>Draft</p>")
+        os.utime(draft, (time.time() - 3600,) * 2)
         self.write("AGENTS.md", "# P\nCheck skips: none\nLogbook version: %s\n" % VERSION, age=3600)
         shutil.copy(SKILL / "assets/CLAUDE.md", self.root / "CLAUDE.md")
         shutil.copy(SCRIPT, admin / "check.py")

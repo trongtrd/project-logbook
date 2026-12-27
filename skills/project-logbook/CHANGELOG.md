@@ -2,6 +2,10 @@
 
 The newest version comes first. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`.
 
+## 1.2 (unreleased)
+
+- **Check script:** report possible edits within a minute, compare against the latest named session by date, validate records and warn about incomplete scans. Use `--all` for all affected paths.
+
 ## 1.1 (2026-12-27)
 
 First public version.
