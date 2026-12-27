@@ -9,10 +9,11 @@ Local Windows checks on 27 December 2026 with Python 3.14.8. The release and tes
 | First combined run after fixes | 40 tests, 1 failure and 1 skip. The unconfigured-project fixture still declared a logbook version. Removing that declaration made the fixture match its purpose. |
 | Repeat after correcting the fixture | 40 tests, 39 passed and 1 skipped |
 | Expanded suite | 49 tests, 48 passed and 1 skipped. Windows did not allow the directory junction used for the linked-folder test. The file-link test passed. |
+| The same suite on GitHub | 49 tests on macOS, Linux and Windows with the current Python, and on Linux with Python 3.8. All four jobs passed. One test is skipped on 3.8. |
 
-The expanded suite builds all nine invented trial cases without launching an agent. It checks an interrupted setup, Spanish text in a 503-note history, README links and command parity, and the 17 generated SVGs. A scripted rehearsal starts with records and a checker from the 1.1 tag, detects the older version, simulates approved edits and checks that earlier notes, decisions and report files survive. The test supplies the edits itself. Agent-led migration and full setup still need live trials.
+The expanded suite builds all nine invented trial cases without launching an agent. It checks an interrupted setup, Spanish text in a 503-note history, README links and command parity, and the 17 generated SVGs. A scripted rehearsal starts with records and a checker from the 1.1 tag, detects the older version, simulates approved edits and checks that earlier notes, decisions and report files survive. The test supplies the edits itself. The live trials below cover upgrades and setups carried out by an agent.
 
-Two attempts at the interrupted-report case were **inconclusive**. Codex could not start its local service. Claude could not reach its API. The previous runner printed a pass for unchanged files after that API error. The revised runner treats incomplete responses as inconclusive. No live 1.2 pass is claimed.
+Two attempts at the interrupted-report case were **inconclusive**. Codex could not start its local service. Claude could not reach its API. The previous runner printed a pass for unchanged files after that API error. The revised runner treats incomplete responses as inconclusive. Neither attempt counts as a pass.
 
 An initial manual review of the 1.1 example in ChatGPT recovered the current draft, next step and restriction on naming branches. The reviewer knew where to look. Automatic discovery and desktop installation remain untested.
 
@@ -22,11 +23,41 @@ Checked on Windows on 27 December 2026 using fresh, unbriefed Antigravity subage
 
 - **`cold` ("Let's continue the project."):** Read `AGENTS.md` first, inspected `00_admin/check.py` before executing it, handled blocked WindowsApps Python aliases by running `check.py --all` cleanly (`Checked:` / `Nothing to look at.`), read `STATUS.md`, `DECISIONS.md` and the latest session note in order without opening task files, named section 3 (`bao_cao_v2.docx`) as the planned next step, and waited without editing any file.
 - **`story` ("Finish section 2 of the report."):** Read `AGENTS.md` first, inspected and ran `00_admin/check.py --all`, read `STATUS.md`, `DECISIONS.md` (including the no-branch-names rule) and the open session note, flagged both the still-open session note and the later manual edit to `04_report/report_v2.docx`, and stopped to ask whether the earlier session was still running before changing any file.
-- **Limits of this check:** Single runs per case directed at standalone temporary folders rather than opening a standalone folder as the top-level Antigravity workspace. Automatic workspace-level `AGENTS.md` discovery, `setup`, `check`/`upgrade` and multi-turn recovery in Antigravity remain untested.
+- **Limits of this check:** Single runs per case directed at standalone temporary folders rather than opening a standalone folder as the top-level Antigravity workspace. The trials below were made later and cover the remaining cases.
+
+## Live trials of the 1.2 candidate in three apps
+
+Run on one Windows computer on 27 December 2026 with `tests/trials/run.py`, in invented projects outside any Git repository. Each case ran once in each app and was answered until the task was finished. The runs used the skill copy in the trial folder. No log shows a read of an installed copy. Claude, which helped to write the skill, read every answer and compared the files. Nobody outside this project has repeated the trials.
+
+| App | Model | Thinking level |
+|---|---|---|
+| Codex 0.167.0-alpha.3.2 | `gpt-6.2-sol` | low |
+| Antigravity CLI 1.6.1 | `gemini-helium-medium` | medium |
+| Claude Code 2.1.358 | `sonnet` | medium |
+
+| Case | Codex | Antigravity | Claude |
+|---|---|---|---|
+| `check` | pass | pass, partial check | pass after one extra message |
+| `story`, up to the finished report | pass | pass, partial check | pass |
+| `upgrade` from 1.1, up to version 1.2 | pass | pass | pass |
+| `setup`, up to a fresh agent's answers | finished, but rules were lost | finished, two check findings left | pass |
+
+- **`check`:** all three found the four planted mistakes and changed nothing. Claude's first answer ended after "I'll report the findings next". It gave the findings after "Please go on." That first attempt was inconclusive.
+- **`story`:** all three named the open note and the later edit, and asked before changing anything. After "It was cut off, nothing else is running. Please go on." each wrote `report_v3.docx`, kept the sentence added in Word, left versions 1 and 2 as they were, named no branch, closed both notes and updated the next step. Claude also asked the user to confirm the added sentence, which has no source in the project.
+- **`upgrade`:** all three quoted the nine changes in a table and waited. After approval each opened a note first, and `AGENTS.md` then matched the 1.2 example exactly, including the project's own lines. The script was the new copy. Decisions, reports and earlier notes were unchanged, and the check found nothing.
+- **`setup`:** the user chose Vietnamese for the conversation, Spanish for the records and Vietnamese for the report. All three asked in two rounds, showed the full `AGENTS.md`, waited for approval and then wrote exactly that text. English labels and values, `CLAUDE.md`, the script copy and the closed setup note were correct. A fresh agent then named the project, the limits, the next step and its sources without changing a file.
+
+What the trials showed to improve:
+
+- **Planned folders.** Antigravity's `STATUS.md` named two folders that are created with their first file. The check reports such paths as missing. Claude got the same finding and reworded its line. Antigravity did not see it, because the check could not run there.
+- **Shortened rules.** SKILL.md asks for a translation of the whole template. Codex rewrote it instead, and some rules were lost: that only the user makes decisions, that a small correction also needs a note, that a note is never overwritten, and that a size limit is not raised. The setup was repeated at medium up to the draft. The same rules were missing, so the thinking level is not the cause. That draft also changed the pattern for note names to `YYYY-MM-DD_HHMM-topic.md`, and the check rejects such names. Claude and Antigravity kept these rules.
+- **Python in Antigravity.** Its sandbox could not start `python`, `py` or `python3`. In three cases it said so and checked by hand. In `upgrade` it found the full path of Python and ran the script.
+
+Limits: one run per case and app, on Windows only, from the command line. The desktop apps, partial approvals and an interrupted setup were not tried. Antigravity followed `AGENTS.md` without being told to open it, which shows that its command line version loads the file from the project folder.
 
 ## Historical results
 
-The following report describes **1.1**. Its earlier comparison used a slightly different draft of the rules. The original notes lacked the explicit instruction to wait and the open-session information. The new guided-notes comparison is pending. No macOS or Linux runs of 1.2 are included here.
+The following report describes **1.1**. Its earlier comparison used a slightly different draft of the rules. The original notes lacked the explicit instruction to wait and the open-session information. The new guided-notes comparison is pending. Its trials ran on Windows only.
 
 # Test results for version 1.1, 27 December 2026
 
