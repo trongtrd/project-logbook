@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="session-vi-wide-dark-title session-vi-wide-dark-desc">
 <title id="session-vi-wide-dark-title">Cách một dự án vận hành qua nhiều phiên</title>
-<desc id="session-vi-wide-dark-desc">Chạy project-logbook setup một lần để chốt thư mục và quy tắc. Hằng ngày, bạn chỉ cần trao đổi bình thường mà không cần gọi skill: AI tự đọc hồ sơ để nắm lại ngữ cảnh, kiểm tra tệp bạn tự sửa hoặc phiên chưa đóng, ghi nhật ký trước khi sửa tệp, rồi đóng phiên gọn gàng để phiên sau trên Claude, Codex hay Antigravity tiếp nối ngay. Dùng project-logbook check bất cứ khi nào cần rà soát hoặc cập nhật quy tắc.</desc>
+<desc id="session-vi-wide-dark-desc">Chạy project-logbook setup một lần để chốt thư mục và quy tắc. Hằng ngày, bạn chỉ cần trao đổi bình thường mà không cần gọi skill: AI tự đọc hồ sơ để nắm lại ngữ cảnh, kiểm tra tệp bạn tự sửa hoặc phiên chưa đóng, ghi nhật ký trước khi sửa tệp, rồi đóng phiên gọn gàng để phiên sau trên cùng ứng dụng hay ứng dụng AI khác tiếp nối ngay. Dùng project-logbook check bất cứ khi nào cần rà soát hoặc cập nhật quy tắc.</desc>
 <defs>
 <marker id="session-vi-wide-dark-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8b949e"/></marker>
 <marker id="session-vi-wide-dark-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ff996e"/></marker>
@@ -17,7 +17,7 @@
 <path d="M 492 252 L 516 252" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-vi-wide-dark-arr)"/>
 <path d="M 716 252 L 740 252" fill="none" stroke="#8b949e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-vi-wide-dark-arr)"/>
 <path d="M 832 324 L 832 350 Q 832 358 824 358 L 400 358 Q 392 358 392 350 L 392 328" fill="none" stroke="#ff996e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-vi-wide-dark-arr-acc)"/>
-<text x="612" y="384" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#ff996e" text-anchor="middle">PHIÊN MỚI (CLAUDE, CODEX HOẶC ANTIGRAVITY) BẮT ĐẦU TẠI ĐÂY</text>
+<text x="612" y="384" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#ff996e" text-anchor="middle">PHIÊN MỚI (CÙNG HOẶC KHÁC ỨNG DỤNG AI) BẮT ĐẦU TẠI ĐÂY</text>
 <rect x="16" y="80" width="216" height="140" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
 <text x="30" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#8b949e">MỘT LẦN | KHỞI TẠO</text>
 <text x="30" y="130" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#ff996e">project-logbook setup</text>

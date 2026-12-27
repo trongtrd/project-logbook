@@ -48,80 +48,116 @@ THEMES = {
 
 STORY_COPY = {
     "en": {
-        "title": "Start a fresh chat without starting over",
-        "subtitle": "Shared folder continuity | Claude, Codex, Antigravity",
+        "title": "One stable project folder across many chat sessions",
+        "title_narrow": "One project folder across many chats",
+        "subtitle": "Project = Folder | Works with any folder-based AI app",
         "desc": (
-            "When Session 1 in Claude grows long or reaches a usage limit, you close it cleanly "
-            "without writing a manual handoff prompt. Rules, progress, decisions, and session logs "
-            "stay in your project folder. Any edits you make directly in Word, Excel, or Stata "
-            "between chats stay visible too. A fresh session in Codex or Antigravity reads the folder, "
-            "recovers context and workflow, suggests the next step, and waits for your go-ahead."
+            "Your local or cloud project folder acts as the stable structural foundation across "
+            "Session 1, Session 2, and Session 3. Each chat session reads rules, progress, and "
+            "decisions from the folder at the start, logs work and follows project rules during "
+            "the session, and updates STATUS.md, DECISIONS.md, and session notes when closing so "
+            "the next session picks up seamlessly in the same or another AI app."
         ),
-        "s1_tag": "SESSION 1 | CLAUDE",
-        "s1_head": "Wrap up a long chat",
-        "s1_body": "Chat gets long (heavy tokens)\nor hits a usage cap. Close it\ncleanly with no manual\nhandoff prompt needed.",
-        "s1_body_narrow": "Chat gets long or hits a usage cap.\nClose cleanly without manual handoffs.",
-        "s1_foot": "Status: closed",
-        "folder_tag": "YOUR PROJECT FOLDER",
-        "folder_head": "Context stays in your folder",
-        "folder_items": [
-            ("Rules", "AGENTS.md"),
-            ("Progress", "STATUS.md"),
-            ("Decisions", "DECISIONS.md"),
-            ("Notes", "sessions/"),
+        "sessions": [
+            (
+                "SESSION 1",
+                "Start the work",
+                [
+                    ("Start:", "Read rules & status"),
+                    ("Work:", "Open note, draft work"),
+                    ("Close:", "Log progress & next step"),
+                ],
+                "Writes initial progress",
+            ),
+            (
+                "SESSION 2",
+                "Continue or switch AI",
+                [
+                    ("Start:", "Read folder, spot edits"),
+                    ("Work:", "Follow rules & decisions"),
+                    ("Close:", "Update status & decisions"),
+                ],
+                "Adds new results & rules",
+            ),
+            (
+                "SESSION 3",
+                "Pick up the next stage",
+                [
+                    ("Start:", "Recover full context"),
+                    ("Work:", "Continue planned step"),
+                    ("Close:", "Hand off to Session 4"),
+                ],
+                "Accumulates cleanly",
+            ),
         ],
-        "human_tag": "BETWEEN CHATS | NO AI OPEN",
-        "human_head": "Optional: you edit files yourself",
-        "human_foot": "Word, Excel, or Stata edits stay visible",
-        "s2_tag": "NEW CHAT | CODEX / ANTIGRAVITY",
-        "s2_head": "Picks up context & workflow",
-        "s2_body": "Reads rules, key files, and\nprogress. Checks for outside\nedits before changing files.",
-        "gate_tag": "READY TO CONTINUE",
-        "gate_body": "Summarizes current state,\nsuggests the next step, and\nwaits for your go-ahead.",
-        "s2_foot": "Full context | Same rules",
-        "why_head": "No more handoff prompts",
-        "why_body": "Switch chats or AI tools anytime\nwithout re-explaining your files,\nrules, or progress from scratch.",
-        "lbl_writes": "UPDATES",
-        "lbl_save": "YOU SAVE",
         "lbl_reads": "READS",
+        "lbl_updates": "UPDATES",
+        "lbl_new_chat": "New chat",
+        "folder_tag": "PROJECT = YOUR FOLDER (STABLE STRUCTURE, DETAILS EVOLVE OVER TIME)",
+        "folder_tag_narrow": "PROJECT = YOUR FOLDER",
+        "folder_sub_narrow": "Stable structure; details accumulate each session",
+        "folder_items": [
+            ("Working rules", "AGENTS.md", "Goal, folders, limits & reading order"),
+            ("Live progress", "STATUS.md", "Current files, next step & open items"),
+            ("Key decisions", "DECISIONS.md", "Lasting choices & reasons you approved"),
+            ("Session logs & files", "sessions/ + files", "Short session notes & edits you make yourself"),
+        ],
     },
     "vi": {
-        "title": "Mở phiên mới, AI nắm ngay mạch dự án",
-        "subtitle": "Hồ sơ chung tại thư mục | Claude, Codex, Antigravity",
+        "title": "Một thư mục dự án xuyên suốt nhiều phiên chat",
+        "title_narrow": "Một thư mục dự án qua nhiều phiên chat",
+        "subtitle": "Dự án = Thư mục | Mọi ứng dụng AI đọc thư mục",
         "desc": (
-            "Khi phiên 1 trên Claude đã dài, tốn nhiều token hoặc chạm hạn mức gói dùng, bạn chủ động "
-            "đóng phiên gọn gàng mà không cần tự viết prompt bàn giao. Quy tắc, tiến độ, quyết định và "
-            "nhật ký nằm ngay trong thư mục dự án. Mọi chỉnh sửa bạn tự làm trên Word, Excel hay Stata "
-            "giữa hai phiên cũng được nhận diện. Phiên mới trên Codex hay Antigravity đọc thư mục, "
-            "nắm lại bối cảnh và quy trình, đề xuất bước tiếp theo rồi chờ bạn xác nhận."
+            "Thư mục dự án trên máy tính hoặc đám mây đóng vai trò hạ tầng cấu trúc ổn định "
+            "xuyên suốt Phiên 1, Phiên 2 và Phiên 3. Đầu mỗi phiên, AI đọc quy tắc, tiến độ và "
+            "quyết định từ thư mục; trong phiên, AI làm việc theo quy trình và mở nhật ký; cuối "
+            "phiên, AI cập nhật STATUS.md, DECISIONS.md và đóng nhật ký để phiên kế tiếp nối mạch "
+            "ngay cả khi bạn đổi sang ứng dụng AI khác."
         ),
-        "s1_tag": "PHIÊN 1 | CLAUDE",
-        "s1_head": "Chủ động đóng phiên dài",
-        "s1_body": "Phiên dài tốn nhiều token\nhoặc hết hạn mức gói dùng.\nĐóng phiên gọn, không cần tự\nviết prompt bàn giao mỗi lần.",
-        "s1_body_narrow": "Phiên dài tốn token hoặc hết hạn mức.\nĐóng gọn, không cần prompt bàn giao.",
-        "s1_foot": "Status: closed",
-        "folder_tag": "THƯ MỤC DỰ ÁN CỦA BẠN",
-        "folder_head": "Ngữ cảnh nằm gọn tại thư mục",
-        "folder_items": [
-            ("Quy tắc", "AGENTS.md"),
-            ("Tiến độ", "STATUS.md"),
-            ("Quyết định", "DECISIONS.md"),
-            ("Nhật ký", "sessions/"),
+        "sessions": [
+            (
+                "PHIÊN 1",
+                "Khởi động công việc",
+                [
+                    ("Đầu phiên:", "Đọc quy tắc & tiến độ"),
+                    ("Làm việc:", "Mở nhật ký, triển khai"),
+                    ("Cuối phiên:", "Ghi kết quả & bước tiếp"),
+                ],
+                "Lưu tiến độ ban đầu",
+            ),
+            (
+                "PHIÊN 2",
+                "Làm tiếp hoặc đổi AI",
+                [
+                    ("Đầu phiên:", "Đọc hồ sơ, soát tệp sửa"),
+                    ("Làm việc:", "Giữ đúng quy trình cũ"),
+                    ("Cuối phiên:", "Cập nhật tiến độ, quyết định"),
+                ],
+                "Bổ sung kết quả & quyết định",
+            ),
+            (
+                "PHIÊN 3",
+                "Chuyển sang giai đoạn mới",
+                [
+                    ("Đầu phiên:", "Nắm đủ bối cảnh ngay"),
+                    ("Làm việc:", "Làm thẳng bước đã chốt"),
+                    ("Cuối phiên:", "Bàn giao cho Phiên 4"),
+                ],
+                "Tích lũy mạch lạc dần",
+            ),
         ],
-        "human_tag": "GIỮA HAI PHIÊN | KHÔNG MỞ AI",
-        "human_head": "Khi bạn tự sửa tài liệu ngoài AI",
-        "human_foot": "Sửa trên Word, Excel hay Stata đều rõ",
-        "s2_tag": "PHIÊN MỚI | CODEX / ANTIGRAVITY",
-        "s2_head": "Nắm bối cảnh & quy trình",
-        "s2_body": "Đọc quy tắc, tệp quan trọng,\ntiến độ hiện tại và soát tệp\nbạn tự sửa trước khi làm tiếp.",
-        "gate_tag": "SẴN SÀNG LÀM TIẾP",
-        "gate_body": "Tóm tắt công việc đang tới đâu,\nđề xuất bước tiếp theo và chờ\nbạn xác nhận trước khi sửa.",
-        "s2_foot": "Đủ ngữ cảnh | Đúng quy trình",
-        "why_head": "Khỏi viết prompt bàn giao",
-        "why_body": "Đổi phiên chat hay đổi công cụ AI\nbất cứ lúc nào mà không phải kể\nlại cấu trúc và tiến độ từ đầu.",
-        "lbl_writes": "CẬP NHẬT",
-        "lbl_save": "BẠN LƯU",
         "lbl_reads": "ĐỌC",
+        "lbl_updates": "CẬP NHẬT",
+        "lbl_new_chat": "Phiên mới",
+        "folder_tag": "DỰ ÁN = THƯ MỤC CỦA BẠN (CẤU TRÚC ỔN ĐỊNH, CHI TIẾT TÍCH LŨY DẦN)",
+        "folder_tag_narrow": "DỰ ÁN = THƯ MỤC CỦA BẠN",
+        "folder_sub_narrow": "Cấu trúc ổn định, chi tiết cập nhật qua từng phiên",
+        "folder_items": [
+            ("Quy tắc chung", "AGENTS.md", "Mục tiêu, thư mục, giới hạn & thứ tự đọc"),
+            ("Tiến độ hiện tại", "STATUS.md", "Tệp đang dùng, bước tiếp & câu hỏi mở"),
+            ("Quyết định đã chốt", "DECISIONS.md", "Các lựa chọn dài hạn kèm lý do của bạn"),
+            ("Nhật ký & tệp dự án", "sessions/ + files", "Nhật ký từng phiên & phần bạn tự chỉnh sửa"),
+        ],
     },
 }
 
@@ -133,7 +169,7 @@ SESSION_COPY = {
             "Run project-logbook setup once to agree on folders and rules. Every day, chat normally "
             "without invoking the skill: agents open and recover context while checking for outside edits "
             "or unfinished sessions, log work before editing, and close cleanly with updated next steps "
-            "so the next chat in Claude, Codex, or Antigravity resumes right away. Run project-logbook "
+            "so the next chat in any folder-based AI app resumes right away. Run project-logbook "
             "check anytime to audit or upgrade rules."
         ),
         "setup_tag": "ONCE | START PROJECT",
@@ -157,7 +193,7 @@ SESSION_COPY = {
             ("02", "Work & log", "Start a session note before editing. Keep\nearlier draft versions untouched."),
             ("03", "Close & hand off", "Close when done or when chat gets long.\nUpdate next step and unchecked items."),
         ],
-        "loop_label": "NEXT CHAT (CLAUDE, CODEX, OR ANTIGRAVITY) STARTS HERE",
+        "loop_label": "NEXT CHAT (SAME OR DIFFERENT AI APP) STARTS HERE",
         "loop_narrow": "Next chat (same or other app) restarts at 01",
     },
     "vi": {
@@ -167,7 +203,7 @@ SESSION_COPY = {
             "Chạy project-logbook setup một lần để chốt thư mục và quy tắc. Hằng ngày, bạn chỉ cần "
             "trao đổi bình thường mà không cần gọi skill: AI tự đọc hồ sơ để nắm lại ngữ cảnh, kiểm tra "
             "tệp bạn tự sửa hoặc phiên chưa đóng, ghi nhật ký trước khi sửa tệp, rồi đóng phiên gọn gàng "
-            "để phiên sau trên Claude, Codex hay Antigravity tiếp nối ngay. Dùng project-logbook check "
+            "để phiên sau trên cùng ứng dụng hay ứng dụng AI khác tiếp nối ngay. Dùng project-logbook check "
             "bất cứ khi nào cần rà soát hoặc cập nhật quy tắc."
         ),
         "setup_tag": "MỘT LẦN | KHỞI TẠO",
@@ -191,7 +227,7 @@ SESSION_COPY = {
             ("02", "Làm & ghi chép", "Mở nhật ký phiên trước khi sửa tệp. Lưu\nbản thảo mới, không ghi đè bản cũ."),
             ("03", "Đóng & bàn giao", "Đóng phiên khi xong hoặc khi chat đã dài.\nCập nhật bước tiếp và phần chưa kiểm tra."),
         ],
-        "loop_label": "PHIÊN MỚI (CLAUDE, CODEX HOẶC ANTIGRAVITY) BẮT ĐẦU TẠI ĐÂY",
+        "loop_label": "PHIÊN MỚI (CÙNG HOẶC KHÁC ỨNG DỤNG AI) BẮT ĐẦU TẠI ĐÂY",
         "loop_narrow": "Phiên mới (cùng hoặc khác app AI) quay lại bước 01",
     },
 }
@@ -242,7 +278,7 @@ class Drawing:
         )
         self.shapes.append(("box", (x, y, x + w, y + h), radius, color, border))
 
-    def folder_card(self, x, y, w, h, tab_w=112, tab_h=14, fill="focal_bg", edge="accent", stroke_width=1.5):
+    def folder_card(self, x, y, w, h, tab_w=160, tab_h=14, fill="focal_bg", edge="accent", stroke_width=1.5):
         color = self.colors[fill]
         border = self.colors[edge]
         r = 8
@@ -283,8 +319,8 @@ class Drawing:
             f'stroke-linecap="round" stroke-linejoin="round"{extra}/>'
         )
 
-    def masked_label(self, cx, cy, label, color="muted", bg="paper", size=11, pad_x=6, pad_y=4):
-        est_w = max(44, int(len(label) * (size * 0.64)) + pad_x * 2)
+    def masked_label(self, cx, cy, label, color="muted", bg="paper", size=10.5, pad_x=5, pad_y=3):
+        est_w = max(40, int(len(label) * (size * 0.62)) + pad_x * 2)
         h = size + pad_y * 2
         self.box(cx - est_w // 2, cy - h // 2, est_w, h, bg, radius=3)
         self.text(cx, cy + size // 2 - 2, label, size, color=color, bold=True, mono=True, anchor="middle")
@@ -302,39 +338,15 @@ class Drawing:
             self.shapes.append(("text", (x, y), line, size, fill, bold))
             y += size + line_gap
 
-    def icon_chat_close(self, x, y, color="soft"):
+    def icon_chat(self, x, y, color="soft"):
         c = self.colors[color]
         self.raw(
             f'<g aria-hidden="true" transform="translate({x},{y})" fill="none" stroke="{c}" '
             f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-            f'<rect x="0" y="0" width="22" height="16" rx="4"/>'
-            f'<path d="M 6 16 L 4 21 L 11 16"/>'
-            f'<line x1="5" y1="6" x2="17" y2="6"/>'
-            f'<line x1="5" y1="10.5" x2="13" y2="10.5"/>'
-            f"</g>"
-        )
-
-    def icon_doc_edit(self, x, y, color="muted"):
-        c = self.colors[color]
-        self.raw(
-            f'<g aria-hidden="true" transform="translate({x},{y})" fill="none" stroke="{c}" '
-            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-            f'<path d="M 2 2 L 13 2 L 18 7 L 18 22 L 2 22 Z"/>'
-            f'<path d="M 13 2 L 13 7 L 18 7"/>'
-            f'<line x1="6" y1="12" x2="12" y2="12"/>'
-            f'<line x1="6" y1="16" x2="10" y2="16"/>'
-            f'<path d="M 15 19 L 22 12 L 24 14 L 17 21 L 14 22 Z"/>'
-            f"</g>"
-        )
-
-    def icon_check_chat(self, x, y, color="accent"):
-        c = self.colors[color]
-        self.raw(
-            f'<g aria-hidden="true" transform="translate({x},{y})" fill="none" stroke="{c}" '
-            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
-            f'<rect x="0" y="0" width="22" height="16" rx="4"/>'
-            f'<path d="M 16 16 L 18 21 L 11 16"/>'
-            f'<path d="M 6.5 8.5 L 9.5 11.5 L 15.5 5.5"/>'
+            f'<rect x="0" y="0" width="20" height="15" rx="3.5"/>'
+            f'<path d="M 5 15 L 3.5 19.5 L 10 15"/>'
+            f'<line x1="4.5" y1="5.5" x2="15.5" y2="5.5"/>'
+            f'<line x1="4.5" y1="9.5" x2="12" y2="9.5"/>'
             f"</g>"
         )
 
@@ -371,76 +383,81 @@ class Drawing:
 def story_wide(language, theme):
     c = STORY_COPY[language]
     slug = f"story-{language}-wide-{theme}"
-    d = Drawing(960, 444, theme, slug, c["title"], c["desc"])
+    d = Drawing(960, 496, theme, slug, c["title"], c["desc"])
 
     # Header
-    d.text(16, 34, c["title"], 23, bold=True)
+    d.text(16, 34, c["title"], 22, bold=True)
     d.text(944, 33, c["subtitle"], 13, color="soft", anchor="end")
     d.line(16, 52, 944, 52, color="rule")
 
-    # Orthogonal connectors drawn BEFORE boxes
-    d.path("M 272 178 L 340 178", color="connector", arrow_end=True)
-    d.masked_label(306, 158, c["lbl_writes"], color="soft")
+    # 3 Session cards geometry (x=16, 344, 672; w=272; y=72..268)
+    xs = [16, 344, 672]
+    w = 272
+    top_y, card_h = 72, 196
+    bot_y = top_y + card_h  # 268
+    folder_y = 328          # gap = 60px for crisp bidirectional arrows
 
-    d.path("M 480 328 L 480 292", color="connector", arrow_end=True)
-    d.masked_label(530, 310, c["lbl_save"], color="soft")
+    # Horizontal progression arrows between Session 1 -> Session 2 -> Session 3 (drawn BEFORE boxes)
+    for left_x in (288, 616):
+        d.path(f"M {left_x} 166 L {left_x + 52} 166", color="connector", dash="4,3", arrow_end=True)
+        d.text(left_x + 28, 152, c["lbl_new_chat"], 10.5, color="soft", anchor="middle")
 
-    d.path("M 616 178 L 684 178", color="accent", stroke_width=2, arrow_end=True)
-    d.masked_label(650, 158, c["lbl_reads"], color="accent")
+    # Vertical bidirectional arrows between each session and the stable folder backbone
+    for sx in xs:
+        read_x = sx + 68
+        upd_x = sx + 204
+        read_edge = folder_y if read_x < 252 else folder_y + 14
+        upd_edge = folder_y if upd_x < 252 else folder_y + 14
+        # Folder -> Session (READS, upward, accent)
+        d.path(f"M {read_x} {read_edge} L {read_x} {bot_y + 4}", color="accent", stroke_width=1.8, arrow_end=True)
+        d.masked_label(read_x, 298, c["lbl_reads"], color="accent", size=10)
+        # Session -> Folder (UPDATES, downward, connector)
+        d.path(f"M {upd_x} {bot_y} L {upd_x} {upd_edge - 4}", color="connector", stroke_width=1.6, arrow_end=True)
+        d.masked_label(upd_x, 298, c["lbl_updates"], color="soft", size=10)
 
-    # Node 1: Session 1 (Left)
-    d.box(16, 80, 256, 208, "surface", radius=8, edge="edge")
-    d.text(32, 106, c["s1_tag"], 11, color="soft", bold=True, mono=True)
-    d.icon_chat_close(234, 92, color="soft")
-    d.text(32, 134, c["s1_head"], 16, bold=True)
-    d.text(32, 160, c["s1_body"], 13.5, color="muted", line_gap=6)
-    d.box(32, 248, 126, 24, "card", radius=4, edge="edge")
-    d.text(42, 264, c["s1_foot"], 12, color="muted", bold=True, mono=True)
+    # Render the 3 session cards
+    for idx, (tag, heading, steps, foot) in enumerate(c["sessions"]):
+        sx = xs[idx]
+        d.box(sx, top_y, w, card_h, "surface", radius=8, edge="edge")
+        d.text(sx + 16, top_y + 26, tag, 11, color="accent" if idx == 1 else "soft", bold=True, mono=True)
+        d.icon_chat(sx + w - 34, top_y + 13, color="accent" if idx == 1 else "soft")
+        d.text(sx + 16, top_y + 52, heading, 15.5, bold=True)
+        d.line(sx + 16, top_y + 64, sx + w - 16, top_y + 64, color="rule")
 
-    # Editorial callout beneath Session 1
-    d.line(20, 328, 20, 420, color="accent", stroke_width=3)
-    d.text(34, 344, c["why_head"], 14, bold=True)
-    d.text(34, 366, c["why_body"], 13, color="muted", line_gap=6)
+        # 3-step chain inside each session: Start -> Work -> Close
+        for step_i, (step_lbl, step_txt) in enumerate(steps):
+            ry = top_y + 88 + step_i * 26
+            d.text(sx + 16, ry, step_lbl, 12.5, color="ink", bold=True)
+            offset = 76 if language == "en" else 88
+            d.text(sx + offset, ry, step_txt, 12.5, color="muted")
 
-    # Node 2 (FOCAL): Your Project Folder (Center)
-    d.folder_card(344, 72, 272, 216, tab_w=120, tab_h=14, fill="focal_bg", edge="accent")
-    d.icon_folder(360, 96, color="accent")
-    d.text(390, 110, c["folder_tag"], 11, color="accent", bold=True, mono=True)
-    d.text(360, 138, c["folder_head"], 16, bold=True)
+        # Bottom subtle pill summarizing what flows into the folder
+        d.box(sx + 16, top_y + 160, w - 32, 24, "card", radius=4, edge="edge")
+        d.text(sx + 26, top_y + 176, foot, 11.5, color="soft")
 
-    # 2x2 mini-file tiles inside folder
-    for idx, (label, fname) in enumerate(c["folder_items"]):
-        col, row = idx % 2, idx // 2
-        fx = 360 + col * 124
-        fy = 156 + row * 58
-        d.box(fx, fy, 116, 48, "card", radius=6, edge="edge")
-        d.text(fx + 10, fy + 21, label, 13, bold=True)
-        d.text(fx + 10, fy + 39, fname, 11, color="soft", mono=True)
+    # Full-width Focal Folder Backbone underneath all 3 sessions (PROJECT = FOLDER)
+    d.folder_card(16, folder_y, 928, 154, tab_w=240, tab_h=14, fill="focal_bg", edge="accent", stroke_width=1.5)
+    d.icon_folder(32, folder_y + 24, color="accent")
+    d.text(62, folder_y + 38, c["folder_tag"], 11.5, color="accent", bold=True, mono=True)
 
-    # Node 3: Between Chats - Optional Human Edit (Bottom Center, dashed)
-    d.box(316, 328, 328, 96, "card", radius=8, edge="edge", stroke_width=1.25, dash="5,4")
-    d.icon_doc_edit(332, 356, color="muted")
-    d.text(368, 352, c["human_tag"], 11, color="soft", bold=True, mono=True)
-    d.text(368, 378, c["human_head"], 15, bold=True)
-    d.text(368, 402, c["human_foot"], 12.5, color="muted")
-
-    # Node 4: Fresh Session 2 + Ready to Continue (Right)
-    d.box(688, 80, 256, 344, "surface", radius=8, edge="edge")
-    d.text(704, 105, c["s2_tag"], 10, color="soft", bold=True, mono=True)
-    d.icon_check_chat(906, 92, color="accent")
-    d.text(704, 134, c["s2_head"], 15.5, bold=True)
-    d.text(704, 160, c["s2_body"], 13.5, color="muted", line_gap=6)
-
-    # Embedded Focal Ready-to-Continue Gate
-    d.box(704, 232, 224, 140, "focal_bg", radius=6, edge="accent", stroke_width=1.5)
-    d.text(718, 254, c["gate_tag"], 11, color="accent", bold=True, mono=True)
-    d.text(718, 278, c["gate_body"], 13, color="ink", line_gap=6)
-    d.box(718, 336, 196, 24, "ok_bg", radius=4, edge="ok_edge")
-    d.text(726, 352, "✓ " + c["s2_foot"], 10.5, color="ok", bold=True, mono=True)
-
-    # Subtle bottom pointer inside right card
-    d.text(704, 396, "AGENTS.md -> STATUS.md", 11.5, color="soft", mono=True)
-    d.text(704, 414, "DECISIONS.md -> sessions/", 11.5, color="soft", mono=True)
+    # 4 equal interior folder columns (x=32..928, total 896px -> 4 x 215px + 3 x 12px gaps)
+    for idx, (label, fname, desc) in enumerate(c["folder_items"]):
+        fx = 32 + idx * 227
+        fy = folder_y + 56
+        fw = 215
+        fh = 84
+        d.box(fx, fy, fw, fh, "card", radius=6, edge="edge")
+        d.text(fx + 12, fy + 22, label, 13, bold=True)
+        d.text(fx + 12, fy + 40, fname, 11, color="accent", bold=True, mono=True)
+        # Wrap short desc cleanly across 2 lines if needed
+        words = desc.split()
+        line1, line2 = "", ""
+        for word in words:
+            if len(line1) + len(word) + 1 <= 28:
+                line1 = (line1 + " " + word).strip()
+            else:
+                line2 = (line2 + " " + word).strip()
+        d.text(fx + 12, fy + 58, line1 + ("\n" + line2 if line2 else ""), 11.5, color="muted", line_gap=4)
 
     return d
 
@@ -448,60 +465,45 @@ def story_wide(language, theme):
 def story_narrow(language, theme):
     c = STORY_COPY[language]
     slug = f"story-{language}-narrow-{theme}"
-    d = Drawing(360, 748, theme, slug, c["title"], c["desc"])
+    d = Drawing(360, 772, theme, slug, c["title"], c["desc"])
 
-    # Compact Header
-    d.text(12, 28, c["title"], 16, bold=True)
-    d.text(12, 48, "Claude | Codex | Antigravity", 12, color="soft", mono=True)
-    d.line(12, 60, 348, 60, color="rule")
+    # Header
+    d.text(12, 26, c["title_narrow"], 15.5, bold=True)
+    d.line(12, 38, 348, 38, color="rule")
 
-    # Connectors (pure top-to-bottom flow, zero crossings)
-    d.path("M 180 198 L 180 226", color="connector", arrow_end=True)
-    d.masked_label(236, 212, c["lbl_writes"], color="soft")
-
-    d.path("M 180 314 L 180 342", color="connector", arrow_end=True)
-    d.masked_label(236, 328, c["lbl_save"], color="soft")
-
-    d.path("M 180 514 L 180 542", color="accent", stroke_width=2, arrow_end=True)
-    d.masked_label(232, 528, c["lbl_reads"], color="accent")
-
-    # 1. Session 1
-    d.box(12, 72, 336, 126, "surface", radius=8, edge="edge")
-    d.text(26, 94, c["s1_tag"], 11, color="soft", bold=True, mono=True)
-    d.icon_chat_close(312, 82, color="soft")
-    d.text(26, 118, c["s1_head"], 16, bold=True)
-    d.text(26, 140, c["s1_body_narrow"], 13, color="muted", line_gap=5)
-    d.text(26, 184, c["s1_foot"], 12, color="accent", bold=True, mono=True)
-
-    # 2. Between Chats (Optional Human Edit)
-    d.box(12, 230, 336, 84, "card", radius=8, edge="edge", stroke_width=1.25, dash="5,4")
-    d.icon_doc_edit(26, 258, color="muted")
-    d.text(62, 252, c["human_tag"], 10, color="soft", bold=True, mono=True)
-    d.text(62, 276, c["human_head"], 14, bold=True)
-    d.text(62, 298, c["human_foot"], 12, color="muted")
-
-    # 3. Focal: Your Project Folder
-    d.folder_card(12, 342, 336, 172, tab_w=132, tab_h=12, fill="focal_bg", edge="accent")
-    d.icon_folder(26, 362, color="accent")
-    d.text(54, 376, c["folder_tag"], 11, color="accent", bold=True, mono=True)
-    d.text(26, 400, c["folder_head"], 15, bold=True)
-    for idx, (label, fname) in enumerate(c["folder_items"]):
+    # Top focal Folder Hub on mobile so user immediately sees PROJECT = FOLDER
+    d.folder_card(12, 48, 336, 176, tab_w=148, tab_h=12, fill="focal_bg", edge="accent", stroke_width=1.5)
+    d.icon_folder(26, 68, color="accent")
+    d.text(54, 82, c["folder_tag_narrow"], 11, color="accent", bold=True, mono=True)
+    d.text(26, 102, c["folder_sub_narrow"], 12, color="muted")
+    for idx, (label, fname, _desc) in enumerate(c["folder_items"]):
         col, row = idx % 2, idx // 2
         fx = 26 + col * 158
-        fy = 412 + row * 48
+        fy = 114 + row * 48
         d.box(fx, fy, 150, 42, "card", radius=5, edge="edge")
         d.text(fx + 10, fy + 18, label, 12, bold=True)
-        d.text(fx + 10, fy + 34, fname, 10, color="soft", mono=True)
+        d.text(fx + 10, fy + 34, fname, 10, color="accent", bold=True, mono=True)
 
-    # 4. Fresh Session 2 + Ready Gate
-    d.box(12, 546, 336, 190, "surface", radius=8, edge="edge")
-    d.text(26, 568, c["s2_tag"], 10, color="soft", bold=True, mono=True)
-    d.icon_check_chat(312, 556, color="accent")
-    d.text(26, 592, c["s2_head"], 16, bold=True)
-    d.box(26, 606, 308, 118, "focal_bg", radius=6, edge="accent", stroke_width=1.5)
-    d.text(38, 626, c["gate_tag"], 11, color="accent", bold=True, mono=True)
-    d.text(38, 648, c["gate_body"], 13, color="ink", line_gap=5)
-    d.text(38, 712, "✓ " + c["s2_foot"], 11.5, color="ok", bold=True, mono=True)
+    # Bidirectional connector from Folder to Session Stack
+    d.path("M 118 224 L 118 260", color="accent", stroke_width=1.8, arrow_end=True)
+    d.masked_label(118, 242, c["lbl_reads"], color="accent", size=10)
+    d.path("M 242 264 L 242 228", color="connector", stroke_width=1.6, arrow_end=True)
+    d.masked_label(242, 242, c["lbl_updates"], color="soft", size=10)
+
+    # 3 Session cards stacked cleanly vertically
+    ys = [264, 434, 604]
+    for idx, (tag, heading, steps, _foot) in enumerate(c["sessions"]):
+        sy = ys[idx]
+        if idx > 0:
+            d.path(f"M 180 {ys[idx - 1] + 144} L 180 {sy - 4}", color="connector", dash="4,3", arrow_end=True)
+        d.box(12, sy, 336, 144, "surface", radius=8, edge="edge")
+        d.text(26, sy + 24, f"{tag} | {heading}", 12, color="accent" if idx == 1 else "ink", bold=True)
+        d.line(26, sy + 34, 334, sy + 34, color="rule")
+        for step_i, (step_lbl, step_txt) in enumerate(steps):
+            ry = sy + 56 + step_i * 28
+            d.text(26, ry, step_lbl, 12.5, color="ink", bold=True)
+            offset = 88 if language == "en" else 104
+            d.text(offset, ry, step_txt, 12.5, color="muted")
 
     return d
 
@@ -516,7 +518,7 @@ def session_wide(language, theme):
     d.text(944, 33, c["subtitle"], 13, color="soft", anchor="end")
     d.line(16, 52, 944, 52, color="rule")
 
-    # Main Everyday Work outer container (drawn early so internal arrows sit above it)
+    # Main Everyday Work outer container
     d.box(272, 72, 672, 332, "surface", radius=10, edge="edge")
     d.text(292, 98, c["zone_tag"], 11, color="accent", bold=True, mono=True)
 
@@ -574,7 +576,7 @@ def session_narrow(language, theme):
     d.text(12, 28, c["title"], 16, bold=True)
     d.line(12, 42, 348, 42, color="rule")
 
-    # Everyday container (drawn before internal connectors)
+    # Everyday container
     d.box(12, 192, 336, 400, "surface", radius=10, edge="edge")
     d.text(26, 216, c["zone_tag_narrow"], 11, color="accent", bold=True, mono=True)
 

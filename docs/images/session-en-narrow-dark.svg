@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="748" viewBox="0 0 360 748" role="img" aria-labelledby="session-en-narrow-dark-title session-en-narrow-dark-desc">
 <title id="session-en-narrow-dark-title">How a project runs across sessions</title>
-<desc id="session-en-narrow-dark-desc">Run project-logbook setup once to agree on folders and rules. Every day, chat normally without invoking the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat in Claude, Codex, or Antigravity resumes right away. Run project-logbook check anytime to audit or upgrade rules.</desc>
+<desc id="session-en-narrow-dark-desc">Run project-logbook setup once to agree on folders and rules. Every day, chat normally without invoking the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat in any folder-based AI app resumes right away. Run project-logbook check anytime to audit or upgrade rules.</desc>
 <defs>
 <marker id="session-en-narrow-dark-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8b949e"/></marker>
 <marker id="session-en-narrow-dark-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ff996e"/></marker>

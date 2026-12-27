@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="session-en-wide-light-title session-en-wide-light-desc">
 <title id="session-en-wide-light-title">How a project runs across sessions</title>
-<desc id="session-en-wide-light-desc">Run project-logbook setup once to agree on folders and rules. Every day, chat normally without invoking the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat in Claude, Codex, or Antigravity resumes right away. Run project-logbook check anytime to audit or upgrade rules.</desc>
+<desc id="session-en-wide-light-desc">Run project-logbook setup once to agree on folders and rules. Every day, chat normally without invoking the skill: agents open and recover context while checking for outside edits or unfinished sessions, log work before editing, and close cleanly with updated next steps so the next chat in any folder-based AI app resumes right away. Run project-logbook check anytime to audit or upgrade rules.</desc>
 <defs>
 <marker id="session-en-wide-light-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748b"/></marker>
 <marker id="session-en-wide-light-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a73a19"/></marker>
@@ -17,7 +17,7 @@
 <path d="M 492 252 L 516 252" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-wide-light-arr)"/>
 <path d="M 716 252 L 740 252" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-wide-light-arr)"/>
 <path d="M 832 324 L 832 350 Q 832 358 824 358 L 400 358 Q 392 358 392 350 L 392 328" fill="none" stroke="#a73a19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#session-en-wide-light-arr-acc)"/>
-<text x="612" y="384" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19" text-anchor="middle">NEXT CHAT (CLAUDE, CODEX, OR ANTIGRAVITY) STARTS HERE</text>
+<text x="612" y="384" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#a73a19" text-anchor="middle">NEXT CHAT (SAME OR DIFFERENT AI APP) STARTS HERE</text>
 <rect x="16" y="80" width="216" height="140" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="30" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" fill="#6b7280">ONCE | START PROJECT</text>
 <text x="30" y="130" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13" font-weight="700" fill="#a73a19">project-logbook setup</text>
