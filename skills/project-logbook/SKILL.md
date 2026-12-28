@@ -14,10 +14,11 @@ A project that lasts many sessions needs files that let a new agent continue wit
 
 If the request fits neither, say what the two commands do and ask which one is meant.
 
-Four rules hold for both commands:
+Five rules hold for both commands:
 
 - **The user decides.** Show what you propose and wait for a clear yes before you create, move or change any file.
 - **Use the user's language.** Follow a language preference the app has given you; otherwise use the language of the user's messages; otherwise English.
+- **Write so that the user can act on it.** Say that you are using `project-logbook`. Use full sentences, explain every code or file name once, and end with what you need from the user and how they can answer.
 - **See that the check script ran.** It always prints a line that starts with `Checked:`. Without that line, try `python3` or `py` instead of `python`. If none of them works, report a partial check. Manually inspect the records, dates and conflict copies and say what remains unverified.
 - **Read text files as UTF-8.** Windows PowerShell needs `Get-Content -Raw -Encoding UTF8`. Without it, correct accented letters look damaged.
 
@@ -28,29 +29,41 @@ Four rules hold for both commands:
 Confirm the project's top folder with the user if it is not obvious. Then list its contents two levels deep and read any brief, plan or README.
 
 - If a logbook already exists, offer `check`. If only some records exist, explain what is missing and propose a repair. Inspect all target paths for collisions. Never silently replace existing material.
-- **If the project is already under way, stop here, read `references/running-project.md` in this skill's folder and follow it instead of steps 2 to 6.** One of these signs is enough: work files from different days, a progress or handoff note, or a rule file such as `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. A folder that holds only a brief, a plan or material for later work is a new project.
+- **Read `references/conversation.md` in this skill's folder before you write to the user.** It says how to introduce the skill, show what you found and ask. If you write in Vietnamese, also read `references/conversation.vi.md`. Read each page with a command of its own and to its end, because some apps cut long output in the middle.
+- **If the project is already under way, stop here, read `references/running-project.md` in the same folder and follow it instead of steps 2 to 6.** One of these signs is enough: work files from different days, a progress or handoff note, or a rule file such as `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. A folder that holds only a brief, a plan or material for later work is a new project.
 
 Done when you can say whether the project is new or under way, and which answers of step 2 the files already give.
 
 ### 2. Interview
 
-Ask at most two rounds of questions. Leave out every question that step 1 answered, and state what you found instead. Number the questions and give each one a recommended answer, so that the user can reply "yes to all" or "1 yes, 2 no, because...". Facts are yours to find; decisions are the user's.
+Follow `references/conversation.md`: introduce the skill, show what you found, then ask one complete question in each message and wait for the answer. Facts are yours to find; decisions are the user's. Every question has this shape, in the user's language, also when your app tells you to answer briefly. Only the one that asks whether your picture of the project is right needs no reason and no choices, but it has its number too:
 
-**Round 1: the project**
+```markdown
+**Question 2 of 4: {the question, in one sentence}**
 
-1. What is the project, and what is its goal?
-2. What are the final products, who will use them, and by when? Is there a style guide or a template that they must follow?
-3. What are the main activities, in the order they will happen?
-4. Which languages should be used for (a) our conversation, (b) the project records and (c) the final products? Recommend them from the user's messages, files and known preferences, and say what the recommendation rests on. With no evidence, recommend English.
-5. Which AI apps and which computers will work on it, is the folder synced (Dropbox, OneDrive, Google Drive, Git), and does anyone else use it? Say what you can see from the folder's path and files, and ask about the rest without guessing. Propose the local time zone for the project and confirm it if several computers are involved.
+**Why I ask:** {what you saw in which file, and what goes wrong without an answer}
 
-**Round 2: the rules.** Ask this only after round 1 is answered.
+- **A. {choice} (my suggestion).** {why, and what you will do}
+- **B. {choice}.** {what you will do}
 
-6. Is this folder list right? Give one line of reason for each folder (see below).
-7. What must never be changed, shared or sent out?
-8. What may the agent do alone, and what needs your approval first? Recommend that deleting, sending or publishing anything, and changing original material, always need approval.
+{How to answer. "Yes" accepts the suggestion.}
+```
 
-If the goal is still unclear after round 1, stop the setup. Tell the user that the idea needs to be settled first, and suggest the `grill-me` skill if it is installed.
+Settle these points in this order. Do not ask about a point that a file or an earlier answer has settled: say what you understood and let the user correct it.
+
+1. **The project.** What is its goal? What are the final products, who will use them, and by when? Is there a style guide or a template that they must follow? Show your understanding, with guesses marked as guesses, and ask whether it is right.
+2. **The work and its folders.** What are the main activities, in the order they will happen? Propose the folders that follow from them, with one line of reason for each (see below).
+3. **The limits.** What must never be changed, shared or sent out? What may the agent do alone, and what needs the user's approval first? Recommend that deleting, sending or publishing anything, and changing original material, always need approval.
+
+**Assumptions.** You need these too, but they seldom need a question. State them in the draft message, each with what it rests on, and let the user correct them:
+
+- the languages of (a) the conversation, (b) the project records and (c) the final products. Go by the user's messages, files and known preferences;
+- the AI apps and computers, whether the folder is synced (Dropbox, OneDrive, Google Drive, Git), and whether anyone else uses it. Go by the folder's path and files. Without a sign of another app or computer, assume only this one and say so;
+- the local time zone.
+
+Ask about one of them in a message of its own if the evidence disagrees, or if you have none for a language. In that case recommend English.
+
+If the goal is still unclear after the first question, stop the setup. Tell the user that the idea needs to be settled first, and suggest the `grill-me` skill if it is installed.
 
 **How to propose folders.** Only `00_admin` is the same in every project. Work out the others from the answers:
 
@@ -62,17 +75,17 @@ If the goal is still unclear after round 1, stop the setup. Tell the user that t
 
 Work the list out afresh each time. A survey study, a training course and a software tool should end up with clearly different folders.
 
-Done when every question has an answer from the user or from a file.
+Done when every point has an answer from the user or from a file, or stands in your list of assumptions.
 
 ### 3. Show the draft
 
 Start from `assets/AGENTS.md` in this skill's folder and fill in the answers. If the records are not in English, translate it sentence by sentence:
 
 - Keep every heading, bullet and numbered step, in the same order and just as strict: "never" stays "never". Do not summarise, merge or reword a rule. Leave out only the section "Accented letters on Windows", and only if no Windows computer works on the project.
-- Do not translate file names, paths, the pattern for note names, or the four labels that the check script reads: `Status:`, `Latest session note:`, `Check skips:` and `Logbook version:`, with the values `open`, `closed` and `none` after them.
+- Do not translate file names, paths, the pattern for note names, or the four labels that the check script reads: `Status:`, `Latest session note:`, `Check skips:` and `Logbook version:`, with the values `open`, `closed` and `none` after them. Everything else is translated, also the headings and the word "none" in the summaries.
 - Compare the draft with the template line by line and restore every rule that is missing or weaker.
 
-Show the user the whole text. Then list every folder and file you will create. List each move, replacement and how existing content will be preserved. Explain which folders are deferred. Ask for approval in a paragraph of its own.
+Show the user, in one message: every folder and file you will create, with its purpose; each move or replacement, and how existing content will be preserved; the folders that are deferred; your assumptions; and the whole text of `AGENTS.md`. Ask for approval in a paragraph of its own.
 
 Done when the user has said yes to this draft.
 

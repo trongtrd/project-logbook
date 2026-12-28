@@ -1,6 +1,10 @@
 # Changes to the logbook rules
 
-The newest version comes first. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`. In a project with `00_admin/SESSIONS.md`, the session rules stand in that file and the new text is in `assets/SESSIONS.md` and `assets/START_HERE.md`.
+The newest version comes first. A number with three parts, such as 1.3.1, changes only the skill and leaves the rules of every project as they are. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`. In a project with `00_admin/SESSIONS.md`, the session rules stand in that file and the new text is in `assets/SESSIONS.md` and `assets/START_HERE.md`.
+
+## 1.3.1 (2026-12-28)
+
+Nothing to change in a project that already has a logbook: its rules and its check script stay at 1.3. Only the conversation during `setup` is new. The agent now says that it uses `project-logbook`, shows the project and its folders before it asks, and asks one complete question in each message. `references/conversation.md` and `references/conversation.vi.md` hold the model.
 
 ## 1.3 (2026-12-28)
 

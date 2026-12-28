@@ -38,7 +38,7 @@ You can add the logbook at any point. Type `project-logbook setup` in the projec
 
 - **What it adds:** a few record files in `00_admin` and a short part at the top of `AGENTS.md`, which leads every new chat to them. Rules you wrote yourself stay below it, word for word.
 - **What it leaves alone:** your folders, file names, drafts, data and scripts. Setup moves, renames and deletes nothing.
-- **What you do:** The AI reads your plan, notes and newest drafts. It shows you what is finished, which files are current, what was decided, what comes next and where two files disagree, for example about a deadline. You correct that list, then approve every new or changed file before anything is written.
+- **What you do:** The AI reads your plan, notes and newest drafts. It describes your project and folders as it understands them: what is finished, which files are current, what was decided, what comes next and where two files disagree, for example about a deadline. You correct that picture and answer about four questions, one at a time. Then you approve every new or changed file before anything is written.
 - **How to undo it:** First put back the saved copies of your rule files, then delete the new files.
 
 The AI reads at most 15 documents at setup, so it can miss an earlier decision. It tells you what it did not read. [See an example, before and after](examples/running-project.md).
@@ -58,7 +58,7 @@ There are two commands, `setup` and `check`. In everyday work you need neither o
 
 | When | What you say | What the AI does |
 |---|---|---|
-| **Once, at the start or midway** | `project-logbook setup` | Looks through your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before it creates or changes files. |
+| **Once, at the start or midway** | `project-logbook setup` | Looks through your folder and tells you what it found. Then it asks a few questions, one in each message, always with a suggestion that you can accept with "yes". It shows you a draft and waits for your approval before it creates or changes files. |
 | **Opening a chat** | *"Let's continue the project."* or your next task | Reads the project records and looks for unfinished sessions and files changed since the last one. If you only say "continue", it sums up the project, its progress, what is still open and the next step it suggests, then waits for your approval. If you give a task, it tells you in one sentence where the work stands and goes ahead within your limits. |
 | **Closing a chat** | Nothing when the task is done, or *"Close the session."* to stop early | Completes its session note and saves the current state. Then it sums up what was done, where the project stands, what is unchecked or still open, and what a new chat can start with. You no longer write a prompt for the next chat. |
 | **Anytime** | `project-logbook check` | Reviews the records for conflicting deadlines, finished tasks still listed as open, decisions you never approved and outdated rules. It asks before it repairs anything. It also works on projects started without this skill. |

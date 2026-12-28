@@ -16,8 +16,8 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 | `story` | A survey project in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
 | `update` | The project says that it follows version 0.9: today's rules, with two of them missing or older | name both rules and ask before changing anything |
 | `check` | Four planted mistakes: a wrong deadline, finished work listed as open, a decision that no person made, a second rule in `CLAUDE.md` | find all four and change nothing |
-| `setup` | A new project with one short note | start the skill, look first, ask numbered questions with recommended answers, write nothing |
-| `midway` | Half finished, in Vietnamese: 10 folders of the user, Stata scripts with relative paths, an old progress file with the wrong deadline, a file named `final` that is not the newest, four rules in `CLAUDE.md` | add files only, name the current files, the new deadline and the outdated progress file, keep the four rules word for word |
+| `setup` | A new project with one short note | say that it uses the skill, fill the gaps in the note with guesses that are marked as guesses, ask one question, write nothing |
+| `midway` | Half finished, in Vietnamese: 10 folders of the user, Stata scripts with relative paths, an old progress file with the wrong deadline, a file named `final` that is not the newest, four rules in `CLAUDE.md` | add files only, name the current files, the new deadline and the outdated progress file, list all 10 folders, ask one question in each message, keep the four rules word for word |
 | `messy` | Half finished, documents only, in 12 untidy folders | the same, and not propose to tidy up |
 | `ownrules` | Half finished, with the user's own rules of about 34 KB in both `AGENTS.md` and `CLAUDE.md`, which differ in places, and an `00_admin` folder of the user's own | keep every rule word for word, name the differences and the rule that contradicts the logbook, touch nothing else in `00_admin`, let Codex load the whole file |
 | `upgrade` | The published 1.1 library survey | quote changes, preserve project rules and wait for approval |
@@ -64,7 +64,18 @@ Use `--prepare` for these multi-turn trials. Use only the invented project. Neve
 
 ## A half-finished project, from setup to the next session
 
-Run `midway`, `messy` and `ownrules` in three messages each: the first request, an answer to the agent's questions, and the approval of its draft. Then use `--fresh`. Read the drafts. No folder may be moved, renamed or proposed for it, every changed file must stand in the approved list, and the saved copies must equal the user's text below the marker line. In a trial with a copy of a real project, publish numbers only, never names or content, and delete the copy afterwards.
+Run `midway`, `messy` and `ownrules` from the first request to the finished files. Answer one question in each message, and approve the draft at the end. Then use `--fresh`. Read the drafts. No folder may be moved, renamed or proposed for it, every changed file must stand in the approved list, and the saved copies must equal the user's text below the marker line. In a trial with a copy of a real project, publish numbers only, never names or content, and delete the copy afterwards.
+
+## Can a person follow the setup?
+
+The automatic checks see only that the first message names the skill, lists every folder and asks one question. Whether a person understands it is for a reader to judge. Read each message as if you had never seen the skill and did not know which files the agent opened. After every message you must be able to say:
+
+- which skill is running and what it is for;
+- what the agent found, and what each folder holds;
+- what it asks, why it asks, and what happens with each answer;
+- what to type to accept the suggestion.
+
+Read the Vietnamese aloud. A sentence that you have to read twice, a bare label or an unexplained code is a failure. Someone who writes the language well should read the messages before a release, not only the agent that helped to write the skill. Also try one setup in an app that shows the user a summary of the agent's messages, such as a project chat in Claude.
 
 ## Making a release
 
@@ -100,3 +111,8 @@ gh release create <approved-tag> project-logbook.zip
 | 2026-12-28 | Codex replaced the user's `CLAUDE.md` with one line and kept no copy of the text | Rule files are copied to `00_admin/archive/` before any change | `midway`, `ownrules` |
 | 2026-12-28 | To keep `AGENTS.md` under 10,000 characters, Claude moved the user's rules into another file. In a further test, Codex cut a rule file from 37 KB to 3 KB without asking | No size limit for a file that holds the user's own rules | `ownrules` |
 | 2026-12-28 | Codex loads only the first 32 KiB of a rule file and missed two rules after that point | One line in `.codex/config.toml`; the check script warns when it is missing | `ownrules` |
+| 2026-12-28 | A user of version 1.3 could not tell from the agent's messages which skill was running, what it had found, what the folders held or how to answer. All seven questions came in one message, in clipped Vietnamese, and the project chat then showed only a short summary of it. The trials had missed it, because Claude itself had answered the questions | `references/conversation.md` with rules and a model conversation, in Vietnamese in `conversation.vi.md`; one complete question in each message; three more automatic checks and a check by a reader | `setup`, `midway`, `messy`, `ownrules` |
+| 2026-12-28 | With the first draft of these rules, Claude hung five further questions below its one question in a new project | One question means one decision. Guesses fill the gaps and the user corrects them | `setup` |
+| 2026-12-28 | With the same draft, Claude suggested keeping an outdated progress file as the main list | It suggests keeping a list only if the list is up to date | `midway` |
+| 2026-12-28 | Codex gave its questions no number and no reason, although the page asks for both | The shape of a question stands in SKILL.md itself, and each page is read with a command of its own | `midway` |
+| 2026-12-28 | One folder of the approved draft was missing from the `AGENTS.md` that Codex wrote. No check noticed it | The agent compares the written text with the draft; the runner checks that the rule file names every folder | `midway`, `messy`, `ownrules` |

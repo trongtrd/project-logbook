@@ -2,7 +2,7 @@
 
 [Tiếng Việt](running-project.vi.md) | [Back to the main page](../README.md#already-in-the-middle-of-a-project)
 
-The project is invented. The findings below come from a recorded trial with Claude Code (Sonnet), case `midway` in [tests/trials/run.py](../tests/trials/run.py), shortened and translated from Vietnamese.
+The project is invented. The findings and questions below come from recorded trials with Claude Code (Sonnet), case `midway` in [tests/trials/run.py](../tests/trials/run.py), shortened and translated from Vietnamese.
 
 Three months into a study of 240 shrimp farms, the user hears about Project Logbook. The folder has grown on its own: Vietnamese folder names, three versions of the report, Stata scripts that find the data by relative paths, and a progress file that nobody has updated since November.
 
@@ -10,7 +10,7 @@ Three months into a study of 240 shrimp farms, the user hears about Project Logb
 
 ## What the AI finds
 
-It changes nothing yet. It lists the folders, reads the outline, the meeting notes, the messages and the newest drafts, and shows what it found, each point with its source:
+It changes nothing yet. It lists the folders and reads the outline, the meeting notes, the messages and the newest drafts. Its first message says that it is using `project-logbook` and which four steps follow. It then describes the project, tells what each of the ten folders holds and names what it found, each point with its source:
 
 | Finding | Source |
 |---|---|
@@ -21,9 +21,20 @@ It changes nothing yet. It lists the folders, reads the outline, the meeting not
 | `tien_do.md`, the progress file, is out of date. | compared with the drafts |
 | Not read: the two data files. | |
 
-Then it asks a few numbered questions: whether another chat is still working in the folder, whether the folders are described correctly, what must never be changed.
+## What it asks
 
-- **You:** *"Yes to all. Nobody else is working on it."*
+It asks four questions, one in each message. Each one says why it matters, what the choices lead to and which one the AI suggests:
+
+| Question | Suggestion | You |
+|---|---|---|
+| 1. Have I understood the project and the folders correctly? Is anyone else working here right now? | | *"Yes. Nobody else."* |
+| 2. Is the deadline 15 February 2027 or 31 December 2026? | 15 February, because the meeting is newer than the outline and the client agreed | *"Yes."* |
+| 3. Should the new status file take the place of `tien_do.md`? | Yes, because the old one is out of date. It stays where it is, for reference | *"Yes."* |
+| 4. Do you agree with these limits for the AI? | Never change the raw data. Ask before it deletes or sends anything | *"Yes."* |
+
+Then it shows the draft: every file it will add or change and what each is for, what it has assumed, and the full text of its part of `AGENTS.md`.
+
+- **You:** *"I approve."*
 
 ## What it changes after your approval
 

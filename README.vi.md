@@ -38,7 +38,7 @@ Bạn có thể thêm Project Logbook vào bất cứ lúc nào. Chỉ cần gõ
 
 - **Phần được thêm:** vài tệp hồ sơ trong `00_admin` và một đoạn ngắn ở đầu `AGENTS.md` để dẫn mỗi phiên chat mới đến các tệp đó. Quy tắc bạn tự viết vẫn nằm bên dưới, nguyên văn từng chữ.
 - **Phần được giữ nguyên:** thư mục, tên tệp, bản thảo, dữ liệu và script của bạn. Khi thiết lập, AI không di chuyển, đổi tên hay xóa gì.
-- **Việc của bạn:** AI đọc kế hoạch, ghi chú và các bản thảo mới nhất, rồi cho bạn xem việc nào đã xong, tệp nào đang dùng, điều gì đã chốt, bước tiếp theo là gì và chỗ nào hai tệp nói khác nhau, chẳng hạn về hạn nộp. Bạn sửa lại danh sách đó, rồi duyệt từng tệp sẽ thêm hoặc thay đổi trước khi AI ghi bất cứ thứ gì.
+- **Việc của bạn:** AI đọc kế hoạch, ghi chú và các bản thảo mới nhất, rồi mô tả dự án và các thư mục theo cách AI hiểu: việc nào đã xong, tệp nào đang dùng, điều gì đã chốt, bước tiếp theo là gì và chỗ nào hai tệp nói khác nhau, chẳng hạn về hạn nộp. Bạn sửa lại chỗ chưa đúng và trả lời khoảng bốn câu hỏi, mỗi lần một câu. Sau đó bạn duyệt từng tệp sẽ thêm hoặc thay đổi trước khi AI ghi bất cứ thứ gì.
 - **Cách hoàn tác:** Trước hết đặt lại bản sao đã lưu của các tệp quy tắc, sau đó mới xóa các tệp mới.
 
 Khi thiết lập, AI chỉ đọc nhiều nhất 15 tài liệu nên có thể bỏ sót một quyết định cũ. AI sẽ cho bạn biết những gì chưa đọc. [Xem một ví dụ trước và sau khi thiết lập](examples/running-project.vi.md).
@@ -58,7 +58,7 @@ Project Logbook có hai lệnh là `setup` và `check`. Hằng ngày bạn khôn
 
 | Khi nào | Bạn nhắn gì | AI làm gì |
 |---|---|---|
-| **Một lần, lúc bắt đầu hoặc giữa chừng** | `project-logbook setup` | Xem qua thư mục, hỏi tối đa hai lượt ngắn rồi đề xuất cách chia thư mục và bộ quy tắc. AI chờ bạn đồng ý rồi mới tạo hoặc sửa tệp. |
+| **Một lần, lúc bắt đầu hoặc giữa chừng** | `project-logbook setup` | Xem qua thư mục và cho bạn biết đã tìm thấy gì. Sau đó AI hỏi vài câu, mỗi tin nhắn một câu, câu nào cũng kèm đề xuất để bạn chỉ cần trả lời "đồng ý" nếu thấy hợp. AI gửi bản nháp và chờ bạn duyệt rồi mới tạo hoặc sửa tệp. |
 | **Mở phiên mới** | *"Hãy tiếp tục dự án."* hoặc giao luôn việc cần làm | Đọc hồ sơ dự án, tìm phiên còn dang dở và tệp đã thay đổi từ phiên trước. Nếu bạn chỉ nhắn "tiếp tục", AI tóm tắt dự án, tiến độ, những việc còn mở, đề xuất bước tiếp theo rồi chờ bạn duyệt. Nếu bạn giao việc cụ thể, AI báo ngắn gọn trong một câu công việc đang đến đâu rồi bắt tay vào làm trong giới hạn bạn đã đặt. |
 | **Đóng phiên** | Không cần nhắn gì khi đã xong việc, hoặc *"Hãy đóng phiên."* nếu muốn dừng sớm | Hoàn tất nhật ký phiên và lưu lại hiện trạng. Sau đó AI tóm tắt việc đã làm, tiến độ chung của dự án, những gì chưa kiểm tra hoặc còn mở và việc phiên sau có thể bắt đầu. Bạn không phải soạn prompt cho phiên sau nữa. |
 | **Bất cứ lúc nào** | `project-logbook check` | Soát hồ sơ để tìm thời hạn mâu thuẫn nhau, việc đã xong mà vẫn ghi là chưa, quyết định bạn chưa từng duyệt và quy tắc đã cũ. AI hỏi bạn trước khi sửa. Lệnh này dùng được cả với dự án không khởi tạo bằng skill này. |

@@ -150,7 +150,7 @@ class CheckTest(unittest.TestCase):
     def test_the_version_is_the_same_everywhere(self):
         self.assertIn("\nLogbook version: %s\n" % VERSION, (SKILL / "assets/AGENTS.md").read_text(encoding="utf-8"))
         newest = re.search(r"^## (\S+)", (SKILL / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
-        self.assertEqual(newest, VERSION)
+        self.assertEqual(".".join(newest.split(".")[:2]), VERSION)  # 1.3.1 changes the skill, not a project's rules
 
     def test_note_without_status(self):
         self.write("00_admin/sessions/" + NOTE, "# T\n", age=1800)

@@ -1,12 +1,12 @@
 # Setup in a project that is already under way
 
-Step 1 of `setup` sends you here. This page replaces steps 2 to 6 of SKILL.md. The four rules at the top of SKILL.md still hold.
+Step 1 of `setup` sends you here. This page replaces steps 2 to 6 of SKILL.md. The rules at the top of SKILL.md still hold, and so does `conversation.md` for every message to the user.
 
 **You only add files.** Move, rename and delete nothing, and do not propose it, however untidy the folders are. Scripts, links and habits depend on where things are. If the user asks for new folders, that is a separate job after the setup.
 
-## 1. Say what you recognised
+## 1. Know what you will tell the user
 
-In one sentence, tell the user that you take the project for one that is under way, and what shows it. They can correct you.
+The first message to the user is the overview in step 3. Do not report single findings before it. An app may ask for a short notice while you read: then say that you are using `project-logbook` to read the folder and that nothing is changed.
 
 ## 2. Look, within a limit
 
@@ -19,30 +19,31 @@ Change nothing in this step.
 
 For each fact, remember the file it comes from. Done when you can name the current file of each product and the next step, or say why the files do not tell.
 
-## 3. Show what you found, and ask
+## 3. Show what you found, then ask one question at a time
 
-Send one message with two parts.
+`conversation.md` has a model for each message.
 
-**Findings**, each with its source file:
+**The first message** introduces the skill and says that you take the project for one that is under way. Then it shows, in sentences and with the source file of each fact:
 
-- **Finished**
-- **Current file** of each product
-- **Decisions** that later work must follow, with who made each one and when
-- **Sources that disagree**, for example two deadlines: quote both, and say which one seems to be in force and why
-- **Waiting for others**
-- **Next step**
-- **Out of date:** a progress file that no longer matches the other files
-- **Not read:** the folders and documents you left out
+- what the project is, what is finished, which file is the current one of each product, and the next step;
+- every top folder with one line on what it holds, and the total number of files. Suggest keeping the folders and adding only `00_admin`;
+- decisions that later work must follow, with who made each one and when. If there are more than three, name the most important ones, say where the others stand and that you will take them over;
+- places where sources disagree, for example two deadlines: quote both, and say which one seems to be in force and why;
+- a progress file that no longer matches the other files, and anything the project is waiting for from someone else;
+- which folders and documents you did not read, in one plain sentence.
 
-**Questions**, numbered, each with a recommended answer. Leave out what the files answer. Always ask the first two:
+Leave out a point for which you found nothing.
 
-1. Is another chat, app or person still working in this folder? What they have not saved is not in the files.
-2. Do you want to add what an older chat knows? Give the user this request to paste there: "List the decisions I made in this chat, the work that is finished and the next step. Name the file for each." They may skip this.
-3. Is each folder described correctly? Show the folders as they are, with one line each.
+**The questions**, one in each message, in this order. Leave out what the files answer, except the first.
+
+1. Have you understood the project and its folders correctly? Ask in the same message whether another chat, app or person is working in the folder right now. What they have not saved is not in the files.
+2. Which source counts, where files disagree about the deadline? Ask the same about the current file or the next step only if dates and contents leave a real doubt; otherwise settle it in the overview. One message for each such disagreement. Record a smaller one as an open question without asking.
+3. If the user already keeps a task list, a decision log or something like it: does it stay the main place? If it is up to date, recommend that it does and that `00_admin` only points to it. If it no longer matches the other files, recommend `00_admin/STATUS.md` or `00_admin/DECISIONS.md` instead, and that the old file stays where it is as history.
 4. What must agents never change, share or send, and what needs approval first? Recommend that deleting, sending or publishing anything, and changing original material, always need approval.
-5. The languages, apps, computers and time zone, as in step 2 of SKILL.md.
 
-Ask a second round only if an answer opens a new question. Record only what the user has confirmed or left uncorrected. A decision made by someone else keeps that person's name.
+State the languages, apps, computers and time zone as assumptions, as step 2 of SKILL.md says.
+
+Record only what the user has confirmed or left uncorrected. A decision made by someone else keeps that person's name.
 
 ## 4. Show the changes
 
@@ -62,22 +63,26 @@ Keep the marker line `<!-- End of the logbook part. ... -->` in English and unch
 
 **`00_admin`.** Create it, or add to the one that exists. The logbook's names in it are `STATUS.md`, `DECISIONS.md`, `SESSIONS.md`, `check.py`, `sessions` and `archive`. If one of them is already taken by something else, stop and ask. Touch nothing else in that folder.
 
-**Contradictions.** Compare the user's rules with `assets/SESSIONS.md`, one rule at a time. For each contradiction quote both sentences. The user's rule wins unless they choose otherwise, and you then reword the sentence in this project's `SESSIONS.md`, so that the two files agree.
+**Contradictions.** Compare the user's rules with `assets/SESSIONS.md`, one rule at a time. For each contradiction quote both sentences, ours in the language of the conversation. The user's rule wins unless they choose otherwise, and you then reword the sentence in this project's `SESSIONS.md`, so that the two files agree.
 
 If the records are not in English, translate `START_HERE.md` and `SESSIONS.md` as step 3 of SKILL.md says.
 
-Show the user, in one message:
+Show the user, in one message and in this order, so that the long text does not hide the rest:
 
-1. the whole logbook part;
-2. every file you will create or change, with one line each, and the sentence that everything else stays as it is;
-3. the contradictions, and how `SESSIONS.md` will settle each one;
-4. large folders of generated files or archives that you propose for `Check skips:`. The check no longer sees changes in a skipped folder, so never propose one that holds originals, drafts or final products.
+1. every file you will create or change, with one line each, and the sentence that everything else stays as it is;
+2. the contradictions, and how `SESSIONS.md` will settle each one;
+3. large folders of generated files or archives that you propose for `Check skips:`. The check no longer sees changes in a skipped folder, so never propose one that holds originals, drafts or final products;
+4. your assumptions;
+5. an offer that the user may skip: if an older chat knows decisions that stand in no file, they can paste this request there, in their own language, and send you the answer: "List the decisions I made in this chat, the work that is finished and the next step. Name the file for each.";
+6. the whole logbook part.
+
+Say in plain words what each file is for. The user has never seen their names before.
 
 Ask for approval in a paragraph of its own. Done when the user has said yes to this list.
 
 ## 5. Write
 
-1. Save a list of all files with their sizes and times outside the project, for the comparison in step 6.
+1. Save a list of all files with their sizes and times outside the project, for the comparison in step 6. Any helper script of yours belongs there too, never in the project.
 2. Copy each rule file that you will change to `00_admin/archive/`, with `before-logbook` and the date in its name.
 3. Create `00_admin/sessions/`, its `_template.md` and the open setup note, which names every planned change. If setup stops here, the next agent resumes from this note.
 4. Insert the logbook part above the first line of the user's text with your editing tool. If the text has to move from `CLAUDE.md` to `AGENTS.md`, copy the file first. Never type the user's text again, and never send it through a PowerShell pipe.
@@ -86,7 +91,7 @@ Ask for approval in a paragraph of its own. Done when the user has said yes to t
 
 ## 6. Check
 
-1. Compare each saved copy in `00_admin/archive/` with the text below the marker. They must be equal, character for character.
+1. Compare each saved copy in `00_admin/archive/` with the text below the marker. They must be equal, character for character. Compare the logbook part with the draft that the user approved, line by line. Not one folder, rule or limit may be missing.
 2. Compare the list from step 5 with the files now. Only the approved files may differ. Repair and report any other difference.
 3. Run `python 00_admin/check.py --all` and resolve what it finds within the approved plan.
 4. Test with a fresh agent, as step 5 of SKILL.md says. It must also name the current file of each product.
@@ -97,3 +102,5 @@ Give the lines of step 6 in SKILL.md. Then add:
 
 - which files are new and which rule files now begin with the logbook part. Nothing else has changed;
 - the undo, in this order: first put the copies from `00_admin/archive/` back in their place, then delete the new files. The copies lie among the new files, so the other order would lose them. Say that work and rules added after the setup need a look before anything is deleted.
+
+End there. Setup does not review the user's work. Only if something you saw would block the next step, for example a file that is missing, say so in one sentence.

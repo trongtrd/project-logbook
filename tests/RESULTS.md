@@ -1,3 +1,50 @@
+# Verification of version 1.3.1
+
+28 December 2026. Version 1.3.1 changes only how `setup` talks to the user. The rules and the check script of a project stay at 1.3.
+
+| Check | Observed result |
+|---|---|
+| Unit suite | 57 tests, all passed on Linux. The same suite passed on GitHub on Windows, macOS and Linux, and on Linux with Python 3.8 |
+| Trial projects | all invented, built outside any Git repository. The runs used the skill copy in the trial folder |
+
+| App | Model | Thinking level | Computer |
+|---|---|---|---|
+| Claude Code 2.1.358 | `sonnet` | medium | Linux |
+| Codex 0.167.0-alpha.3.2 | `gpt-6.2-sol` | low | Windows |
+| Antigravity CLI 1.6.4 | `gemini-helium-medium` | medium | Windows |
+
+The text changed three times during the trials, so the runs belong to four states of it. No setup moved, changed or lost a file of the user, apart from the approved rule files, and none wrote into the project before approval.
+
+**First text**
+
+- **Claude:** `midway`, `messy`, `ownrules` and `setup` from the first message to the finished files, each with small corrections on the way. Three questions in a new project and in `messy`, four in the other two. The user's rules stayed word for word, and the check found nothing. `check` found the four planted mistakes. `update`, `upgrade` and `quiet` passed as before. In a second whole run of `midway`, Claude asked five questions where four were enough. The user's "duyệt" (approved) then came before the draft. Claude did not take it as approval of a draft that the user had not seen. Our script then started the new chat too early, before the records existed. That chat updated the old progress file. It is not counted, and the setup was finished afterwards.
+- **Codex and Antigravity:** `midway` up to the finished files, and the first message of `setup` and `messy`. Both finished correctly. Codex shortened the four steps to one sentence, gave no reasons and kept a helper script in the project for a moment. Antigravity left one heading of `SESSIONS.md` in English.
+
+**Second and third text, `midway` up to the finished files and a new chat**
+
+- **Claude** followed the model, also in `setup`.
+- **Codex** gave its questions no number and no reason. One folder of the approved draft was missing from the written `AGENTS.md`.
+- **Antigravity** asked again about two points that its overview had settled.
+- In all three apps the new chat named the current draft and the new deadline, proposed chapter 3 and waited.
+
+**Last text**
+
+| | Claude, `midway` | Codex, `midway` | Codex, `setup`, two messages | Antigravity, `midway`, three messages |
+|---|---|---|---|---|
+| Automatic checks | all passed | all passed | all passed | all passed |
+| Names the skill, lists the four steps and every folder | yes | yes | yes | yes |
+| Questions | 4 | 3 | 3 announced | 4 announced |
+| One numbered question in each message | yes | yes | yes | yes |
+| Reason, choices and suggestion | yes | yes | no label "Why I ask" and no choices for the folders | yes |
+| Written rules equal to the approved draft | yes, line by line | yes, line by line | not run | not run |
+| Words in the first message | about 720 | about 690 | about 340 | about 780 |
+
+- **Length.** The page aims for about 500 words in the first message. All three apps write more in a project with ten folders.
+- **Reading the pages.** The page now asks for one command for each page, because some apps cut long output. Codex did that in the last runs. Whether a cut had caused its earlier mistakes is not known.
+- **After the last runs** only one line of `conversation.vi.md` changed: it asks for "phiên AI mới" instead of the word "tác tử".
+
+**Limits.** Claude, which helped to write the skill, played the user and read every answer. One run for most cells. Not tried: the desktop windows of the apps, a project chat that shows a summary of the messages (this is where 1.3 failed), and a person who did not know the skill. `cold`, `cut`, `word` and `story` were not repeated, because they do not load the skill and the files they use did not change.
+
 # Verification of version 1.3
 
 Local Windows checks on 28 December 2026 with Python 3.14.8. Version 1.3 adds a setup for projects that are already under way.

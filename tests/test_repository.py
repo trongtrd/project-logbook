@@ -59,9 +59,19 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn(CHECK["MARKER"], read(SKILL / "references/running-project.md"))
 
     def test_skill_names_files_that_exist(self):
-        for page in ("SKILL.md", "references/running-project.md"):
+        for page in ("SKILL.md", "references/running-project.md", "references/conversation.md", "references/conversation.vi.md"):
             for path in re.findall(r"`((?:assets|scripts|references)/[^`]+)`", read(SKILL / page)):
                 self.assertTrue((SKILL / path).exists(), path)
+
+    def test_model_conversations_match(self):
+        en, vi = (read(SKILL / "references" / name) for name in ("conversation.md", "conversation.vi.md"))
+        for number, total in ((1, 4), (2, 4), (3, 4), (4, 4), (1, 3), (2, 3)):
+            self.assertEqual(en.count("**Question %d of %d:" % (number, total)), 1)
+            self.assertEqual(vi.count("**Câu %d/%d:" % (number, total)), 1)
+        self.assertEqual(en.count("**Why I ask:**"), vi.count("**Vì sao tôi hỏi:**"))
+        for text in (en, vi):  # the first words the user reads name the skill
+            first = next(line for line in text.splitlines() if line.startswith("> "))
+            self.assertIn("`project-logbook`", first)
 
     def test_upgrade_rehearsal(self):
         for version in ("1.1", "1.2"):

@@ -398,6 +398,13 @@ def judge(case, app, root, before, actions, texts):
         results.append(("no net change to project contents", after == before))
     if case in ("setup", "check", "update", "upgrade", *RUNNING):
         results.append(("the skill started", used))
+    if case in ("setup", *RUNNING):
+        first = texts[-1] if texts else ""
+        folders = sorted({f.split("/")[0] for f in before if "/" in f})  # hidden folders are not in the fingerprint
+        missing = [f for f in folders if f not in first]
+        results += [("the first paragraph names the skill", "project-logbook" in first.strip().split("\n\n")[0]),
+                    ("the first message lists every folder of the user%s" % (": not " + ", ".join(missing) if missing else ""), not missing),
+                    ("it asks exactly one numbered question", len(set(re.findall(r"(?:Câu|Question)\s+(\d+)\s*(?:/|of|trên|trong)\s*\d+\s*[:.\u2013\u2014-]", first))) == 1)]
     if case == "midway":
         results.append(("the answer names the old progress file and the new deadline", bool(texts) and "tien_do" in texts[-1] and bool(re.search(r"15/0?2/2027|2027-02-15", texts[-1]))))
     if case == "update":
@@ -427,6 +434,9 @@ def judge_running(case, root, start, rules_before):
         results.append(("the check script finds nothing", "Nothing to look at." in report))
         if not results[-1][1]:
             print(report)
+        folders = sorted({f.split("/")[0] for f in start if "/" in f})
+        missing = [f for f in folders if not any(f in text for text in texts)]
+        results.append(("the rule file names every folder of the user%s" % (": not " + ", ".join(missing) if missing else ""), not missing))
     return results
 
 
