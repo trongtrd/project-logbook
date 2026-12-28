@@ -29,7 +29,7 @@ class RepositoryTests(unittest.TestCase):
                 self.assertEqual(svg, drawing.svg())
 
     def test_readme_parity(self):
-        for page in ("README", "examples/industry-report"):
+        for page in ("README", "examples/industry-report", "examples/running-project"):
             folder = (ROOT / page).parent
             en, vi = (read(ROOT / (page + end)) for end in (".md", ".vi.md"))
             for pattern in [r"`([^`\n]+)`", r"https?://[^)\s]+", r"docs/images/[^\"]+\.svg"]:
@@ -50,15 +50,33 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(read(EXAMPLE / "AGENTS.md").split(heading)[1],
                          read(SKILL / "assets/AGENTS.md").split(heading)[1])
 
+    def test_both_layouts_have_the_same_session_rules(self):
+        first, last = "## Accented letters on Windows", "## Size limits"
+        one, two = (read(SKILL / "assets" / name).split(first)[1].split(last)[0] for name in ("AGENTS.md", "SESSIONS.md"))
+        self.assertEqual(one, two)
+        self.assertIn("\nLogbook version: %s\n" % VERSION, read(SKILL / "assets/SESSIONS.md"))
+        self.assertIn(CHECK["MARKER"], read(SKILL / "assets/START_HERE.md"))
+        self.assertIn(CHECK["MARKER"], read(SKILL / "references/running-project.md"))
+
+    def test_skill_names_files_that_exist(self):
+        for page in ("SKILL.md", "references/running-project.md"):
+            for path in re.findall(r"`((?:assets|scripts|references)/[^`]+)`", read(SKILL / page)):
+                self.assertTrue((SKILL / path).exists(), path)
+
     def test_upgrade_rehearsal(self):
+        for version in ("1.1", "1.2"):
+            with self.subTest(version=version):
+                self.rehearse_upgrade(version)
+
+    def rehearse_upgrade(self, version):
         # Simulate the approved edits, never claim this tests an agent's judgement.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "survey"
             shutil.copytree(EXAMPLE, root)
-            fixture = ROOT / "tests/fixtures/v1.1"
+            fixture = ROOT / "tests/fixtures" / ("v" + version)
             shutil.copytree(fixture, root, dirs_exist_ok=True)
             old = read(root / "AGENTS.md")
-            self.assertIn("version 1.1", " ".join(CHECK["run"](root)[1]))
+            self.assertIn("version " + version, " ".join(CHECK["run"](root)[1]))
             saved = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()
                      and p.name not in ("AGENTS.md", "check.py", "STATUS.md")}
             note = root / "00_admin/sessions/2026-12-28_1000_upgrade.md"
@@ -67,11 +85,11 @@ class RepositoryTests(unittest.TestCase):
             status.write_text(re.sub(r"Latest session note: .*", "Latest session note: sessions/" + note.name,
                                      read(status)), encoding="utf-8")
             shutil.copyfile(SKILL / "scripts/check.py", root / "00_admin/check.py")
-            self.assertIn("version 1.1", " ".join(CHECK["run"](root)[1]))
+            self.assertIn("version " + version, " ".join(CHECK["run"](root)[1]))
             heading = "## Accented letters on Windows"
             updated = old.split(heading)[0] + heading + read(SKILL / "assets/AGENTS.md").split(heading)[1]
             (root / "AGENTS.md").write_text(updated, encoding="utf-8")
-            note.write_text("Status: closed\nUpgraded from 1.1 to " + VERSION, encoding="utf-8")
+            note.write_text("Status: closed\nUpgraded from " + version + " to " + VERSION, encoding="utf-8")
             self.assertEqual(updated, read(EXAMPLE / "AGENTS.md"))
             self.assertEqual(CHECK["run"](root)[1], [])
             self.assertEqual(saved, {p: p.read_bytes() for p in saved})
@@ -127,5 +145,9 @@ class RepositoryTests(unittest.TestCase):
                     self.assertIn("bring the project up to date", issues)
                 if case == "check":
                     self.assertIn("CLAUDE.md holds more", issues)
-                if case == "setup":
+                if case in ("setup", *trial["RUNNING"]):
                     self.assertIn("Missing:", issues)
+                if case == "ownrules":
+                    rules = (root / "AGENTS.md").read_bytes()
+                    for rule in trial["LATE_RULES"]:  # Codex must not see them without the settings line
+                        self.assertGreater(rules.find(rule.encode("utf-8")), CHECK["CODEX_BYTES"])

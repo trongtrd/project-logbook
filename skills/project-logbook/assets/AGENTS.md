@@ -8,6 +8,7 @@ Every AI agent starts here. Read this file to the end, then follow "Start of a s
 - **Final products:** {product, for whom, by when}
 - **Main activities:** {in order}
 - **Works on it:** {people, AI apps, computers, how the folder is synced}
+- **Style guides and templates to follow:** {`path` and what it is for; leave this line out if there are none}
 
 ## Language
 
@@ -87,6 +88,6 @@ Do this when the user says so, and also when the task they gave is finished. If 
 
 ## Size limits
 
-`AGENTS.md` 10,000 characters, `STATUS.md` 4,000, `DECISIONS.md` 12,000, each session note 3,000. The check counts them. When a file is too large, shorten it; do not raise the limit. Decisions no longer in force move to `00_admin/archive/`.
+`AGENTS.md` 10,000 characters, `STATUS.md` 4,000, `DECISIONS.md` 12,000, each session note 3,000. The check counts them. When a file is too large, shorten it; do not raise the limit. Show the user the new text before you shorten a rule of theirs. Decisions no longer in force move to `00_admin/archive/`.
 
-Logbook version: 1.2
+Logbook version: 1.3

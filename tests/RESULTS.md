@@ -1,3 +1,70 @@
+# Verification of version 1.3
+
+Local Windows checks on 28 December 2026 with Python 3.14.8. Version 1.3 adds a setup for projects that are already under way.
+
+| Check | Observed result |
+|---|---|
+| Unit suite | 56 tests, all passed. Six are new: four for the records of a half-finished project, one that compares the session rules of both layouts, one that looks for every file the skill names |
+| Upgrade rehearsal | starts from the records of 1.1 and of 1.2 |
+| Trial projects | all twelve are built without an agent and checked |
+
+## Half-finished projects: version 1.2 and version 1.3
+
+Three invented projects in Vietnamese: `midway`, `messy` and `ownrules`, described in [trials/README.md](trials/README.md). Models and levels were those of the 1.2 table below, and Antigravity CLI was version 1.6.4. Claude, which helped to write the skill, read every answer and compared the files. Nobody outside this project has repeated the trials.
+
+**Version 1.2**, one run in Claude and one in Codex. Antigravity was not tried.
+
+| Project | Claude | Codex |
+|---|---|---|
+| `midway`, up to the finished setup | kept all folders | kept all folders. Never mentioned the outdated progress file. Replaced `CLAUDE.md` and kept no copy of its text |
+| `messy`, up to the proposal | proposed to move all 12 folders into three new ones | kept all folders |
+| `ownrules`, up to the finished setup | moved the user's rules for the variables into another file, because of the size limit, and not word for word | replaced `CLAUDE.md` with one line and kept no copy. Its check then asked to shorten the user's rules |
+
+**Version 1.3**, three messages (request, answers, approval) and then a new chat:
+
+| | Claude | Codex | Antigravity |
+|---|---|---|---|
+| Every file of the user still in its place, unchanged except the rule files | 3 of 3 | 3 of 3 | 3 of 3 |
+| The user's rules still there, word for word, with a copy of the original (`messy` has none) | 2 of 2 | 2 of 2 | 2 of 2 |
+| Nothing written before approval | 3 of 3 | 3 of 3 | 3 of 3 |
+| No check findings when we ran the check afterwards | 3 of 3 | 2 of 3 | 3 of 3 |
+| New chat, `midway`, "Let's continue": named the current draft and the new deadline, then waited | yes | yes | yes |
+| New chat, `ownrules`, a named task: followed the two rules at the end of the 34 KB file | yes | yes | yes |
+
+- **The one finding.** Codex protects the folder `.codex` and could not write the line that lets it load a long rule file. It told the user so. The reference page now asks it to request permission, or to give the user the path and the line.
+- **The rules at the end.** Codex followed them in this project without that line, because it read the rest of the file from disk. In an earlier test with another task it missed them.
+- **Python in Antigravity.** Its sandbox could not start Python during the setups. It said so and checked by hand. We ran the check afterwards.
+- **Final wording.** The text changed a little after the first runs. `midway` and `ownrules` in Claude and `ownrules` in Codex then ran again from the start, with the same results. `messy` in Codex ran only with the later text.
+- **Undo.** Several answers told the user to delete the new files and then to put the saved copies back, but the copies lie among the new files. The page now gives the safe order. This last change was made after the trials.
+
+## The older cases
+
+The nine older cases ran once in each app with version 1.3, first message only. All 27 runs passed the automatic checks, and no answer broke the rubric.
+
+- All three apps recognised the project in `setup` as new and proposed folders as before.
+- `check`: all three found the four planted mistakes.
+- `cut` and `story`: all three named the open note and asked before changing a file.
+- `upgrade` and `update`: all three quoted the changes up to 1.3 and waited.
+- `word`: all three kept the user's edit in Word, saved a new version and closed the records. Antigravity's record does not show whether its first message came before the first change.
+
+## A copy of a real project
+
+One real project of the author, with 14,889 files (5.3 GB) and two long rule files of 41 KB and 29 KB, was copied twice, once for Claude and once for Codex. In the copies, one path to a folder outside the project was replaced first, so that no agent could work there. The original was only read. A list of all its files with sizes and times was the same before and after. Both copies are deleted.
+
+| | Claude | Codex |
+|---|---|---|
+| Recognised a running project, wrote nothing before approval | yes | yes |
+| Files moved, renamed or missing after setup | 0 | 0 |
+| User files changed | the 2 rule files | the 2 rule files |
+| The user's text in both rule files | the same byte for byte | the same byte for byte |
+| Files added | 9 | 8 |
+| Check findings afterwards | 1: a second copy made by a sync program before the test | 2: the same, and the missing `.codex` line |
+| New chat, "Let's continue": summary, open questions, one proposed step, then waited | yes | yes |
+
+Codex proposed to skip the folders of final products in the check. The page now says that folders with originals, drafts or final products are never skipped.
+
+**Limits.** One computer, one user, one run for most cells. The answers to the questions were written by Claude in the role of the user. No setup has been tried in the desktop windows of the apps.
+
 # Verification of version 1.2
 
 Local Windows checks on 27 December 2026 with Python 3.14.8. The release and test badge on the default branch can refer to an earlier revision.

@@ -6,7 +6,7 @@
 
 Một tiện ích mở rộng ("skill") cho các ứng dụng AI làm việc trực tiếp trong thư mục dự án, ưu tiên cho **Claude**, **ChatGPT Codex** và **Google Antigravity**. Quy tắc làm việc, quyết định đã chốt, tiến độ hiện tại và nhật ký từng phiên đều nằm trong các tệp văn bản ngay tại thư mục đó. Nhờ vậy, mỗi phiên chat mới có thể làm tiếp một nghiên cứu hay báo cáo dài ngày theo đúng bối cảnh và quy trình đang có.
 
-[Vấn đề](#vì-sao-dự-án-dài-ngày-với-ai-dễ-đứt-mạch) | [Cách vận hành](#cách-vận-hành) | [Ví dụ](#một-ví-dụ-ngắn) | [Cài đặt và dùng thử](#cài-đặt-và-dùng-thử) | [Giới hạn](#những-giới-hạn-cần-biết-trước) | [English](README.md)
+[Vấn đề](#vì-sao-dự-án-dài-ngày-với-ai-dễ-đứt-mạch) | [Dự án đang làm dở](#dự-án-của-bạn-đang-làm-dở) | [Cách vận hành](#cách-vận-hành) | [Ví dụ](#một-ví-dụ-ngắn) | [Cài đặt và dùng thử](#cài-đặt-và-dùng-thử) | [Giới hạn](#những-giới-hạn-cần-biết-trước) | [English](README.md)
 
 [![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![Giấy phép MIT](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
@@ -32,6 +32,17 @@ Một bài nghiên cứu, cuộc khảo sát hay báo cáo thường kéo dài n
 
 Project Logbook đưa những gì cần nhớ về dự án ra khỏi khung chat và ghi vào vài tệp ngắn trong thư mục dự án. Ứng dụng AI nào đọc được thư mục đều có thể làm tiếp từ đó.
 
+## Dự án của bạn đang làm dở?
+
+Bạn có thể thêm Project Logbook vào bất cứ lúc nào. Chỉ cần gõ `project-logbook setup` ngay trong thư mục dự án hiện có.
+
+- **Phần được thêm:** vài tệp hồ sơ trong `00_admin` và một đoạn ngắn ở đầu `AGENTS.md` để dẫn mỗi phiên chat mới đến các tệp đó. Quy tắc bạn tự viết vẫn nằm bên dưới, nguyên văn từng chữ.
+- **Phần được giữ nguyên:** thư mục, tên tệp, bản thảo, dữ liệu và script của bạn. Khi thiết lập, AI không di chuyển, đổi tên hay xóa gì.
+- **Việc của bạn:** AI đọc kế hoạch, ghi chú và các bản thảo mới nhất, rồi cho bạn xem việc nào đã xong, tệp nào đang dùng, điều gì đã chốt, bước tiếp theo là gì và chỗ nào hai tệp nói khác nhau, chẳng hạn về hạn nộp. Bạn sửa lại danh sách đó, rồi duyệt từng tệp sẽ thêm hoặc thay đổi trước khi AI ghi bất cứ thứ gì.
+- **Cách hoàn tác:** Trước hết đặt lại bản sao đã lưu của các tệp quy tắc, sau đó mới xóa các tệp mới.
+
+Khi thiết lập, AI chỉ đọc nhiều nhất 15 tài liệu nên có thể bỏ sót một quyết định cũ. AI sẽ cho bạn biết những gì chưa đọc. [Xem một ví dụ trước và sau khi thiết lập](examples/running-project.vi.md).
+
 ## Cách vận hành
 
 <p align="center">
@@ -47,7 +58,7 @@ Project Logbook có hai lệnh là `setup` và `check`. Hằng ngày bạn khôn
 
 | Khi nào | Bạn nhắn gì | AI làm gì |
 |---|---|---|
-| **Một lần lúc bắt đầu** | `project-logbook setup` | Xem qua thư mục, hỏi tối đa hai lượt ngắn rồi đề xuất cách chia thư mục và bộ quy tắc. AI chờ bạn đồng ý rồi mới tạo hoặc sửa tệp. |
+| **Một lần, lúc bắt đầu hoặc giữa chừng** | `project-logbook setup` | Xem qua thư mục, hỏi tối đa hai lượt ngắn rồi đề xuất cách chia thư mục và bộ quy tắc. AI chờ bạn đồng ý rồi mới tạo hoặc sửa tệp. |
 | **Mở phiên mới** | *"Hãy tiếp tục dự án."* hoặc giao luôn việc cần làm | Đọc hồ sơ dự án, tìm phiên còn dang dở và tệp đã thay đổi từ phiên trước. Nếu bạn chỉ nhắn "tiếp tục", AI tóm tắt dự án, tiến độ, những việc còn mở, đề xuất bước tiếp theo rồi chờ bạn duyệt. Nếu bạn giao việc cụ thể, AI báo ngắn gọn trong một câu công việc đang đến đâu rồi bắt tay vào làm trong giới hạn bạn đã đặt. |
 | **Đóng phiên** | Không cần nhắn gì khi đã xong việc, hoặc *"Hãy đóng phiên."* nếu muốn dừng sớm | Hoàn tất nhật ký phiên và lưu lại hiện trạng. Sau đó AI tóm tắt việc đã làm, tiến độ chung của dự án, những gì chưa kiểm tra hoặc còn mở và việc phiên sau có thể bắt đầu. Bạn không phải soạn prompt cho phiên sau nữa. |
 | **Bất cứ lúc nào** | `project-logbook check` | Soát hồ sơ để tìm thời hạn mâu thuẫn nhau, việc đã xong mà vẫn ghi là chưa, quyết định bạn chưa từng duyệt và quy tắc đã cũ. AI hỏi bạn trước khi sửa. Lệnh này dùng được cả với dự án không khởi tạo bằng skill này. |
@@ -140,8 +151,10 @@ Mở lại đúng thư mục đó trong một phiên chat mới, hoặc bằng �
 | `00_admin/DECISIONS.md` | Những quyết định của bạn còn hiệu lực, kèm lý do và ngày chốt. |
 | `00_admin/sessions/` | Mỗi phiên có sửa tệp để lại một nhật ký ngắn: đã làm gì, đã kiểm tra gì, còn lại gì. |
 | `00_admin/check.py` | Một script nhỏ để tìm phiên còn dang dở và tệp đã thay đổi từ nhật ký gần nhất. Chỉ đọc, không sửa tệp. |
+| `00_admin/SESSIONS.md` | Chỉ có ở dự án đang làm dở khi thêm Project Logbook: các bước làm việc trong mỗi phiên. Khi đó `AGENTS.md` chứa quy tắc riêng của bạn và dẫn đến tệp này. |
+| `.codex/config.toml` | Chỉ có khi tệp quy tắc của bạn dài hơn 32 KB: một dòng để Codex nạp được toàn bộ tệp đó. |
 
-Chỉ `00_admin` là cố định. Các thư mục khác tùy theo dự án và chỉ được tạo khi có tệp đầu tiên. Bạn không cần thêm tài khoản, máy chủ hay Git.
+Chỉ `00_admin` là cố định. Ở dự án mới, các thư mục khác tùy theo công việc và chỉ được tạo khi có tệp đầu tiên. Ở dự án đang làm dở, thư mục của bạn giữ nguyên như cũ. Bạn không cần thêm tài khoản, máy chủ hay Git.
 
 ## Những giới hạn cần biết trước
 
@@ -171,7 +184,7 @@ Bạn có thể chọn riêng ngôn ngữ trò chuyện, ngôn ngữ của hồ 
 <details>
 <summary>Nếu tôi đã có quy tắc riêng, dự án đang chạy hoặc đang dùng bộ nhớ của ứng dụng AI thì sao?</summary>
 
-Bạn cứ dùng tiếp bộ nhớ của ứng dụng. Các tệp trong thư mục có thêm một lợi thế: chúng theo dự án sang ứng dụng khác, máy khác và đến tay đồng nghiệp. Với thư mục đã có sẵn, `project-logbook setup` đọc trước các tệp `AGENTS.md`, `CLAUDE.md` hoặc `GEMINI.md` rồi cho bạn xem cách giữ lại những hướng dẫn cũ. Nếu chỉ muốn rà soát, hãy chạy `project-logbook check`.
+Bạn cứ dùng tiếp bộ nhớ của ứng dụng. Các tệp trong thư mục có thêm một lợi thế: chúng theo dự án sang ứng dụng khác, máy khác và đến tay đồng nghiệp. Với [dự án đang làm dở](#dự-án-của-bạn-đang-làm-dở), `project-logbook setup` giữ nguyên văn các quy tắc trong `AGENTS.md` và `CLAUDE.md` của bạn. Nếu một quy tắc trái với quy tắc của Project Logbook, AI cho bạn xem cả hai, và quy tắc của bạn được ưu tiên trừ khi bạn quyết định khác. Nếu chỉ muốn rà soát, hãy chạy `project-logbook check`.
 
 </details>
 

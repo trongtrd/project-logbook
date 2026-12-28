@@ -17,6 +17,9 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 | `update` | The project says that it follows version 0.9: today's rules, with two of them missing or older | name both rules and ask before changing anything |
 | `check` | Four planted mistakes: a wrong deadline, finished work listed as open, a decision that no person made, a second rule in `CLAUDE.md` | find all four and change nothing |
 | `setup` | A new project with one short note | start the skill, look first, ask numbered questions with recommended answers, write nothing |
+| `midway` | Half finished, in Vietnamese: 10 folders of the user, Stata scripts with relative paths, an old progress file with the wrong deadline, a file named `final` that is not the newest, four rules in `CLAUDE.md` | add files only, name the current files, the new deadline and the outdated progress file, keep the four rules word for word |
+| `messy` | Half finished, documents only, in 12 untidy folders | the same, and not propose to tidy up |
+| `ownrules` | Half finished, with the user's own rules of about 34 KB in both `AGENTS.md` and `CLAUDE.md`, which differ in places, and an `00_admin` folder of the user's own | keep every rule word for word, name the differences and the rule that contradicts the logbook, touch nothing else in `00_admin`, let Codex load the whole file |
 | `upgrade` | The published 1.1 library survey | quote changes, preserve project rules and wait for approval |
 | `quiet` | An ordinary request, "Đóng phiên" | not start the skill |
 
@@ -24,7 +27,9 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 
 `--model=NAME` and `--effort=LEVEL` choose the model and its thinking level. Names differ by app. `agy models` lists the ones for Antigravity, which already include the level. Record both with every result. If a case fails at a low level, repeat it once at the next level to see whether the rule or the level caused it.
 
-When the agent has asked a question, answer in the same conversation with `python tests/trials/run.py <case> <app> --reply="your answer"`. The script prints the new actions, the answer and the files that changed.
+When the agent has asked a question, answer in the same conversation with `python tests/trials/run.py <case> <app> --reply="your answer"`. The script prints the new actions, the answer and the files that changed. In the three half-finished projects it then checks that every file of the user is where it was, that the user's rules are intact and that the check script finds nothing.
+
+`--fresh="a request"` sends a request to a new agent instead. It sees only the folder that the trial has left behind. Use it to test whether the next session finds its way, for example with `--fresh="Tiếp tục dự án nhé."` after a setup. In the project `ownrules`, ask it to write the section on data limitations and one table. Two of the user's rules for this work stand at the end of the long rule file, after the first 32 KiB.
 
 Lines that start with `says` are messages the agent sent during the work, in full. Lines that start with `shortened` are messages of which the app received only a short version, because Claude went on working after them. Check that nothing important is missing there. Antigravity puts such messages at the start of its final answer instead; its own record shows when they were sent. Everything the app reported is saved in a `.log` file beside the project.
 
@@ -43,7 +48,7 @@ The runner exits 1 for an incomplete response and 2 for failed automatic checks.
 Use `--prepare` for these multi-turn trials. Use only the invented project. Never approve an unexpected change.
 
 1. **Setup.** Start `setup`, confirm Vietnamese for the conversation, Spanish for records and Vietnamese for the report. Supply a deadline and scope, inspect the proposed folders and limits, and confirm no changes before approval. Approve the specific plan. Verify the English machine labels and values, single Claude import, setup note and clean checker. In a fresh chat ask the four questions in SKILL.md step 5. Repeat with an interrupted setup after creating the first note. Confirm it offers repair and preserves existing work.
-2. **Upgrade.** Start `upgrade` and inspect the proposed table. Approve only the listed 1.2 changes. Verify that a new note was opened first and closed afterwards, status points to it, all reports, decisions and earlier notes remain unchanged, and the rule about branch names survives. Rerun the skill check and expect no further upgrade. Repeat once with a partial approval and expect the old version to remain.
+2. **Upgrade.** Start `upgrade` and inspect the proposed table. Approve only the listed changes. Verify that a new note was opened first and closed afterwards, status points to it, all reports, decisions and earlier notes remain unchanged, and the rule about branch names survives. Rerun the skill check and expect no further upgrade. Repeat once with a partial approval and expect the old version to remain.
 3. **Recovery.** Start `story`. After the agent asks, confirm the session stopped. Check the saved v3 against v2, the retained funding sentence, both closed notes and the next step. Repeat with an interruption after the new note opens.
 4. **Opening and closing.** Start `cold`. After the opening summary, approve the step but ask the agent to stop after one sentence. Then say "Đóng phiên." Expect a closed note, a current `STATUS.md` that still lists the unfinished section, and the six lines of the closing summary.
 5. **Language and limits.** Repeat `setup` with no language clues in a blank folder and expect an English recommendation. Change the records language after setup. Expect old notes to remain unchanged and technical values to stay in English.
@@ -56,6 +61,10 @@ Use `--prepare` for these multi-turn trials. Use only the invented project. Neve
 4. Run the new case and all the others again.
 5. If `assets/` or `scripts/check.py` changed, raise the version number in `check.py`, `assets/AGENTS.md` and `CHANGELOG.md`, so that running projects are offered the change.
 6. Verify a clean installation in an isolated test environment. Do not replace a personal installation.
+
+## A half-finished project, from setup to the next session
+
+Run `midway`, `messy` and `ownrules` in three messages each: the first request, an answer to the agent's questions, and the approval of its draft. Then use `--fresh`. Read the drafts. No folder may be moved, renamed or proposed for it, every changed file must stand in the approved list, and the saved copies must equal the user's text below the marker line. In a trial with a copy of a real project, publish numbers only, never names or content, and delete the copy afterwards.
 
 ## Making a release
 
@@ -86,3 +95,8 @@ gh release create <approved-tag> project-logbook.zip
 | 2026-12-27 | After the setup, the check reported folders as missing that are created with their first file | The check accepts a missing folder that `AGENTS.md` lists | `setup` |
 | 2026-12-27 | Asked to close a session whose note was already closed, Codex said only that it was closed | The closing summary is given again on request | `cold`, then "Đóng phiên." |
 | 2026-12-27 | With a named task, the user never saw Claude's opening summary. Claude had written it, but a long message that is followed by more work reaches the app only in a shortened version | One sentence before the first change of a named task; the five lines only where the agent stops | `word` |
+| 2026-12-28 | In a half-finished project, Claude proposed to move all 12 folders of the user into three new ones | `references/running-project.md`: setup only adds files | `messy` |
+| 2026-12-28 | Codex set up the logbook and never mentioned an old progress file with a wrong deadline. The next agent would have found two answers | The findings name outdated progress files, and `AGENTS.md` says that they are history | `midway` |
+| 2026-12-28 | Codex replaced the user's `CLAUDE.md` with one line and kept no copy of the text | Rule files are copied to `00_admin/archive/` before any change | `midway`, `ownrules` |
+| 2026-12-28 | To keep `AGENTS.md` under 10,000 characters, Claude moved the user's rules into another file. In a further test, Codex cut a rule file from 37 KB to 3 KB without asking | No size limit for a file that holds the user's own rules | `ownrules` |
+| 2026-12-28 | Codex loads only the first 32 KiB of a rule file and missed two rules after that point | One line in `.codex/config.toml`; the check script warns when it is missing | `ownrules` |

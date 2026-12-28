@@ -1,6 +1,6 @@
 ---
 name: project-logbook
-description: Sets up how a multi-session project is organised for AI agents, or checks a project that is already running. Use when the user asks to set up a new project's folders, progress records and session rules, or asks for a check of a project's records. Don't use for ordinary work inside a project; its own AGENTS.md covers that.
+description: Sets up how a multi-session project is organised for AI agents, whether the project is new or already half finished, or checks the records of a project. Use when the user asks to set up a project's folders, progress records and session rules, wants to add them to a project that is under way, or asks for a check of a project's records. Don't use for ordinary work inside a project; its own AGENTS.md covers that.
 ---
 
 # Project logbook
@@ -9,7 +9,7 @@ A project that lasts many sessions needs files that let a new agent continue wit
 
 | The user wants | Command |
 |---|---|
-| To start a project, or to give an existing folder clear rules | [setup](#setup) |
+| To start a project, or to add records and rules to one that is already under way | [setup](#setup) |
 | To know whether the records of a running project are healthy | [check](#check) |
 
 If the request fits neither, say what the two commands do and ask which one is meant.
@@ -28,10 +28,9 @@ Four rules hold for both commands:
 Confirm the project's top folder with the user if it is not obvious. Then list its contents two levels deep and read any brief, plan or README.
 
 - If a logbook already exists, offer `check`. If only some records exist, explain what is missing and propose a repair. Inspect all target paths for collisions. Never silently replace existing material.
-- If `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` exists, keep its content. Your draft in step 3 must show where each existing rule will go.
-- Keep a single `@AGENTS.md` import in the proposed `CLAUDE.md`. Account for any existing app-specific instructions in the draft.
+- **If the project is already under way, stop here, read `references/running-project.md` in this skill's folder and follow it instead of steps 2 to 6.** One of these signs is enough: work files from different days, a progress or handoff note, or a rule file such as `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. A folder that holds only a brief, a plan or material for later work is a new project.
 
-Done when you can say which answers of step 2 the files already give.
+Done when you can say whether the project is new or under way, and which answers of step 2 the files already give.
 
 ### 2. Interview
 
@@ -40,7 +39,7 @@ Ask at most two rounds of questions. Leave out every question that step 1 answer
 **Round 1: the project**
 
 1. What is the project, and what is its goal?
-2. What are the final products, who will use them, and by when?
+2. What are the final products, who will use them, and by when? Is there a style guide or a template that they must follow?
 3. What are the main activities, in the order they will happen?
 4. Which languages should be used for (a) our conversation, (b) the project records and (c) the final products? Recommend them from the user's messages, files and known preferences, and say what the recommendation rests on. With no evidence, recommend English.
 5. Which AI apps and which computers will work on it, is the folder synced (Dropbox, OneDrive, Google Drive, Git), and does anyone else use it? Say what you can see from the folder's path and files, and ask about the rest without guessing. Propose the local time zone for the project and confirm it if several computers are involved.
@@ -112,7 +111,7 @@ In a few lines:
 This command changes nothing until the user approves it. It works on any project, also one that this skill did not set up.
 
 1. Run `python "<this skill's folder>/scripts/check.py" --all "<project folder>"` and read the result. The skill's folder is the one that holds the `SKILL.md` you have just read; do not guess another place. Do not use the project's own `00_admin/check.py` here: it is as old as the project's rules, so it cannot tell you that they are out of date.
-2. Read `AGENTS.md`, `CLAUDE.md`, status, decisions, the two latest notes and any flagged notes, or their equivalents. In an unrelated project, distinguish absent logbook conventions from actual problems.
+2. Read `AGENTS.md`, `CLAUDE.md`, `00_admin/SESSIONS.md` if it exists, status, decisions, the two latest notes and any flagged notes, or their equivalents. In an unrelated project, distinguish absent logbook conventions from actual problems.
 3. Look for what a script cannot see:
    - the same fact, rule or status written in two places, above all where the two differ. Compare every date, number, tool and file name in the status and decisions files with `AGENTS.md`, one by one;
    - finished work still listed as open, and questions the user has already answered;
@@ -122,6 +121,8 @@ This command changes nothing until the user approves it. It works on any project
 4. Report the problems, the most costly first. For each one give the file, what is wrong and the change you suggest. If there are none, say so in one line. If the script reported an older logbook version, this answer also lists every rule that would change, as described below. "Update to the new version" alone does not tell the user what they would approve.
 
 Ask which changes to make. Before an approved repair in a logbook project, open a session note and preserve the outside-edit findings. Follow its close procedure afterwards. If the template is missing, restore it first with approval.
+
+**A project with `00_admin/SESSIONS.md`** was already under way when the logbook arrived. Its session rules and labels stand in that file, and `AGENTS.md` holds a logbook part above the marker line `<!-- End of the logbook part. ... -->`. Compare these with `assets/SESSIONS.md` and `assets/START_HERE.md`. The text below the marker belongs to the user: report contradictions in it, but never propose to shorten it because of its length.
 
 **A project with an older logbook version.** Each project keeps its own copy of the rules, so improvements to this skill reach it only here. If the script reports an older version, read `CHANGELOG.md` in this skill's folder. Take every entry of every version after the project's own, one by one, and give each one a row in a table for the user:
 

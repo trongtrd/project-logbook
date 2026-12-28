@@ -5,6 +5,9 @@ Use --all to list every finding instead of the first ten paths per group.
 Without a folder it checks the project that contains this file's 00_admin folder,
 or else the current folder. It needs Python 3.8 or later and nothing else.
 
+In a project that was half finished when the logbook arrived, 00_admin/SESSIONS.md holds the session rules and the
+labels, and AGENTS.md holds the user's own rules below a marker line. The check never asks to shorten those.
+
 It compares file times. It cannot see a deleted file, a copy that kept its older date,
 or an edit that Git has checked out again, because Git gives every file a new time.
 """
@@ -18,9 +21,13 @@ import time
 import zipfile
 from pathlib import Path
 
-VERSION = "1.2"  # the same number stands in assets/AGENTS.md and at the top of CHANGELOG.md
+VERSION = "1.3"  # the same number stands in assets/AGENTS.md and at the top of CHANGELOG.md
 LIMITS = {"AGENTS.md": 10000, "00_admin/STATUS.md": 4000, "00_admin/DECISIONS.md": 12000}  # characters
 NOTE_LIMIT = 3000
+SESSIONS = "00_admin/SESSIONS.md"
+MARKER = "<!-- End of the logbook part."  # in AGENTS.md of a half-finished project; the user's own text follows it
+OWN_RECORDS = {"00_admin/" + name for name in ("status.md", "decisions.md", "sessions.md", "check.py", "sessions", "archive")}
+CODEX_BYTES = 32768  # Codex loads no more of the rule files, unless .codex/config.toml says so
 SCAN_SECONDS = 10  # stop here on very large folders, and say so
 GRACE_SECONDS = 60  # sync programs and copies shift file times a little
 SHOW = 10
@@ -88,6 +95,16 @@ def label(text, name):
     return matches[0] if len(matches) == 1 else ""
 
 
+def is_running(root):
+    """Was the logbook added to a project that was already under way?"""
+    return MARKER in read(root / "AGENTS.md") or bool(values(read(root / SESSIONS), "Logbook version"))
+
+
+def rules_file(root):
+    """The file that holds the labels for this script."""
+    return SESSIONS if is_running(root) else "AGENTS.md"
+
+
 def day(seconds):
     try:
         return time.strftime("%Y-%m-%d %H:%M", time.localtime(seconds))
@@ -107,9 +124,10 @@ def linked(path):
             getattr(info, "st_reparse_tag", 0) == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", -1))
 
 
-def scan(root, skips, deadline, admin=False):
+def scan(root, skips, deadline, admin=()):
+    """With admin, list everything in these record folders. Without it, list the project's other files."""
     files, unread = [], []
-    folders = deque([root / "00_admin" if admin else root])
+    folders = deque(admin or [root])
     while folders:
         folder = folders.popleft()
         relative = folder.relative_to(root).as_posix()
@@ -135,7 +153,7 @@ def scan(root, skips, deadline, admin=False):
                         if linked(path):
                             unread.append(name)
                         elif entry.is_dir(follow_symlinks=False):
-                            if admin or entry.name.lower() not in SKIP_FOLDERS:
+                            if admin or name == "00_admin" or entry.name.lower() not in SKIP_FOLDERS:
                                 folders.append(path)
                         elif entry.is_file(follow_symlinks=False):
                             if admin or entry.name.lower() not in SKIP_FILES:
@@ -150,6 +168,8 @@ def scan(root, skips, deadline, admin=False):
 def check_records(root, notes, problems, deadline):
     """Records that are empty, still hold the template's {placeholders}, or are too long."""
     records = [(name, root / name, limit) for name, limit in LIMITS.items()]
+    if is_running(root):  # the user's own rules have no limit
+        records = [("AGENTS.md", root / "AGENTS.md", None), (SESSIONS, root / SESSIONS, LIMITS["AGENTS.md"]), *records[1:]]
     records += [("00_admin/sessions/" + note.name, note, NOTE_LIMIT) for note in notes]
     for name, path, limit in records:
         if time.monotonic() > deadline:
@@ -157,7 +177,7 @@ def check_records(root, notes, problems, deadline):
             break
         if not path.is_file():
             continue
-        text = read(path)
+        text = read(path).split(MARKER)[0]  # braces in the user's own text are not ours
         left = re.findall(r"\{[^{}\n]+\}", re.sub(r"`[^`\n]*`", "", text))
         if "{path}" in text and "{path}" not in left:
             left.append("{path}")
@@ -165,13 +185,13 @@ def check_records(root, notes, problems, deadline):
             problems.append("%s is empty or cannot be opened. Find out why before you rely on the other records." % name)
         elif left:
             problems.append("%s still holds text from the template: %s. Fill it in or remove it." % (name, ", ".join(left[:3])))
-        if len(text) > limit:
+        if limit and len(text) > limit:
             problems.append("%s has %d characters and the limit is %d. Shorten it." % (name, len(text), limit))
 
 
 def check_text(root, notes, files, problems, deadline):
     newest = sorted((f for f in files if f[0].lower().endswith(TEXT_FILES)), key=lambda f: -f[1])[:SHOW]
-    paths = [*(root / name for name in LIMITS), *notes[-3:], *(root / name for name, _ in newest)]
+    paths = [*(root / name for name in (*LIMITS, SESSIONS)), *notes[-3:], *(root / name for name, _ in newest)]
     damaged = []
     for path in dict.fromkeys(paths):
         if time.monotonic() > deadline:
@@ -192,24 +212,35 @@ def check_text(root, notes, files, problems, deadline):
 
 
 def check_version(root, problems):
-    if not (root / "00_admin/check.py").is_file() and not values(read(root / "AGENTS.md"), "Logbook version"):
+    source = rules_file(root)
+    if not (root / "00_admin/check.py").is_file() and not values(read(root / source), "Logbook version"):
         return  # not set up with project-logbook
-    found = re.fullmatch(r"[0-9]{1,6}(\.[0-9]{1,6}){1,3}", label(read(root / "AGENTS.md"), "Logbook version"))
+    found = re.fullmatch(r"[0-9]{1,6}(\.[0-9]{1,6}){1,3}", label(read(root / source), "Logbook version"))
     script = root / "00_admin/check.py"
     if found and script.is_file():
         version = re.search(r'^VERSION = "([^"]+)"', read(script), re.M)
         if not version or version.group(1) != found.group():
-            problems.append("The project checker version is missing or differs from AGENTS.md. Review the upgrade before relying on it.")
+            problems.append("The project checker version is missing or differs from %s. Review the upgrade before relying on it." % source)
     if not found:
-        problems.append("AGENTS.md has no line 'Logbook version: <number>', so nobody can tell which rules this project follows.")
+        problems.append("%s has no line 'Logbook version: <number>', so nobody can tell which rules this project follows." % source)
     elif found.group() != VERSION:
         older = [int(n) for n in found.group().split(".")] < [int(n) for n in VERSION.split(".")]
         advice = "Run the check command of the project-logbook skill to bring the project up to date." if older else "This copy of the script is older. Replace it with the one from the newest project-logbook skill."
-        problems.append("AGENTS.md follows logbook version %s and this script is version %s. %s" % (found.group(), VERSION, advice))
+        problems.append("%s follows logbook version %s and this script is version %s. %s" % (source, found.group(), VERSION, advice))
 
 
 def check_claude_file(root, problems):
     own = root / "CLAUDE.md"
+    if own.is_file() and is_running(root):
+        text, agents = read(own), read(root / "AGENTS.md")
+        if MARKER not in agents:
+            problems.append("AGENTS.md has lost the line that starts with '%s'. Put it back between the logbook part and the user's own text." % MARKER)
+        elif MARKER in text:
+            if text.split(MARKER)[0].strip() != agents.split(MARKER)[0].strip():
+                problems.append("The logbook parts at the top of AGENTS.md and CLAUDE.md differ. Find out which one is right and make them the same.")
+        elif not re.search(r"^@(\./)?AGENTS\.md\s*$", text, re.M):
+            problems.append("CLAUDE.md does not lead Claude to the logbook. Give it the line @AGENTS.md or the logbook part of AGENTS.md.")
+        return
     if own.is_file():
         if read(own).strip() != "@AGENTS.md":
             problems.append("CLAUDE.md holds more than the line @AGENTS.md. Move its rules to AGENTS.md, so that every app follows the same ones.")
@@ -218,6 +249,14 @@ def check_claude_file(root, problems):
         if (parent / "CLAUDE.md").is_file():
             problems.append("%s hides this project's AGENTS.md from Claude. Add a CLAUDE.md here with the single line @AGENTS.md." % (parent / "CLAUDE.md"))
             return
+
+
+def check_codex_limit(root, problems):
+    size = len(read(root / "AGENTS.md").encode("utf-8"))
+    settings = re.split(r"^[ \t]*\[", read(root / ".codex/config.toml"), flags=re.M)[0]
+    found = re.search(r"^[ \t]*project_doc_max_bytes[ \t]*=[ \t]*([0-9_]+)", settings, re.M)
+    if size > max(CODEX_BYTES, int(found.group(1).replace("_", "") or 0) if found else 0):
+        problems.append("AGENTS.md has %d bytes and Codex does not load all of it. Put this line at the top of .codex/config.toml: project_doc_max_bytes = 262144" % size)
 
 
 def planned_folders(root):
@@ -285,11 +324,14 @@ def check_notes(root, problems, records, deadline):
 def check_files(root, notes, problems, records=(), deadline=None, show=SHOW):
     if deadline is None:
         deadline = time.monotonic() + SCAN_SECONDS
-    skips = label(read(root / "AGENTS.md"), "Check skips")
+    source = rules_file(root)
+    skips = label(read(root / source), "Check skips")
     skips = {re.sub(r"^(\./)+", "", s.strip(" `").replace("\\", "/")).strip("/").lower() for s in skips.split(",")} - {"", "none"}
+    # in a half-finished project, the user's own files in 00_admin are project files like any other
+    skips |= OWN_RECORDS if is_running(root) else {"00_admin"}
     files, unread = scan(root, skips, deadline)
     names = [name for name, _ in files] + list(records)
-    own = re.compile(r"(AGENTS|00_admin/STATUS|00_admin/DECISIONS)[ (_-].*\.md", re.I)
+    own = re.compile(r"(AGENTS|00_admin/STATUS|00_admin/DECISIONS|00_admin/SESSIONS)[ (_-].*\.md", re.I)
     copies = [n for n in names if CONFLICT.search(Path(n).name) or own.fullmatch(n)]
     if copies:
         more = "" if len(copies) <= show else " and %d more (use --all)" % (len(copies) - show)
@@ -312,7 +354,7 @@ def check_files(root, notes, problems, records=(), deadline=None, show=SHOW):
                     more = "" if len(group) <= show else " and %d more (use --all)" % (len(group) - show)
                     problems.append("%d %s: %s%s. Compare contents before using these files." % (len(group), title, "; ".join(shown), more))
     if unread:
-        problems.append("Not scanned, because it is a link, cannot be opened or took longer than %d seconds: %s. Look there yourself, or name the folder after 'Check skips:' in AGENTS.md." % (SCAN_SECONDS, ", ".join(unread[:show])))
+        problems.append("Not scanned, because it is a link, cannot be opened or took longer than %d seconds: %s. Look there yourself, or name the folder after 'Check skips:' in %s." % (SCAN_SECONDS, ", ".join(unread[:show]), source))
     return files
 
 
@@ -321,25 +363,27 @@ def run(root, show=SHOW):
     deadline = time.monotonic() + SCAN_SECONDS
     admin = root / "00_admin"
     template = "00_admin/sessions/_template.md"
-    core = [*LIMITS, "00_admin/sessions"]
+    running, source = is_running(root), rules_file(root)
+    core = [*LIMITS, *([SESSIONS] if running else []), "00_admin/sessions"]
     required = [*core, template, "00_admin/check.py", "CLAUDE.md"]
     for name in ["00_admin", *required]:
         if linked(root / name):
             return [], ["Not scanned: linked or inaccessible record %s. Check it manually." % name]
-    configured = bool(label(read(root / "AGENTS.md"), "Logbook version")) or (admin / "check.py").is_file()
+    configured = running or bool(label(read(root / source), "Logbook version")) or (admin / "check.py").is_file()
     files = required if configured else core
     missing = [n for n in files if not ((root / n).is_dir() if n == "00_admin/sessions" else (root / n).is_file())]
     if missing:
         problems.append("Missing: %s." % ", ".join(missing))
-    if len(values(read(root / "AGENTS.md"), "Check skips")) > 1:
+    if len(values(read(root / source), "Check skips")) > 1:
         return [], ["Duplicate Check skips labels. Resolve the intended exclusions before scanning."]
-    if configured and not label(read(root / "AGENTS.md"), "Check skips"):
-        problems.append("AGENTS.md needs a Check skips line. Specify exclusions or none.")
+    if configured and not label(read(root / source), "Check skips"):
+        problems.append("%s needs a Check skips line. Specify exclusions or none." % source)
     if configured and template not in missing and label(read(root / template), "Status") != "open":
         problems.append("%s needs a single Status: open line." % template)
     records = []
     if admin.is_dir():
-        entries, unread = scan(root, set(), deadline, admin=True)
+        places = [folder for folder in (admin / "sessions", admin / "archive") if folder.is_dir()] if running else [admin]
+        entries, unread = scan(root, set(), deadline, places) if places else ([], [])
         records = [name for name, _ in entries]
         if unread:
             problems.append("Not scanned in 00_admin: %s" % ", ".join(unread[:show]))
@@ -354,6 +398,7 @@ def run(root, show=SHOW):
     check_text(root, notes, files, problems, deadline)
     check_version(root, problems)
     check_claude_file(root, problems)
+    check_codex_limit(root, problems)
     return notes, problems
 
 

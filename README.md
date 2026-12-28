@@ -6,7 +6,7 @@
 
 An add-on ("skill") for AI apps that work inside your project folder, built with **Claude**, **ChatGPT Codex** and **Google Antigravity** in mind. It keeps your working rules, decisions, current progress and session notes in plain text files in that folder, so every new chat can pick up a long research project, report or memo with the same context and workflow.
 
-[The problem](#why-long-research-projects-lose-momentum-across-ai-chats) | [How it works](#how-it-works) | [Example](#a-short-example) | [Install and try](#install-and-try) | [Limits](#limits-to-know-first) | [Tiếng Việt](README.vi.md)
+[The problem](#why-long-research-projects-lose-momentum-across-ai-chats) | [Running projects](#already-in-the-middle-of-a-project) | [How it works](#how-it-works) | [Example](#a-short-example) | [Install and try](#install-and-try) | [Limits](#limits-to-know-first) | [Tiếng Việt](README.vi.md)
 
 [![Tests](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml/badge.svg)](https://github.com/trongtrd/project-logbook/actions/workflows/tests.yml) [![Release](https://img.shields.io/github/v/release/trongtrd/project-logbook?label=release&color=bf4520)](https://github.com/trongtrd/project-logbook/releases/latest) [![MIT licence](https://img.shields.io/badge/licence-MIT-57606a)](LICENSE)
 
@@ -32,6 +32,17 @@ A paper, survey or report takes weeks and dozens of separate chats. If nothing i
 
 Project Logbook moves the project's memory out of the chat window and into a few short files in the project folder. Any AI app that can read the folder can carry on from there.
 
+## Already in the middle of a project?
+
+You can add the logbook at any point. Type `project-logbook setup` in the project folder as it is.
+
+- **What it adds:** a few record files in `00_admin` and a short part at the top of `AGENTS.md`, which leads every new chat to them. Rules you wrote yourself stay below it, word for word.
+- **What it leaves alone:** your folders, file names, drafts, data and scripts. Setup moves, renames and deletes nothing.
+- **What you do:** The AI reads your plan, notes and newest drafts. It shows you what is finished, which files are current, what was decided, what comes next and where two files disagree, for example about a deadline. You correct that list, then approve every new or changed file before anything is written.
+- **How to undo it:** First put back the saved copies of your rule files, then delete the new files.
+
+The AI reads at most 15 documents at setup, so it can miss an earlier decision. It tells you what it did not read. [See an example, before and after](examples/running-project.md).
+
 ## How it works
 
 <p align="center">
@@ -47,7 +58,7 @@ There are two commands, `setup` and `check`. In everyday work you need neither o
 
 | When | What you say | What the AI does |
 |---|---|---|
-| **Once, at the start** | `project-logbook setup` | Looks through your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before it creates or changes files. |
+| **Once, at the start or midway** | `project-logbook setup` | Looks through your folder, asks up to two short rounds of questions and proposes folders and rules. It waits for your approval before it creates or changes files. |
 | **Opening a chat** | *"Let's continue the project."* or your next task | Reads the project records and looks for unfinished sessions and files changed since the last one. If you only say "continue", it sums up the project, its progress, what is still open and the next step it suggests, then waits for your approval. If you give a task, it tells you in one sentence where the work stands and goes ahead within your limits. |
 | **Closing a chat** | Nothing when the task is done, or *"Close the session."* to stop early | Completes its session note and saves the current state. Then it sums up what was done, where the project stands, what is unchecked or still open, and what a new chat can start with. You no longer write a prompt for the next chat. |
 | **Anytime** | `project-logbook check` | Reviews the records for conflicting deadlines, finished tasks still listed as open, decisions you never approved and outdated rules. It asks before it repairs anything. It also works on projects started without this skill. |
@@ -140,8 +151,10 @@ Compare the answer with the plan you approved.
 | `00_admin/DECISIONS.md` | Decisions you made that still apply, with the reason and date. |
 | `00_admin/sessions/` | One short note for each session that changed files: what was done, checked and left open. |
 | `00_admin/check.py` | A small script that looks for unfinished sessions and files changed since the last note. It only reads. |
+| `00_admin/SESSIONS.md` | Only in projects that were already under way: the working steps for each session. `AGENTS.md` then holds your own rules and leads to this file. |
+| `.codex/config.toml` | Only if your rule file is longer than 32 KB: one line that lets Codex load all of it. |
 
-Only `00_admin` is fixed. The other folders depend on your project and appear when their first file arrives. You need no extra account, server or Git.
+Only `00_admin` is fixed. In a new project, the other folders depend on your work and appear when their first file arrives. In a running project, your folders stay as they are. You need no extra account, server or Git.
 
 ## Limits to know first
 
@@ -171,7 +184,7 @@ You can choose different languages for the conversation, the project records and
 <details>
 <summary>What if I already have project rules, a running project or app memory?</summary>
 
-You can keep using your app's own memory. The files in the folder add something it lacks: they travel to other apps, computers and colleagues. In an existing folder, `project-logbook setup` first reads any `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` and shows how it will keep your instructions. If you only want a review, run `project-logbook check`.
+You can keep using your app's own memory. The files in the folder add something it lacks: they travel to other apps, computers and colleagues. In a [running project](#already-in-the-middle-of-a-project), `project-logbook setup` keeps the rules in your `AGENTS.md` and `CLAUDE.md` word for word. If one of them contradicts a logbook rule, it shows you both, and yours wins unless you decide otherwise. If you only want a review, run `project-logbook check`.
 
 </details>
 

@@ -1,6 +1,14 @@
 # Changes to the logbook rules
 
-The newest version comes first. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`.
+The newest version comes first. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`. In a project with `00_admin/SESSIONS.md`, the session rules stand in that file and the new text is in `assets/SESSIONS.md` and `assets/START_HERE.md`.
+
+## 1.3 (2026-12-28)
+
+`setup` now also fits a project that is already under way. A project set up with 1.2 keeps its files and its layout. Only these entries concern it:
+
+- **Check script:** knows the layout for projects that were under way, where `00_admin/SESSIONS.md` holds the session rules. It also says when `AGENTS.md` is longer than Codex loads.
+- **Size limits:** the agent shows the user the new text before it shortens a rule of theirs. In a trial, Codex had cut a user's rules from 37 KB to 3 KB because the file was over the limit.
+- **Project, style guides and templates:** new optional line that names the guides and templates which the products must follow. Leave it out if there are none.
 
 ## 1.2 (2026-12-27)
 

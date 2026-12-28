@@ -15,6 +15,7 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parent.parent / "skills/project-logbook"
 SCRIPT = SKILL / "scripts/check.py"
 VERSION = re.search(r'^VERSION = "(.+?)"', SCRIPT.read_text(encoding="utf-8"), re.M).group(1)
+MARKER = runpy.run_path(str(SCRIPT))["MARKER"]
 NOTE = "2026-01-05_0900_first-draft.md"
 
 
@@ -329,6 +330,54 @@ class CheckTest(unittest.TestCase):
     def test_duplicate_skips(self):
         self.write("AGENTS.md", "Check skips: 02_raw\nCheck skips: none\nLogbook version: " + VERSION)
         self.assertIn("Duplicate Check skips", self.check())
+
+    def make_running(self, rules="# My rules\n\nUse {year} in file names.\n" + "- A rule of mine.\n" * 1000):
+        """The layout of a project that was half finished when the logbook arrived."""
+        part = "# P\n\nRead `00_admin/SESSIONS.md`.\n\n| `01_report` | Drafts |\n\n%s The user's own text follows. -->\n" % MARKER
+        self.write("AGENTS.md", part + rules, age=3600)
+        self.write("00_admin/SESSIONS.md", "# Sessions\nCheck skips: none\nLogbook version: %s\n" % VERSION, age=3600)
+        self.write("00_admin/contracts/2025.txt", "x", age=3600)
+        return part
+
+    def test_running_project(self):
+        self.make_running()
+        self.assertIn("Nothing to look at.", self.check())  # long rules, braces and own files are the user's business
+        self.write("00_admin/contracts/2025.txt", "edited", age=600)
+        self.write("00_admin/STATUS (1).md", "x", age=3600)
+        out = self.check()
+        self.assertIn("1 file(s) changed after the latest session note was saved: 00_admin/contracts/2025.txt", out)
+        self.assertIn("1 file(s) look like second copies made by a sync program: 00_admin/STATUS (1).md", out)
+        self.write("00_admin/SESSIONS.md", "Check skips: 00_admin/contracts\nLogbook version: 1.0\n", age=3600)
+        out = self.check()
+        self.assertNotIn("contracts", out)
+        self.assertIn("SESSIONS.md follows logbook version 1.0", out)
+        (self.root / "00_admin/SESSIONS.md").unlink()
+        self.assertIn("Missing: 00_admin/SESSIONS.md", self.check())
+
+    def test_running_project_with_a_placeholder_left(self):
+        part = self.make_running()
+        self.write("AGENTS.md", "- **Goal:** {one or two sentences}\n" + part, age=3600)
+        self.assertIn("AGENTS.md still holds text from the template: {one or two sentences}", self.check())
+        self.write("AGENTS.md", "# My rules\n", age=3600)
+        self.assertIn("AGENTS.md has lost the line", self.check())
+
+    def test_claude_file_in_a_running_project(self):
+        part = self.make_running()
+        for text in ("@AGENTS.md\n", "@AGENTS.md\n\nUse plan mode.\n", part + "# Other rules\n"):
+            self.write("CLAUDE.md", text, age=3600)
+            self.assertIn("Nothing to look at.", self.check(), text)
+        self.write("CLAUDE.md", part.replace("Drafts", "Reports") + "# Other rules\n", age=3600)
+        self.assertIn("The logbook parts at the top of AGENTS.md and CLAUDE.md differ", self.check())
+        self.write("CLAUDE.md", "# Other rules\n", age=3600)
+        self.assertIn("CLAUDE.md does not lead Claude to the logbook", self.check())
+
+    def test_rules_that_codex_does_not_load(self):
+        self.make_running("Quy tắc.\n" * 4000)
+        self.assertIn("Codex does not load all of it", self.check())
+        for settings, enough in (("project_doc_max_bytes = 262144\n", True), ("model = \"x\"\nproject_doc_max_bytes=262_144 # long\n", True),
+                                 ("project_doc_max_bytes = 40000\n", False), ("[tools]\nproject_doc_max_bytes = 262144\n", False)):
+            self.write(".codex/config.toml", settings, age=3600)
+            self.assertEqual("Nothing to look at." in self.check(), enough, settings)
 
     def test_note_disappears(self):
         check = runpy.run_path(str(SCRIPT))["check_files"]

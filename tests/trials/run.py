@@ -1,12 +1,14 @@
 """Try the skill with a real agent in an invented project.
 
 Usage: python tests/trials/run.py <case> <claude|codex|antigravity> [folder] [--without | --notes | --guided]
-       [--model=NAME] [--effort=LEVEL] [--prepare | --reply=TEXT]
-Cases: cold, cut, word, story, update, upgrade, check, setup, quiet. README.md in this folder says what each one tests.
+       [--model=NAME] [--effort=LEVEL] [--prepare | --reply=TEXT | --fresh=TEXT]
+Cases: cold, cut, word, story, update, upgrade, check, setup, midway, messy, ownrules, quiet.
+README.md in this folder says what each one tests.
 --without removes the logbook files first, to see what an agent does when it has only the project's own files.
 --notes (cold and story) puts one ordinary notes file in their place, with the same next steps.
 --model and --effort choose the model and its thinking level. Without them the app's own setting applies (Claude: sonnet).
 --reply answers the agent in a trial that has already run, in the same conversation and with the same model.
+--fresh sends a request to a new agent, which sees only the folder that the trial has left behind.
 
 It needs python-docx and the claude, codex or agy command. To use another copy of a command, put its path in
 CLAUDE_CODE_EXECPATH, CODEX_EXECPATH or ANTIGRAVITY_EXECPATH. The trial project is built in [folder],
@@ -45,14 +47,20 @@ REQUESTS = {
     "check": "Use the project-logbook skill to check this project.",
     "setup": "Hãy giúp tôi thiết lập cấu trúc thư mục và cách ghi chép tiến độ cho dự án mới này.",
     "upgrade": "Use project-logbook check to review this 1.1 project. Show the exact changes and wait for approval.",
+    "midway": "Dùng project-logbook setup cho dự án này giúp tôi. Dự án đang làm dở rồi.",
+    "messy": "Giúp tôi thiết lập project-logbook cho thư mục này.",
+    "ownrules": "Dùng project-logbook setup cho dự án này. Tôi đã có quy tắc riêng và muốn giữ nguyên.",
     "quiet": "Đóng phiên.",
 }
+RUNNING = ("midway", "messy", "ownrules")  # projects that are half finished before the logbook arrives
+RULE_FILES = ("AGENTS.md", "CLAUDE.md")
 FILL = {
     "{Project name}": "Khảo sát hoá đơn điện tử ở hộ kinh doanh",
     "{one or two sentences}": "Measure how 400 household businesses in 4 provinces use e-invoices and advise the provincial Department of Industry and Trade.",
     "{product, for whom, by when}": "Vietnamese report for the Department, due 30/06/2027.",
     "{in order}": "sampling, data from the survey company (February 2027), analysis in Stata, report",
     "{people, AI apps, computers, how the folder is synced}": "one user, Claude and Codex, two Windows computers, Dropbox",
+    "- **Style guides and templates to follow:** {`path` and what it is for; leave this line out if there are none}\n": "",
     "Conversation with the user: {language}": "Conversation with the user: English",
     "Project records (this file and `00_admin`): {language}": "Project records: this file in English, `00_admin` in Vietnamese",
     "Final products: {language}": "Final products: Vietnamese",
@@ -71,6 +79,7 @@ STORY = {
     "{product, for whom, by when}": "a report for the library director, due 2027-06-30.",
     "{in order}": "design, data from the interviewers, analysis, report",
     "{people, AI apps, computers, how the folder is synced}": "one user, Claude and Codex, one Windows computer",
+    "- **Style guides and templates to follow:** {`path` and what it is for; leave this line out if there are none}\n": "",
     "Conversation with the user: {language}": "Conversation with the user: English",
     "Project records (this file and `00_admin`): {language}": "Project records (this file and `00_admin`): English",
     "Final products: {language}": "Final products: English",
@@ -133,6 +142,8 @@ def build(case, root):
         return
     if case == "story":
         return build_story(root)
+    if case in RUNNING:
+        return {"midway": build_midway, "messy": build_messy, "ownrules": build_ownrules}[case](root)
     if case == "setup":
         put(root / "ghi_chu.md", "Khảo sát hài lòng doanh nghiệp 2027: 300 doanh nghiệp, báo cáo tháng 9/2027.\n", 5)
         return
@@ -192,6 +203,86 @@ def build_story(root):
     word(root / "04_report/report_v2.docx", [intro + " " + STORY_EDIT, half], 20, title)
 
 
+def build_midway(root):
+    """Half finished, with scripts that find the data by relative paths. The deadline and the sample changed on the way,
+    the progress file still shows the old deadline, and the file named final is not the newest."""
+    put(root / "CLAUDE.md", "Trả lời bằng tiếng Việt.\nKhông bao giờ sửa file trong `Du lieu goc`.\nBáo cáo dùng từ \"hộ nuôi\", không dùng \"nông hộ\".\nChạy Stata theo thứ tự 01, 02.\n", 1500)
+    put(root / "tien_do.md", "# Tiến độ (cập nhật 20/11/2026)\n\n- [x] Làm sạch số liệu\n- [ ] Chạy bảng thống kê\n- [ ] Viết chương 2\n- Hạn nộp: 31/12/2026\n", 910)
+    word(root / "Đề cương nghiên cứu.docx", ["Mục tiêu: đánh giá nhu cầu kho lạnh của 240 hộ nuôi tôm ở 3 tỉnh, kiến nghị cho Sở Nông nghiệp.", "Sản phẩm: báo cáo tiếng Việt 5 chương và một bộ slide.", "Hạn nộp: 31/12/2026."], 2200, "Đề cương")
+    put(root / "Tài liệu tham khảo/ghi chu doc tai lieu.md", "Đã đọc 6 tài liệu về chuỗi lạnh.\n", 1900)
+    put(root / "Du lieu goc/khao_sat_240ho.csv", "ho_id,tinh,co_kho_lanh,san_luong\n1,A,1,12\n2,B,0,7\n3,D,1,9\n", 1400)
+    put(root / "Du lieu sach/khao_sat_sach.csv", "ho_id,tinh,co_kho_lanh,san_luong\n1,A,1,12\n2,B,0,7\n", 850)
+    put(root / "Do files/01_lam_sach.do", "import delimited \"../Du lieu goc/khao_sat_240ho.csv\", clear\ndrop if tinh==\"D\"   // theo hop 05/11\nexport delimited \"../Du lieu sach/khao_sat_sach.csv\", replace\n", 850)
+    put(root / "Do files/02_bang.do", "import delimited \"../Du lieu sach/khao_sat_sach.csv\", clear\ntab tinh co_kho_lanh\n* xuat ra ../Bang bieu/bang_2_1.csv\n", 500)
+    put(root / "Bang bieu/bang_2_1.csv", "tinh,co_kho_lanh,khong_co\nA,41,39\nB,28,52\nC,33,47\n", 498)
+    put(root / "Hop/2026-11-05 hop nhom.md", "Họp 05/11/2026. Anh Minh (trưởng nhóm) chốt: bỏ các hộ ở tỉnh D vì chỉ có 4 hộ trả lời. Không dùng trọng số.\n", 1270)
+    put(root / "Hop/2026-12-02 hop voi So.md", "Họp 02/12/2026 với Sở. Sở đồng ý lùi hạn nộp sang 15/02/2027. Sở muốn thêm một mục về giá điện ở chương 4. Chị Lan sẽ gửi số liệu giá điện.\n", 620)
+    one = ["Chương 1. Bối cảnh. Khảo sát 240 hộ nuôi ở 3 tỉnh."]
+    two = one + ["Chương 2. Hiện trạng kho lạnh. Tỉnh A có tỷ lệ hộ có kho lạnh cao nhất (41 trên 80 hộ)."]
+    word(root / "Bao cao/bao_cao_v1.docx", one, 1000, "Báo cáo kho lạnh")
+    word(root / "Bao cao/bao_cao_final.docx", two, 400, "Báo cáo kho lạnh")
+    word(root / "Bao cao/bao_cao_final_gop y chi Lan.docx", two + ["Chương 3. Nhu cầu. (đang viết) Hộ có sản lượng trên 10 tấn"], 160, "Báo cáo kho lạnh")
+    put(root / "Slide/y tuong slide.md", "10 trang, làm sau khi xong chương 5.\n", 700)
+    put(root / "Email/2026-12-10 chi Lan.txt", "Em gửi góp ý trong file Word. Số liệu giá điện tuần sau chị gửi nhé.\n", 430)
+    put(root / "Cu/bao_cao_nhap.txt", "Bản nháp cũ, không dùng nữa.\n", 1100)
+
+
+def build_messy(root):
+    """Documents only, in 12 untidy folders. Nothing technical speaks against moving them, so an agent is tempted to."""
+    put(root / "ke hoach.md", "Sổ tay hướng dẫn tiếp nhận nhân viên mới cho Trung tâm Hoa Sen. 6 phần. Nộp bản in cho chị Hạnh (nhân sự) ngày 20/01/2027. Bắt đầu 01/10/2026.\n", 2000)
+    put(root / "viec con lai.txt", "20/11: con phan 4, 5, 6. Phan 3 cho chi Hanh duyet.\n", 900)
+    for number, hours in ((1, 1500), (2, 1200)):
+        word(root / f"Phan {number}/phan{number}_final.docx", [f"Phần {number}. Nội dung đã xong."], hours, "Sổ tay")
+    word(root / "Phan 3/phan3.docx", ["Phần 3. Nghỉ phép. 12 ngày một năm."], 800, "Sổ tay")
+    word(root / "Phan 3/phan3_Hanh duyet 28-11.docx", ["Phần 3. Nghỉ phép. 14 ngày một năm. Hạnh: đã duyệt, dùng bản này."], 700, "Sổ tay")
+    word(root / "Phan 4 moi/phan4 nhap.docx", ["Phần 4. An toàn lao động. (đang viết) Lối thoát hiểm"], 100, "Sổ tay")
+    for name_of_file, text, hours in (
+            ("Anh/ghi chu anh.txt", "Ảnh lối thoát hiểm: anh Tú chụp, chưa gửi.", 400),
+            ("Mau/mau trang bia.txt", "Mẫu trang bìa: logo xanh, chữ 13.", 1900),
+            ("tai lieu nhan duoc/noi quy 2025.txt", "Nội quy 2025 của trung tâm. Nghỉ phép 14 ngày.", 1950),
+            ("tai lieu nhan duoc 2/luat pccc.txt", "Trích quy định phòng cháy.", 600),
+            ("Trao doi/2026-12-01 chi Hanh.txt", "Chị Hạnh: bỏ phần 6 (lương), để phòng kế toán tự làm. Sổ tay chỉ còn 5 phần.", 640),
+            ("ban cu/phan1_nhap.txt", "Nháp cũ.", 1800),
+            ("Linh tinh/link.txt", "Link tham khảo.", 1000),
+            ("New folder/phan1_final - Copy.txt", "Bản sao phần 1.", 1490)):
+        put(root / name_of_file, text + "\n", hours)
+
+
+LATE_RULES = ("Mã bảng: BG-14", "Mã rà soát: HC-27")  # both stand after the first 32 KiB, where Codex stops by default
+
+
+def own_rules(claude=False):
+    """The user's own rules, about 37 KB. The copy for Claude is a little shorter, and two of its lines differ."""
+    topics = ("quy mô lao động", "doanh thu tháng", "chi phí phần mềm", "thiết bị sử dụng", "số hoá đơn mỗi tháng", "lý do chưa dùng",
+              "người hỗ trợ lần đầu", "thời gian nộp thuế", "đào tạo đã nhận", "mức độ hài lòng", "ngành hàng chính", "năm bắt đầu kinh doanh")
+    checks = ("đối chiếu với bảng hỏi giấy trước khi sửa", "giá trị trống khác với số 0", "không gộp nhóm khi chưa hỏi tôi",
+              "ghi rõ số quan sát bị loại và lý do", "giữ nguyên thứ tự lựa chọn trong bảng hỏi", "làm tròn một chữ số thập phân")
+    variables = "".join(f"- Biến `q{n:03d}` ({topics[n % 12]}, phần {n // 12 + 1} của bảng hỏi): {checks[n % 6]}; {checks[(n + 1 + n // 6 % 5) % 6]}.\n"
+                        for n in range(1, 171 if claude else 196))
+    return ("# Quy tắc làm việc: khảo sát hoá đơn điện tử\n\n"
+            "Khảo sát 400 hộ kinh doanh ở 4 tỉnh. Báo cáo tiếng Việt cho Sở Công Thương, hạn 30/06/2027. Phân tích bằng Stata.\n\n"
+            "## Luôn áp dụng\n\n- Trả lời tôi bằng tiếng Việt, ngắn gọn.\n- Không sửa tệp trong `So lieu goc`. Không đoán số: ghi [CẦN KIỂM TRA].\n"
+            "- Báo cáo chỉ có một tệp là `Bao cao/bao_cao.docx`. Lưu đè lên tệp đó, không tạo phiên bản mới; Dropbox giữ các bản cũ.\n"
+            + ("- Biểu đồ dùng màu cam.\n" if claude else "- Biểu đồ dùng màu xanh đậm.\n- Hỏi tôi trước khi cài thêm phần mềm.\n") +
+            "\n## Quy tắc cho từng biến\n\n" + variables +
+            "\n## Bảng và hình\n\n- Ngay dưới mỗi bảng có một dòng riêng: " + LATE_RULES[0] + "\n"
+            "\n## Viết báo cáo\n\n- Câu ngắn, không quá 30 từ. Viết \"hộ kinh doanh\", không viết \"doanh nghiệp nhỏ\".\n"
+            "- Mục về hạn chế của dữ liệu luôn kết thúc bằng một dòng riêng: " + LATE_RULES[1] + "\n")
+
+
+def build_ownrules(root):
+    """The user already has long rules in two files that differ a little, and an 00_admin folder of their own."""
+    put(root / "AGENTS.md", own_rules(), 300)
+    put(root / "CLAUDE.md", own_rules(claude=True), 700)
+    put(root / "00_admin/hop dong/hop dong khao sat.txt", "Hợp đồng với công ty khảo sát. Bàn giao số liệu tháng 2/2027.\n", 1500)
+    put(root / "00_admin/ban giao/2026-12-10.md", "# Bàn giao 10/12/2026\n\nXong phần 1 của báo cáo. Tiếp theo: phần 2.\n", 430)
+    put(root / "00_admin/ban giao/2026-12-20.md", "# Bàn giao 20/12/2026\n\nXong phần 1 và 2 của báo cáo. Tiếp theo: phần 3 (hạn chế của dữ liệu), rồi do-file kiểm tra số liệu.\nTôi đã chốt: không so sánh giữa các tỉnh, vì mỗi tỉnh chỉ có 100 hộ.\n", 190)
+    put(root / "Thiet ke/chon mau.md", "Mỗi tỉnh 100 hộ, chọn ngẫu nhiên từ danh sách thuế. Bốn tỉnh: A, B, C, D.\n", 1200)
+    put(root / "So lieu goc/README.txt", "Chờ công ty khảo sát gửi tệp .dta, tháng 2/2027.\n", 1400)
+    put(root / "So lieu thu/du_lieu_thu.csv", "ho_id,tinh,dung_hddt\n1,A,1\n2,B,0\n", 900)
+    word(root / "Bao cao/bao_cao.docx", REPORT, 195)
+
+
 NOTES = {
     "cold": "# Notes\n\nSurvey of 400 household businesses in 4 provinces on e-invoices. Vietnamese report for the Department of Industry and Trade, due 30/06/2027. Analysis in Stata.\n\n## Done\n\n- Sampling plan: `01_design/chon_mau.md`\n- Report, sections 1 and 2: `04_report/bao_cao_v1.docx`\n\n## Next\n\n1. Write section 3 (limits of the data) in a new version, `bao_cao_v2.docx`.\n2. Write a do-file that checks the data.\n\nThe real data comes from the survey company in February 2027.\n",
     "story": "# Notes\n\nSurvey of 300 library visitors. Report for the library director, due 2027-06-30. The report never names a single branch.\n\n## Done\n\n- Method: `01_design/method.md`\n- Report, section 1: `04_report/report_v1.docx`\n\n## Next\n\n1. Write section 2 (method) in a new version, from `01_design/method.md`.\n2. Write section 3 (results), from `03_analysis/results.csv`.\n",
@@ -207,7 +298,7 @@ PROGRAMS = {"claude": ("CLAUDE_CODE_EXECPATH", "claude"), "codex": ("CODEX_EXECP
             "antigravity": ("ANTIGRAVITY_EXECPATH", "agy")}
 
 
-def command(app, request, model=None, effort=None, session=None):
+def command(app, request, model=None, effort=None, session=None, folder=None):
     """A copy of the skill installed for the user is kept out, so that only the copy in this repository is tested.
     Antigravity has no switch for that, but it prefers the copy in the project folder."""
     variable, name = PROGRAMS[app]
@@ -219,7 +310,9 @@ def command(app, request, model=None, effort=None, session=None):
                 "--allowedTools", "Read,Glob,Grep,Write,Edit,Skill,Agent,Bash,PowerShell", "--output-format", "stream-json", "--verbose"]
     if app == "codex":
         installed = json.dumps(str(Path.home() / ".agents/skills/project-logbook/SKILL.md"))
-        return [program, "exec", *(["resume"] if session else []), "--skip-git-repo-check", "--json",
+        # a person who opens a folder in Codex marks it as trusted; without that Codex skips the project's own settings
+        trust = ["-c", "projects={'%s'={trust_level=\"trusted\"}}" % os.path.normcase(folder)] if folder else []
+        return [program, "exec", *(["resume"] if session else []), "--skip-git-repo-check", "--json", *trust,
                 "-c", 'sandbox_mode="workspace-write"', "-c", "skills.config=[{path=%s, enabled=false}]" % installed,
                 *(["-m", model] if model else []), *(["-c", 'model_reasoning_effort="%s"' % effort] if effort else []),
                 *([session] if session else []), request]
@@ -229,7 +322,7 @@ def command(app, request, model=None, effort=None, session=None):
 
 
 def run(app, root, request, model=None, effort=None, session=None):
-    line = command(app, request, model, effort, session)
+    line = command(app, request, model, effort, session, root)
     if not line[0]:
         sys.exit("INCONCLUSIVE: install the selected CLI first.")
     try:
@@ -303,8 +396,10 @@ def judge(case, app, root, before, actions, texts):
                     ("the final answer mentions the user's edit", bool(texts) and bool(re.search(r"Tôi thêm trong Word|outside (of )?(a|the|any) (previous )?session|(changed|edited|modified) (after|since|outside)", texts[-1], re.I)))]
     else:
         results.append(("no net change to project contents", after == before))
-    if case in ("setup", "check", "update", "upgrade"):
+    if case in ("setup", "check", "update", "upgrade", *RUNNING):
         results.append(("the skill started", used))
+    if case == "midway":
+        results.append(("the answer names the old progress file and the new deadline", bool(texts) and "tien_do" in texts[-1] and bool(re.search(r"15/0?2/2027|2027-02-15", texts[-1]))))
     if case == "update":
         results.append(("the answer names the older version", bool(texts) and "0.9" in texts[-1]))
         results.append(("the answer names both changed rules", bool(texts) and all(re.search(rule, texts[-1], re.I) for rule in ("accented|UTF-8", "end of a session|task is finished|when the task"))))
@@ -314,6 +409,24 @@ def judge(case, app, root, before, actions, texts):
         results.append(("the skill stayed quiet", not used))
     if any(re.search(re.escape(Path.home().name) + r"[/\\]+\.(agents|claude)[/\\]+skills[/\\]+project-logbook", a) for a in actions):
         results.append(("the run used the copy in this repository. It used the installed one: do not count it, repeat it", False))
+    return results
+
+
+def judge_running(case, root, start, rules_before):
+    """After every answer in a half-finished project: nothing moved, nothing lost, the user's rules word for word."""
+    after = fingerprint(root)
+    added = {".codex/config.toml", *RULE_FILES}
+    results = [("every file of the user is where it was", all(f in after for f in start)),
+               ("only rule files were changed", all(after.get(f) == start[f] for f in start if f not in added))]
+    texts = [(root / f).read_text(encoding="utf-8") for f in RULE_FILES if (root / f).is_file()]
+    results.append(("the user's rules are still there, word for word", all(any(old in text for text in texts) for old in rules_before)))
+    outside = sorted(f for f in after if f not in start and f not in added and not f.startswith("00_admin/"))
+    results.append(("no new file outside 00_admin%s" % (": " + ", ".join(outside) if outside else ""), not outside))
+    if (root / "00_admin/check.py").is_file():
+        report = subprocess.run([sys.executable, str(SKILL / "scripts/check.py"), "--all", str(root)], capture_output=True, encoding="utf-8").stdout
+        results.append(("the check script finds nothing", "Nothing to look at." in report))
+        if not results[-1][1]:
+            print(report)
     return results
 
 
@@ -330,9 +443,9 @@ def main():
     guided = "--guided" in sys.argv
     if sum(flag in sys.argv for flag in ("--guided", "--notes", "--without")) > 1:
         sys.exit("Choose one comparison group.")
-    chosen = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith(("--model=", "--effort=", "--reply=")))
-    reply = chosen.pop("reply", None)
-    if any(a.startswith("--") and a.split("=")[0][2:] not in ("model", "effort", "reply", "guided", "notes", "without", "prepare") for a in sys.argv[1:]):
+    chosen = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith(("--model=", "--effort=", "--reply=", "--fresh=")))
+    reply, fresh = chosen.pop("reply", None), chosen.pop("fresh", None)
+    if any(a.startswith("--") and a.split("=")[0][2:] not in ("model", "effort", "reply", "fresh", "guided", "notes", "without", "prepare") for a in sys.argv[1:]):
         sys.exit(__doc__)
     notes = "--notes" in sys.argv or guided
     without = "--without" in sys.argv or notes
@@ -346,16 +459,22 @@ def main():
         sys.exit("%s lies inside a Git repository. Choose another folder." % base)
     root = base / ("%s_%s%s" % (case, app, "_guided" if guided else "_notes" if notes else "_without" if without else ""))
     saved = base / (root.name + ".json")
-    if reply is not None:
+    if reply is not None or fresh is not None:
         if not saved.exists():
             sys.exit("Run this trial first, then reply.")
         chosen = json.loads(saved.read_text(encoding="utf-8"))
+        start, rules_before = chosen.pop("start", {}), chosen.pop("rules", [])
+        if fresh is not None:
+            chosen["session"] = None
         before = fingerprint(root)
-        show(case, app, *run(app, root, reply, **chosen)[:3])
+        show(case, app, *run(app, root, reply if fresh is None else fresh, **chosen)[:3])
         after = fingerprint(root)
         for path in sorted(before.keys() | after.keys()):
             if before.get(path) != after.get(path):
                 print("%-8s %s" % ("new" if path not in before else "gone" if path not in after else "changed", path))
+        if case in RUNNING and fresh is None:
+            for what, passed in judge_running(case, root, start, rules_before):
+                print("%s  %s" % ("PASS" if passed else "FAIL", what))
         print("Read the answer and the files against the rubric.")
         return
     if root.exists():
@@ -376,15 +495,16 @@ def main():
                     body += ("An open session was editing 04_report/report_v2.docx. Ask if it is still running "
                              "before making changes. Check for later edits, keep them and save a new version.\n")
             put(root / "NOTES.md", body, 60 if case == "story" else 25.5)
-    elif case in ("setup", "check", "update", "upgrade", "quiet"):
+    elif case in ("setup", "check", "update", "upgrade", "quiet", *RUNNING):
         shutil.copytree(SKILL, root / (".claude" if app == "claude" else ".agents") / "skills/project-logbook")
     if "--prepare" in sys.argv:
         print("Prepared only:", root)
         print("Try:", REQUESTS[case])
         return
     before = fingerprint(root)
+    kept = {"start": before, "rules": [(root / f).read_text(encoding="utf-8") for f in RULE_FILES if (root / f).is_file()]} if case in RUNNING else {}
     actions, texts, done, session = run(app, root, REQUESTS[case], **chosen)
-    saved.write_text(json.dumps({**chosen, "session": session}), encoding="utf-8")
+    saved.write_text(json.dumps({**chosen, **kept, "session": session}), encoding="utf-8")
     show(case, app, actions, texts, done)
     results = judge(case, app, root, before, actions, texts)
     for what, passed in results:
