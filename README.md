@@ -99,6 +99,7 @@ Install project-logbook for all my projects from
 https://github.com/trongtrd/project-logbook
 ```
 
+- **claude.ai or Cowork, as a plugin:** Open **Customize > Plugins > Add > Add marketplace**, enter `trongtrd/project-logbook`, select **Sync**, then add the `project-logbook` plugin. First make sure the app can open the same folder in every session.
 - **Codex, Claude Code or both, from a terminal:** With [Node.js](https://nodejs.org) 22.20 or later, open Terminal on macOS or Command Prompt on Windows (PowerShell may block `npx`) and run:
 
 ```bash
@@ -112,7 +113,7 @@ npx skills add trongtrd/project-logbook -g
 | **Claude Code**, Claude Desktop (Code tab) | `~/.claude/skills/` |
 | **Codex**, ChatGPT Desktop with Codex | `~/.agents/skills/` |
 | **[Google Antigravity](https://antigravity.google/docs/customization-discovery/)** | `~/.agents/skills/` or `~/.gemini/config/skills/` |
-| Cowork, claude.ai | [Upload the ZIP](https://support.claude.com/en/articles/12512180-use-skills-in-claude) instead. First make sure the app can open the same folder in every session. |
+| Cowork, claude.ai | Add the plugin as above, or [upload the ZIP](https://support.claude.com/en/articles/12512180-use-skills-in-claude). First make sure the app can open the same folder in every session. |
 
 <details>
 <summary>Where is <code>~</code> on Windows and macOS?</summary>
