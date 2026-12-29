@@ -99,6 +99,7 @@ Cài project-logbook cho mọi dự án của tôi từ
 https://github.com/trongtrd/project-logbook
 ```
 
+- **claude.ai hoặc Cowork, dưới dạng plugin:** Mở **Customize > Plugins > Add > Add marketplace**, nhập `trongtrd/project-logbook`, chọn **Sync** rồi thêm plugin `project-logbook`. Trước đó, hãy chắc chắn ứng dụng mở được cùng một thư mục ở mọi phiên.
 - **Codex, Claude Code hoặc cả hai, bằng dòng lệnh:** Máy cần có [Node.js](https://nodejs.org) từ 22.20 trở lên. Mở Terminal trên macOS hoặc Command Prompt trên Windows (PowerShell có thể chặn `npx`) rồi chạy:
 
 ```bash
@@ -112,7 +113,7 @@ npx skills add trongtrd/project-logbook -g
 | **Claude Code**, Claude Desktop (thẻ Code) | `~/.claude/skills/` |
 | **Codex**, ChatGPT Desktop có Codex | `~/.agents/skills/` |
 | **[Google Antigravity](https://antigravity.google/docs/customization-discovery/)** | `~/.agents/skills/` hoặc `~/.gemini/config/skills/` |
-| Cowork, claude.ai | [Tải tệp ZIP lên](https://support.claude.com/en/articles/12512180-use-skills-in-claude) thay vì chép thư mục. Trước đó, hãy chắc chắn ứng dụng mở được cùng một thư mục ở mọi phiên. |
+| Cowork, claude.ai | Thêm plugin như trên, hoặc [tải tệp ZIP lên](https://support.claude.com/en/articles/12512180-use-skills-in-claude) thay vì chép thư mục. Trước đó, hãy chắc chắn ứng dụng mở được cùng một thư mục ở mọi phiên. |
 
 <details>
 <summary>Thư mục <code>~</code> nằm ở đâu trên Windows và macOS?</summary>

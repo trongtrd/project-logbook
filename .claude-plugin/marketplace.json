@@ -1,0 +1,14 @@
+{
+  "name": "trongtrd-project-logbook",
+  "description": "Project Logbook skill by trongtrd",
+  "owner": {
+    "name": "trongtrd"
+  },
+  "plugins": [
+    {
+      "name": "project-logbook",
+      "source": "./",
+      "description": "Set up and check folders, progress records and session rules for multi-session projects with AI agents"
+    }
+  ]
+}
