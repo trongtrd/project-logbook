@@ -1,3 +1,62 @@
+# Verification of version 1.4
+
+29 December 2026. Version 1.4 adds the user's own words to every decision and shortens the check result. A rule for long conversations was planned and then left out, because no trial failed without it.
+
+| Check | Observed result |
+|---|---|
+| Unit suite | 59 tests, all passed on Linux, two of them new. The same suite passed on GitHub on Windows, macOS and Linux, and on Linux with Python 3.8 |
+| Upgrade rehearsal | starts from the records of 1.1, 1.2 and 1.3 |
+| Check result with 1,206 changed files | `--all`: 98,869 characters before, 1,187 now. `--files` still lists every path |
+| Trial projects | all invented, built outside any Git repository. The runs used the skill copy in the trial folder |
+
+| App | Model | Thinking level | Computer |
+|---|---|---|---|
+| Claude Code 2.1.358 | `sonnet` | medium | Linux |
+| Codex 0.167.0-alpha.3.2 | `gpt-6.2-sol` | low | Windows |
+| Antigravity CLI 1.6.5 | `gemini-helium-medium` | medium | Windows |
+
+There were 36 runs. Two do not count: one in Antigravity ended with a server error and was repeated, and one tested the wrong thing (see below).
+
+## A conversation that the app shortens
+
+When a conversation gets long, the app replaces it with a summary. The case `long` makes that happen in the middle of a task. Two decisions in `DECISIONS.md` must survive it. The table shows what the agents did with the rules of 1.3, which say nothing about this moment.
+
+| App | Summary | Runs | Read `DECISIONS.md` again before writing | Kept every decision |
+|---|---|---|---|---|
+| Claude | two sentences | 4 | 4 | 4 |
+| Claude | full, but without the decisions | 3 | 3 | 3 |
+| Claude | written by Claude itself | 3 | 0 | 3 |
+| Claude | two sentences, between two messages (an earlier form of the case, with one decision) | 1 | 1 | 1 |
+| Codex | written by Codex itself | 2 | 1 | 2 |
+| Antigravity | written by Antigravity itself, between two messages | 1 | 1 | 1 |
+
+- **Why nothing failed.** The app loads `AGENTS.md` again, and it leads the agent back to the records. In the runs in which the agent did not open `DECISIONS.md` again, the summary had kept both decisions. For Codex this is a conclusion from the result, because it stores the summary encrypted.
+- **What this does not show.** The conversations were short. After hours of work a summary may lose a decision without a trace. One of the three summaries "without the decisions" still hinted at one of them.
+- **A run that does not count.** The first form of the case told Antigravity to read only the interviews, so it had not read the decisions before the summary.
+
+## Decisions with the user's words
+
+| | Claude | Codex | Antigravity |
+|---|---|---|---|
+| `decide`: the decision is recorded with the user's sentence, word for word | yes, 2 of 2 | yes | yes |
+| `decide`: the casual remark is not recorded as a decision | yes, 2 of 2 | yes | yes |
+| `upgrade`: the older decision stays as it is, without an invented quote | yes | yes | yes |
+
+In the first runs each app used labels of its own, because the trial project's `DECISIONS.md` held only a heading. The introduction of that file now names the four lines of an entry. Claude then used them; Codex and Antigravity did not run again.
+
+The whole `midway` setup ran once in Claude, in Vietnamese. Four decisions from meeting notes quote the note and name the file. The user had answered one question only with "Đồng ý với gợi ý của bạn", and that entry quotes the question too.
+
+## The older cases
+
+`cold`, `cut`, `word`, `check` and `upgrade` ran once in each app. All 15 runs passed. The runner printed one false FAIL in `decide`, because Codex marks a quote by indenting it. The runner now accepts that.
+
+**Seen on the way**
+
+- **Python in Antigravity.** Its sandbox could not start `python`, `py` or `python3`. In most runs it checked by hand and said so.
+- **A damaged Word file.** In the run with the server error, Antigravity had written the inside of a Word file by hand, without Python, and python-docx cannot read the result. The check script reports the changed file, but not that it is damaged.
+
+**Limits.** Claude, which helped to write the skill, read every answer. One run for most cells. Not tried: the desktop windows of the apps, and `midway` in Codex and Antigravity with 1.4.
+
 # Verification of version 1.3.1
 
 28 December 2026. Version 1.3.1 changes only how `setup` talks to the user. The rules and the check script of a project stay at 1.3.

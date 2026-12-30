@@ -41,7 +41,7 @@ If the check found a problem:
 - Before the first change in this session, even a small correction, copy `00_admin/sessions/_template.md` to `00_admin/sessions/YYYY-MM-DD_HHMM_short-topic.md`, fill in the top part, and put its name after `Latest session note:` in `STATUS.md`. Use the project time zone and a unique name. Never overwrite a note. Record outside edits before the new note advances the comparison time. If there are many, group paths by folder and describe exceptions. Carry unresolved items into `STATUS.md`.
 - After each finished result, update the session note and `STATUS.md` at once. A session can stop at any moment.
 - One session at a time works on a product. If an open note names the files you need, ask the user first.
-- Only the user makes decisions. Write one in `DECISIONS.md` when it will still matter in later sessions. The approval of a single draft goes in the session note.
+- Only the user makes decisions. Write one in `DECISIONS.md` when it will still matter in later sessions, and quote the sentence in which the user made it, word for word in the original language. If the user only answered "yes", quote the question too. Without such a sentence it is not a decision yet: put it under "Questions for the user" in `STATUS.md`. The approval of a single draft goes in the session note.
 - Write each fact in one place and point to it from elsewhere. Call a decision or a session by its name, not by a code.
 - Save each new document version as a new file. Keep earlier versions intact. Edit code and project records in place. Follow explicit project rules for Git-tracked documents.
 
@@ -62,4 +62,4 @@ Do this when the user says so, and also when the task they gave is finished. If 
 
 Check skips: {folders too large to scan, separated by commas, or none}
 
-Logbook version: 1.3
+Logbook version: 1.4

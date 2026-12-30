@@ -162,7 +162,7 @@ class CheckTest(unittest.TestCase):
 
     def test_file_changed_after_the_note(self):
         self.write("01_report/draft_1.docx", "edited in Word", age=600)
-        self.assertIn("1 file(s) changed after the latest session note was saved: 01_report/draft_1.docx", self.check())
+        self.assertIn("1 file(s) changed after the latest session note was saved. Compare contents before using these files.\n   - 01_report/draft_1.docx (", self.check())
 
     def test_skipped_folder_is_not_scanned(self):
         self.write("AGENTS.md", "Check skips: `02_raw/`, 03_big, ./04_data/large, 04_data\\old\nLogbook version: %s\n" % VERSION, age=3600)
@@ -293,6 +293,33 @@ class CheckTest(unittest.TestCase):
         for i in range(12):
             self.assertIn("change%d.txt" % i, out)
 
+    def test_long_list_of_changed_files(self):
+        for i in range(30):
+            self.write("01_report/a%02d.txt" % i, "edit", age=600 + i)
+        out = self.check("--all")
+        self.assertEqual(out.count("\n   - 01_report/a"), 30)
+        self.assertNotIn("--files", out)
+        for i in range(1200):
+            self.write("02_data/%s/s%d/file%d.csv" % ("ab"[i % 2], i % 7, i), "1", age=300 + i % 50)
+        self.write("00_admin/check.py", 'VERSION = "1.0"')
+        out = self.check("--all", str(self.root), script=SCRIPT)
+        self.assertLess(len(out), 2500)
+        self.assertIn("1230 file(s) changed", out)
+        self.assertIn("02_data/a: 600 file(s), the newest is s", out)
+        self.assertIn("01_report: 30 file(s), the newest is a00.txt", out)
+        self.assertLess(out.index("checker version"), out.index("1230 file(s) changed"))  # the list comes last
+        every = self.check("--files", str(self.root), script=SCRIPT)
+        for i in range(1200):
+            self.assertIn("/file%d.csv (" % i, every)
+
+    def test_changed_files_in_many_folders(self):
+        for i in range(60):
+            self.write("02_data/f%02d/x.csv" % i, "1", age=300)
+        self.write("top.txt", "edit", age=300)
+        out = self.check()
+        self.assertEqual(out.count(" file(s), the newest is "), 20)
+        self.assertIn("41 more folders: 41 file(s)", out)
+
     def test_older_note_over_limit(self):
         for i in range(4):
             self.write("00_admin/sessions/2026-01-0%d_0800_earlier.md" % (i+1),
@@ -345,7 +372,7 @@ class CheckTest(unittest.TestCase):
         self.write("00_admin/contracts/2025.txt", "edited", age=600)
         self.write("00_admin/STATUS (1).md", "x", age=3600)
         out = self.check()
-        self.assertIn("1 file(s) changed after the latest session note was saved: 00_admin/contracts/2025.txt", out)
+        self.assertIn("1 file(s) changed after the latest session note was saved. Compare contents before using these files.\n   - 00_admin/contracts/2025.txt (", out)
         self.assertIn("1 file(s) look like second copies made by a sync program: 00_admin/STATUS (1).md", out)
         self.write("00_admin/SESSIONS.md", "Check skips: 00_admin/contracts\nLogbook version: 1.0\n", age=3600)
         out = self.check()

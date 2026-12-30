@@ -74,7 +74,7 @@ class RepositoryTests(unittest.TestCase):
             self.assertIn("`project-logbook`", first)
 
     def test_upgrade_rehearsal(self):
-        for version in ("1.1", "1.2"):
+        for version in ("1.1", "1.2", "1.3"):
             with self.subTest(version=version):
                 self.rehearse_upgrade(version)
 

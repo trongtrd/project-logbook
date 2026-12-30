@@ -1,7 +1,8 @@
 """Check the records of a project set up with project-logbook. It reads and never writes.
 
-Usage: python check.py [--all] [project folder]
-Use --all to list every finding instead of the first ten paths per group.
+Usage: python check.py [--all] [--files] [project folder]
+Use --all to list every finding instead of the first ten per group.
+Changed files come last. More than 30 of them are counted by folder; use --files to list every path.
 Without a folder it checks the project that contains this file's 00_admin folder,
 or else the current folder. It needs Python 3.8 or later and nothing else.
 
@@ -21,7 +22,7 @@ import time
 import zipfile
 from pathlib import Path
 
-VERSION = "1.3"  # the same number stands in assets/AGENTS.md and at the top of CHANGELOG.md
+VERSION = "1.4"  # the same number stands in assets/AGENTS.md and at the top of CHANGELOG.md
 LIMITS = {"AGENTS.md": 10000, "00_admin/STATUS.md": 4000, "00_admin/DECISIONS.md": 12000}  # characters
 NOTE_LIMIT = 3000
 SESSIONS = "00_admin/SESSIONS.md"
@@ -31,6 +32,7 @@ CODEX_BYTES = 32768  # Codex loads no more of the rule files, unless .codex/conf
 SCAN_SECONDS = 10  # stop here on very large folders, and say so
 GRACE_SECONDS = 60  # sync programs and copies shift file times a little
 SHOW = 10
+SHOW_CHANGED, SHOW_FOLDERS = 30, 20  # Git or a sync program can give every file a new time at once
 SKIP_FOLDERS = {"00_admin", "node_modules", "__pycache__"}  # and every Python environment
 SKIP_FILES = {"desktop.ini", "thumbs.db", "claude.md"}
 # Dropbox, Nextcloud, Syncthing, and OneDrive on a computer that kept the name Windows gave it
@@ -321,7 +323,23 @@ def check_notes(root, problems, records, deadline):
     return notes
 
 
-def check_files(root, notes, problems, records=(), deadline=None, show=SHOW):
+def listed(group, every=False):
+    """One line for each changed file, newest first, or one for each folder if there are many."""
+    if every or len(group) <= SHOW_CHANGED:
+        return "".join("\n   - %s (%s)" % (name, day(stamp)) for name, stamp in group)
+    folders = {}
+    for name, stamp in group:
+        folder = "/".join(name.split("/")[:-1][:2])
+        folders.setdefault(folder, []).append((name[len(folder):].lstrip("/"), stamp))
+    rows = sorted(folders.items(), key=lambda row: -len(row[1]))
+    lines = ["%s: %d file(s), the newest is %s (%s)" % (folder or "top folder", len(files), files[0][0], day(files[0][1])) for folder, files in rows[:SHOW_FOLDERS]]
+    if len(rows) > SHOW_FOLDERS:
+        lines.append("%d more folders: %d file(s)" % (len(rows) - SHOW_FOLDERS, sum(len(files) for _, files in rows[SHOW_FOLDERS:])))
+    return "".join("\n   - " + line for line in lines) + "\n   Use --files to list every path."
+
+
+def check_files(root, notes, problems, records=(), deadline=None, show=SHOW, every=False):
+    """Return the files of the project and the findings about changed ones, which belong at the end."""
     if deadline is None:
         deadline = time.monotonic() + SCAN_SECONDS
     source = rules_file(root)
@@ -337,6 +355,7 @@ def check_files(root, notes, problems, records=(), deadline=None, show=SHOW):
         more = "" if len(copies) <= show else " and %d more (use --all)" % (len(copies) - show)
         problems.append("%d file(s) look like second copies made by a sync program: %s%s. Compare each with its original and let the user choose." % (len(copies), "; ".join(copies[:show]), more))
 
+    changed = []
     if notes:
         try:
             last = notes[-1].stat().st_mtime
@@ -350,15 +369,13 @@ def check_files(root, notes, problems, records=(), deadline=None, show=SHOW):
                 group = [(name, stamp) for name, stamp in changes if (stamp <= last + GRACE_SECONDS) == possible]
                 if group:
                     title = "Possible outside edits (within 60 seconds)" if possible else "file(s) changed after the latest session note was saved"
-                    shown = ["%s (%s)" % (name, day(stamp)) for name, stamp in group[:show]]
-                    more = "" if len(group) <= show else " and %d more (use --all)" % (len(group) - show)
-                    problems.append("%d %s: %s%s. Compare contents before using these files." % (len(group), title, "; ".join(shown), more))
+                    changed.append("%d %s. Compare contents before using these files.%s" % (len(group), title, listed(group, every)))
     if unread:
         problems.append("Not scanned, because it is a link, cannot be opened or took longer than %d seconds: %s. Look there yourself, or name the folder after 'Check skips:' in %s." % (SCAN_SECONDS, ", ".join(unread[:show]), source))
-    return files
+    return files, changed
 
 
-def run(root, show=SHOW):
+def run(root, show=SHOW, every=False):
     problems = []
     deadline = time.monotonic() + SCAN_SECONDS
     admin = root / "00_admin"
@@ -394,12 +411,12 @@ def run(root, show=SHOW):
         problems.append("No session notes found. Check the setup or recover missing notes.")
     check_records(root, notes, problems, deadline)
     check_status(root, notes, problems)
-    files = check_files(root, notes, problems, records, deadline, show)
+    files, changed = check_files(root, notes, problems, records, deadline, show, every)
     check_text(root, notes, files, problems, deadline)
     check_version(root, problems)
     check_claude_file(root, problems)
     check_codex_limit(root, problems)
-    return notes, problems
+    return notes, problems + changed
 
 
 def main():
@@ -408,14 +425,15 @@ def main():
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="show every affected path")
+    parser.add_argument("--all", action="store_true", help="list every finding, also when a group has more than ten")
+    parser.add_argument("--files", action="store_true", help="list the path of every changed file")
     parser.add_argument("folder", nargs="?", type=Path)
     args = parser.parse_args()
     root = args.folder or (here.parent if here.name == "00_admin" else Path.cwd())
     if not root.is_dir():
         sys.exit("There is no folder at %s." % root)
     root = root.resolve()
-    notes, problems = run(root, sys.maxsize if args.all else SHOW)
+    notes, problems = run(root, sys.maxsize if args.all else SHOW, args.files)
     print("Checked: %s" % root)
     print("Latest session note: %s" % (notes[-1].name if notes else "none"))
     print("Scope: records and file times; text samples from up to 10 recent documents and 3 notes. Skips apply.")

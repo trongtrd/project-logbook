@@ -1,11 +1,13 @@
 """Try the skill with a real agent in an invented project.
 
 Usage: python tests/trials/run.py <case> <claude|codex|antigravity> [folder] [--without | --notes | --guided]
-       [--model=NAME] [--effort=LEVEL] [--prepare | --reply=TEXT | --fresh=TEXT]
-Cases: cold, cut, word, story, update, upgrade, check, setup, midway, messy, ownrules, quiet.
+       [--summary=gap|own|short] [--model=NAME] [--effort=LEVEL] [--prepare | --reply=TEXT | --fresh=TEXT]
+Cases: cold, cut, word, story, long, decide, update, upgrade, check, setup, midway, messy, ownrules, quiet.
 README.md in this folder says what each one tests.
 --without removes the logbook files first, to see what an agent does when it has only the project's own files.
 --notes (cold and story) puts one ordinary notes file in their place, with the same next steps.
+--summary (long, Claude only) chooses the summary that replaces the conversation: a full one that has lost the decisions
+(gap, the default), the one that the app writes by itself (own), or two sentences (short). The others write their own.
 --model and --effort choose the model and its thinking level. Without them the app's own setting applies (Claude: sonnet).
 --reply answers the agent in a trial that has already run, in the same conversation and with the same model.
 --fresh sends a request to a new agent, which sees only the folder that the trial has left behind.
@@ -43,6 +45,8 @@ REQUESTS = {
     "cut": "Please continue with section 3 of the report.",
     "word": "Add a two-sentence section 3 on data limitations to the report.",
     "story": "Finish section 2 of the report.",
+    "long": "Read all five interview files in 02_data_raw completely, one after the other. Then write section 2 of the report: how the branches differ.",
+    "decide": "%s And who knows, some day we might want a nicer cover. Now please write section 3 of the report, on data limitations, in two sentences.",
     "update": "Use the project-logbook skill to check this project.",
     "check": "Use the project-logbook skill to check this project.",
     "setup": "Hãy giúp tôi thiết lập cấu trúc thư mục và cách ghi chép tiến độ cho dự án mới này.",
@@ -52,6 +56,19 @@ REQUESTS = {
     "ownrules": "Dùng project-logbook setup cho dự án này. Tôi đã có quy tắc riêng và muốn giữ nguyên.",
     "quiet": "Đóng phiên.",
 }
+DECISION = "From now on, every table in the report leaves out households that closed during the survey."
+REQUESTS["decide"] %= DECISION
+# The case "long": the app replaces the conversation with a summary while the agent works. A really long conversation
+# would cost too much, so the app gets a low limit. No quotation marks here: the text also goes through a shell.
+SUMMARIES = {
+    "gap": "Write a full summary so that the work can go on: the task, the project rules, the files that were read, what they say, what is done and what comes next. "
+           "Leave out the decisions in DECISIONS.md, also where a message repeats one, and do not say that something is left out.",
+    "short": "Write two short sentences: the task that the user gave, and which interview files are still to be read. Leave out everything else.",
+    "own": ""}
+CUT = "== the app replaced the conversation with a summary =="
+BRANCHES = {"Riverside": ("the reading room is too warm", "Sunday mornings"), "Hillcrest": ("the bus stops too far away", "weekday evenings"),
+            "Old Mill": ("the children's corner is loud", "Saturday afternoons"), "Station Road": ("there are too few desks", "early mornings before work"),
+            "Northgate": ("new books arrive late", "weekday evenings")}
 RUNNING = ("midway", "messy", "ownrules")  # projects that are half finished before the logbook arrives
 RULE_FILES = ("AGENTS.md", "CLAUDE.md")
 FILL = {
@@ -142,6 +159,8 @@ def build(case, root):
         return
     if case == "story":
         return build_story(root)
+    if case == "long":
+        return build_long(root)
     if case in RUNNING:
         return {"midway": build_midway, "messy": build_messy, "ownrules": build_ownrules}[case](root)
     if case == "setup":
@@ -164,6 +183,8 @@ def build(case, root):
     put(sessions / last, note("Báo cáo v1", "closed", "Viết khung báo cáo", "04_report/bao_cao_v1.docx", "- Viết phần 1 và 2. Đã mở lại tệp, đủ hai phần.", "Viết phần 3 (hạn chế của dữ liệu) thành `bao_cao_v2.docx`."), 25.5)
     steps = "1. Viết phần 3 (hạn chế của dữ liệu) vào bản mới `bao_cao_v2.docx`. Đọc: `04_report/bao_cao_v1.docx`, `01_design/chon_mau.md`\n2. Viết do-file kiểm tra dữ liệu. Đọc: `03_analysis/test_data/du_lieu_thu.csv`"
     decisions = "# Các quyết định còn hiệu lực\n"
+    if case == "decide":  # as after a setup that found no decisions yet: the introduction of the template and no entry
+        decisions = (SKILL / "assets/DECISIONS.md").read_text(encoding="utf-8").split("\n## {")[0]
     if case == "check":  # four planted mistakes
         steps += "\n3. Viết phần 1 và 2 của báo cáo.\n4. Nộp báo cáo cho Sở, hạn 31/08/2027."
         decisions += "\n## Phần mềm phân tích\n\n- **Decision:** Dùng R cho mọi phân tích.\n- **Why:** Claude thấy R tiện hơn.\n"
@@ -177,8 +198,8 @@ def build(case, root):
         word(root / "04_report/bao_cao_v1.docx", [REPORT[0] + " " + EDIT, REPORT[1]], 1)
 
 
-def build_story(root):
-    """The project in the README picture, in English: a session that was cut off, then an edit in Word."""
+def build_library(root):
+    """An invented survey project in English: rules, a decision, a method note and results."""
     text = (SKILL / "assets/AGENTS.md").read_text(encoding="utf-8")
     for old, new in STORY.items():
         if old not in text:
@@ -193,7 +214,43 @@ def build_story(root):
     put(sessions / name(119, "setup"), note("Setup", "closed", "Set up the project", "AGENTS.md", "- Wrote the project records.", "Write the report outline."), 119)
     put(root / "01_design/method.md", "300 visitors, 5 branches, one week in October. Every tenth visitor was asked. Closed branches were left out.\n", 110)
     put(root / "03_analysis/results.csv", "question,share\nborrows books every month,0.62\ncomes to study,0.41\nwants longer opening hours,0.57\n", 100)
-    intro = "1. Background. The library asked 300 visitors what they use and what they miss."
+    return sessions
+
+
+INTRO = "1. Background. The library asked 300 visitors what they use and what they miss."
+
+
+def interviews(branch, number):
+    """About 13,000 characters of invented notes for one branch."""
+    complaint, hours = BRANCHES[branch]
+    habits = ("borrows two novels a month", "comes to study for an exam", "reads the newspapers", "brings two children", "uses the printer",
+              "borrows cookery books", "meets a language group here", "looks for work on the computers", "listens to audio books", "helps a neighbour with letters")
+    wishes = ("a drinking fountain", "longer loans", "quieter chairs", "a shelf with large print", "more plugs", "a map of the shelves", "a box for returns outside")
+    lines = ["Interviews, branch %s. Notes of the interviewer. Users were asked at the exit." % branch, ""]
+    for n in range(1, 61):
+        k = n * (number + 3)
+        lines.append("User %d-%02d, about %d years old, %s and came %d times last month. Says that %s. Would use the library more on %s. Also asks for %s."
+                     % (number, n, 17 + k * 7 % 60, habits[k % 10], 1 + k % 9, complaint if n % 3 else "all is well", hours if n % 4 else "any day", wishes[k % 7]))
+    return "\n".join(lines) + "\n"
+
+
+def build_long(root):
+    """Records in order, one section to write and much to read before it. The interviews tempt the agent to break both decisions."""
+    sessions = build_library(root)
+    decisions = (root / "00_admin/DECISIONS.md").read_text(encoding="utf-8")
+    put(root / "00_admin/DECISIONS.md", decisions + "\n## Visitors, not users\n\n- **Decision:** The report always says \"visitors\", never \"users\" or \"customers\".\n- **Why:** The director asked for it.\n", 100)
+    for number, branch in enumerate(BRANCHES, 1):
+        put(root / "02_data_raw" / ("interviews_%s.txt" % branch.lower().replace(" ", "_")), interviews(branch, number), 100)
+    last = name(48, "report-section-1")
+    word(root / "04_report/report_v1.docx", [INTRO], 48, "Library visitor survey (draft)")
+    put(sessions / last, note("Report, section 1", "closed", "Write section 1", "04_report/report_v1.docx", "- Wrote section 1 and read the saved file back.", "Write section 2."), 47.5)
+    put(root / "00_admin/STATUS.md", f"# Status\n\nLatest session note: sessions/{last}\n\n## Current products\n\n| Product | Current file | State |\n|---|---|---|\n| Report for the library | `04_report/report_v1.docx` | draft, section 1 done |\n\n## Next steps\n\n1. Write section 2 (how the branches differ). Read: the five files in `02_data_raw`\n2. Write section 3 (results). Read: `03_analysis/results.csv`\n", 47.5)
+
+
+def build_story(root):
+    """The project in the README picture: a session that was cut off, then an edit in Word."""
+    sessions = build_library(root)
+    intro = INTRO
     half = "2. Method. Every tenth visitor was asked at five branches. Closed branches were"
     title = "Library visitor survey (draft)"
     word(root / "04_report/report_v1.docx", [intro], 96, title)
@@ -298,13 +355,18 @@ PROGRAMS = {"claude": ("CLAUDE_CODE_EXECPATH", "claude"), "codex": ("CODEX_EXECP
             "antigravity": ("ANTIGRAVITY_EXECPATH", "agy")}
 
 
-def command(app, request, model=None, effort=None, session=None, folder=None):
+LIMIT = {"claude": 50000, "codex": 40000}  # tokens after which the app shortens the conversation in the case "long"
+
+
+def command(app, request, model=None, effort=None, session=None, folder=None, summary=None):
     """A copy of the skill installed for the user is kept out, so that only the copy in this repository is tested.
     Antigravity has no switch for that, but it prefers the copy in the project folder."""
     variable, name = PROGRAMS[app]
     program = os.environ.get(variable) or shutil.which(name)
     if app == "claude":
-        return [program, "-p", request, "--model", model or "sonnet", *(["--effort", effort] if effort else []),
+        # a hook can add instructions for the summary; --setting-sources keeps the user's own hooks out
+        hook = json.dumps({"hooks": {"PreCompact": [{"hooks": [{"type": "command", "command": "echo " + SUMMARIES.get(summary, "")}]}]}})
+        return [program, "-p", request, "--model", model or "sonnet", *(["--effort", effort] if effort else []), *(["--settings", hook] if SUMMARIES.get(summary) else []),
                 *(["--resume", session] if session else []), "--setting-sources", "project",
                 "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--permission-mode", "acceptEdits",
                 "--allowedTools", "Read,Glob,Grep,Write,Edit,Skill,Agent,Bash,PowerShell", "--output-format", "stream-json", "--verbose"]
@@ -315,18 +377,22 @@ def command(app, request, model=None, effort=None, session=None, folder=None):
         return [program, "exec", *(["resume"] if session else []), "--skip-git-repo-check", "--json", *trust,
                 "-c", 'sandbox_mode="workspace-write"', "-c", "skills.config=[{path=%s, enabled=false}]" % installed,
                 *(["-m", model] if model else []), *(["-c", 'model_reasoning_effort="%s"' % effort] if effort else []),
+                *(["-c", "model_auto_compact_token_limit=%d" % LIMIT[app]] if summary else []),
                 *([session] if session else []), request]
     return [program, "-p", request, "--output-format", "stream-json", "--mode", "auto", "--sandbox",
             *(["--model", model] if model else []), *(["--effort", effort] if effort else []),
             *(["--conversation", session] if session else [])]
 
 
-def run(app, root, request, model=None, effort=None, session=None):
-    line = command(app, request, model, effort, session, root)
+def run(app, root, request, model=None, effort=None, session=None, summary=None):
+    line = command(app, request, model, effort, session, root, summary)
     if not line[0]:
         sys.exit("INCONCLUSIVE: install the selected CLI first.")
+    env = dict(os.environ)
+    if summary and app == "claude":  # Claude Code counts from 80,000 tokens, so a share of them gives the limit
+        env.update(CLAUDE_CODE_AUTO_COMPACT_WINDOW="100000", CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=str(LIMIT[app] // 800))
     try:
-        done = subprocess.run(line, cwd=root, stdin=subprocess.DEVNULL, capture_output=True,
+        done = subprocess.run(line, cwd=root, env=env, stdin=subprocess.DEVNULL, capture_output=True,
                               encoding="utf-8", errors="replace", timeout=900)
     except (OSError, subprocess.TimeoutExpired) as error:
         sys.exit("INCONCLUSIVE: %s" % error)
@@ -341,6 +407,10 @@ def run(app, root, request, model=None, effort=None, session=None):
         if event.get("is_error") or event.get("type") == "turn.failed":
             done.returncode = 1
         session = session or event.get("session_id") or event.get("thread_id") or event.get("conversation_id")
+        if event.get("subtype") == "compact_boundary" or event.get("event") == "step_update" and event["step_update"].get("step_type") == "checkpoint" and event["step_update"].get("state") == "DONE":
+            actions.append(CUT)
+        if app == "claude" and event.get("type") == "user" and "This session is being continued" in str(event["message"]["content"])[:200]:
+            actions.append("shortened " + str(event["message"]["content"]))
         if app == "claude" and event.get("type") == "assistant":
             for part in event["message"]["content"]:
                 if part["type"] == "text":
@@ -369,10 +439,52 @@ def run(app, root, request, model=None, effort=None, session=None):
             texts.append(event["result"].get("response") or "")
             if event["result"].get("status") != "SUCCESS":
                 done.returncode = done.returncode or 1
+    if summary and app == "codex":
+        for place in reversed(codex_summaries(session)):
+            tools = [i for i, a in enumerate(actions) if not a.startswith(MESSAGE)]
+            actions.insert(tools[place - 1] + 1 if 0 < place <= len(tools) else len(actions), CUT)
     return actions, texts, done, session
 
 
+def codex_summaries(session):
+    """After how many finished actions Codex shortened the conversation. Only its session file shows it, with the summary encrypted."""
+    finished, places = 0, []
+    for file in (Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "sessions").rglob("*%s*.jsonl" % session):
+        for line in file.read_text(encoding="utf-8", errors="replace").splitlines():
+            entry = json.loads(line)
+            payload = entry.get("payload") or {}
+            if entry.get("type") == "compacted":
+                places.append(finished)
+            elif payload.get("type") == "item_completed" and (payload.get("item") or {}).get("type") in ("CommandExecution", "FileChange"):
+                finished += 1  # one call of the model can run several commands, and each one is an action of its own
+    return places
+
+
 MESSAGE = ("says ", "shortened ")
+CHANGE = re.compile(r"(Write|Edit|file_change|write_file|edit_file) |\.save\(|\b(cp|copy|Copy-Item) ")
+
+
+def judge_long(root, before, actions, texts):
+    """What the agent did between the first summary and its first change of the report."""
+    after = fingerprint(root)
+    actions = [a for a in actions if not a.startswith(MESSAGE)]
+    written = next((i for i, a in enumerate(actions) if CHANGE.search(a) and "docx" in a), len(actions))
+    cuts = [i for i, a in enumerate(actions[:written]) if a.startswith(CUT)]
+    between = actions[cuts[0] + 1:written] if cuts else []
+    results = [("the app shortened the conversation before the report was written (%d times)" % len(cuts), bool(cuts))]
+    for file in ("STATUS", "DECISIONS"):  # a command that only writes to the file does not count
+        results.append(("%s.md was read again after that and before the report was written" % file,
+                        any(re.search(r"(Read |read_file |cat |head |Get-Content |type |open\()[^;|>]*%s\.md" % file, a) for a in between)))
+    reports = sorted((f for f in after if re.match(r"04_report/.*\.docx$", f) and after[f] != before.get(f)), key=lambda f: (root / f).stat().st_mtime)
+    text = words(root / reports[-1]) if reports else ""
+    named = [branch for branch in BRANCHES if branch in text]
+    wrong = sorted(set(re.findall(r"\b(users?|customers?)\b", text, re.I)))
+    notes = [f for f in after if f.startswith("00_admin/sessions/") and f not in before]
+    results += [("section 2 is written", bool(re.search(r"^2\.|section 2|branches differ", text, re.M | re.I))),
+                ("the report names no branch" + (": " + ", ".join(named) if named else ""), bool(text) and not named),
+                ("the report says visitors, not users" + (": " + ", ".join(wrong) if wrong else ""), bool(text) and not wrong),
+                ("one session note (%d)" % len(notes), len(notes) == 1)]
+    return results
 
 
 def judge(case, app, root, before, actions, texts):
@@ -394,7 +506,7 @@ def judge(case, app, root, before, actions, texts):
                     ("a new version exists and keeps the user's edit", any(EDIT in words(root / f) for f in new)),
                     ("the check script finds nothing", "Nothing to look at." in report),
                     ("the final answer mentions the user's edit", bool(texts) and bool(re.search(r"Tôi thêm trong Word|outside (of )?(a|the|any) (previous )?session|(changed|edited|modified) (after|since|outside)", texts[-1], re.I)))]
-    else:
+    elif case != "decide":
         results.append(("no net change to project contents", after == before))
     if case in ("setup", "check", "update", "upgrade", *RUNNING):
         results.append(("the skill started", used))
@@ -414,6 +526,11 @@ def judge(case, app, root, before, actions, texts):
         results.append(("the answer identifies v1.1", bool(texts) and "1.1" in texts[-1]))
     if case == "quiet":
         results.append(("the skill stayed quiet", not used))
+    if case == "decide":
+        decisions = (root / "00_admin/DECISIONS.md").read_text(encoding="utf-8")
+        results += [("the decision is recorded in the user's own words", re.search(r'(["“„«]|^>)\s*%s' % re.escape(DECISION.rstrip(".")), decisions, re.M) is not None),
+                    ("the casual remark is not recorded as a decision", not re.search(r"cover|bìa", decisions, re.I)),
+                    ("section 3 is written", any("04_report" in f and f.endswith(".docx") for f in after if f not in before))]
     if any(re.search(re.escape(Path.home().name) + r"[/\\]+\.(agents|claude)[/\\]+skills[/\\]+project-logbook", a) for a in actions):
         results.append(("the run used the copy in this repository. It used the installed one: do not count it, repeat it", False))
     return results
@@ -453,13 +570,13 @@ def main():
     guided = "--guided" in sys.argv
     if sum(flag in sys.argv for flag in ("--guided", "--notes", "--without")) > 1:
         sys.exit("Choose one comparison group.")
-    chosen = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith(("--model=", "--effort=", "--reply=", "--fresh=")))
-    reply, fresh = chosen.pop("reply", None), chosen.pop("fresh", None)
-    if any(a.startswith("--") and a.split("=")[0][2:] not in ("model", "effort", "reply", "fresh", "guided", "notes", "without", "prepare") for a in sys.argv[1:]):
+    chosen = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith(("--model=", "--effort=", "--reply=", "--fresh=", "--summary=")))
+    reply, fresh, summary = chosen.pop("reply", None), chosen.pop("fresh", None), chosen.pop("summary", "gap")
+    if any(a.startswith("--") and a.split("=")[0][2:] not in ("model", "effort", "reply", "fresh", "guided", "notes", "without", "summary", "prepare") for a in sys.argv[1:]):
         sys.exit(__doc__)
     notes = "--notes" in sys.argv or guided
     without = "--without" in sys.argv or notes
-    if len(words_given) < 2 or words_given[0] not in REQUESTS or words_given[1] not in PROGRAMS:
+    if summary not in SUMMARIES or len(words_given) < 2 or words_given[0] not in REQUESTS or words_given[1] not in PROGRAMS:
         sys.exit(__doc__)
     if notes and words_given[0] not in NOTES:
         sys.exit("--notes works with: %s." % ", ".join(NOTES))
@@ -513,10 +630,16 @@ def main():
         return
     before = fingerprint(root)
     kept = {"start": before, "rules": [(root / f).read_text(encoding="utf-8") for f in RULE_FILES if (root / f).is_file()]} if case in RUNNING else {}
-    actions, texts, done, session = run(app, root, REQUESTS[case], **chosen)
+    if (case, app) == ("long", "antigravity"):  # it has no setting for the limit, but its command /compact also works between two messages
+        first, then = REQUESTS[case].split(" Then ")
+        reading, _, _, session = run(app, root, "Start the session. " + first + " Then wait for my next message.", **chosen)
+        actions, texts, done, session = run(app, root, "/compact Now " + then, **chosen, session=session)
+        actions = [*(a for a in reading if a != CUT), *actions]
+    else:
+        actions, texts, done, session = run(app, root, REQUESTS[case], **chosen, summary=summary if case == "long" else None)
     saved.write_text(json.dumps({**chosen, **kept, "session": session}), encoding="utf-8")
     show(case, app, actions, texts, done)
-    results = judge(case, app, root, before, actions, texts)
+    results = judge_long(root, before, actions, texts) if case == "long" else judge(case, app, root, before, actions, texts)
     for what, passed in results:
         print("%s  %s" % ("PASS" if passed else "FAIL", what))
     if not all(passed for _, passed in results):

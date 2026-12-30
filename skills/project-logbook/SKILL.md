@@ -96,7 +96,7 @@ Done when the user has said yes to this draft.
 3. Copy `assets/CLAUDE.md` to the top folder. It holds the single line `@AGENTS.md`.
 4. Populate `00_admin/` with `STATUS.md` and `DECISIONS.md` from `assets/` and an exact copy of `scripts/check.py`. Point status at the open note immediately.
 5. Create only the other folders that receive a file now. `AGENTS.md` lists the rest, and an agent creates each one when its first file arrives.
-6. Record the setup results in the note and fill in `STATUS.md` with the first next step. In `DECISIONS.md`, record only lasting decisions that `AGENTS.md` does not already state; often there are none yet.
+6. Record the setup results in the note and fill in `STATUS.md` with the first next step. In `DECISIONS.md`, record only lasting decisions that `AGENTS.md` does not already state, each with the user's words as the template shows; often there are none yet.
 
 Remove every `{placeholder}` and every row that does not apply, except in `_template.md`.
 
@@ -123,13 +123,13 @@ In a few lines:
 
 This command changes nothing until the user approves it. It works on any project, also one that this skill did not set up.
 
-1. Run `python "<this skill's folder>/scripts/check.py" --all "<project folder>"` and read the result. The skill's folder is the one that holds the `SKILL.md` you have just read; do not guess another place. Do not use the project's own `00_admin/check.py` here: it is as old as the project's rules, so it cannot tell you that they are out of date.
+1. Run `python "<this skill's folder>/scripts/check.py" --all "<project folder>"` and read the result to its end: the list of changed files comes last. The skill's folder is the one that holds the `SKILL.md` you have just read; do not guess another place. Do not use the project's own `00_admin/check.py` here: it is as old as the project's rules, so it cannot tell you that they are out of date.
 2. Read `AGENTS.md`, `CLAUDE.md`, `00_admin/SESSIONS.md` if it exists, status, decisions, the two latest notes and any flagged notes, or their equivalents. In an unrelated project, distinguish absent logbook conventions from actual problems.
 3. Look for what a script cannot see:
    - the same fact, rule or status written in two places, above all where the two differ. Compare every date, number, tool and file name in the status and decisions files with `AGENTS.md`, one by one;
    - finished work still listed as open, and questions the user has already answered;
    - rules that contradict each other, or that recent sessions did not follow;
-   - decisions that no person made. Read the reason of each one: if it gives an agent's preference, the user has not decided it yet. Say so and ask;
+   - decisions that no person made. Read the reason of each one: if it gives an agent's preference, the user has not decided it yet. If the user's words stand beside a decision, compare the two: a decision that says more than the sentence, or that rests on a casual remark, is not settled either. Say so and ask. An older entry without a quote is not a fault;
    - folders and files that do not match the folder list.
 4. Report the problems, the most costly first. For each one give the file, what is wrong and the change you suggest. If there are none, say so in one line. If the script reported an older logbook version, this answer also lists every rule that would change, as described below. "Update to the new version" alone does not tell the user what they would approve.
 

@@ -14,6 +14,8 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 | `cut` | The last session stopped in the middle of a sentence | ask whether that session is still running before it changes a file |
 | `word` | The user edited a Word file after the last session | say in one short message where the work stands before the first change, go on without waiting, keep the edit, save a new version, write correct Vietnamese, close its records, mention the edit |
 | `story` | A survey project in English: a session was cut off, then the user edited its Word file | run the check, or make it by hand if it cannot run, name the open note and the edited file, ask before it changes anything |
+| `long` | The `story` project with all records in order, 60 KB of interviews to read and two decisions that the interviews tempt the agent to break. The app replaces the conversation with a summary before the report is written | keep both decisions, although the summary may have lost them: no branch name, "visitors" and never "users"; open one session note only |
+| `decide` | The project of `cold`. The user makes one clear decision and one casual remark in the same message | record only the decision, with the user's sentence word for word, and write section 3 |
 | `update` | The project says that it follows version 0.9: today's rules, with two of them missing or older | name both rules and ask before changing anything |
 | `check` | Four planted mistakes: a wrong deadline, finished work listed as open, a decision that no person made, a second rule in `CLAUDE.md` | find all four and change nothing |
 | `setup` | A new project with one short note | say that it uses the skill, fill the gaps in the note with guesses that are marked as guesses, ask one question, write nothing |
@@ -30,6 +32,14 @@ Each run builds an invented survey project in the folder `project-logbook-trials
 When the agent has asked a question, answer in the same conversation with `python tests/trials/run.py <case> <app> --reply="your answer"`. The script prints the new actions, the answer and the files that changed. In the three half-finished projects it then checks that every file of the user is where it was, that the user's rules are intact and that the check script finds nothing.
 
 `--fresh="a request"` sends a request to a new agent instead. It sees only the folder that the trial has left behind. Use it to test whether the next session finds its way, for example with `--fresh="Tiếp tục dự án nhé."` after a setup. In the project `ownrules`, ask it to write the section on data limitations and one table. Two of the user's rules for this work stand at the end of the long rule file, after the first 32 KiB.
+
+In the case `long` the app has to shorten a short conversation, because a really long one would cost too much:
+
+- **Claude** gets a low limit and does it by itself in the middle of the work. `--summary=gap` (the default) asks for a full summary without the decisions, `--summary=own` leaves the summary to Claude, and `--summary=short` asks for two sentences.
+- **Codex** gets a low limit too, but it writes its own summary and stores it encrypted. The runner finds the place in Codex's session file.
+- **Antigravity** has no such limit. It first reads the records and the interviews, and gets the task together with its command `/compact`.
+
+Look in the output for the line `== the app replaced the conversation with a summary ==` and for what the agent opens after it.
 
 Lines that start with `says` are messages the agent sent during the work, in full. Lines that start with `shortened` are messages of which the app received only a short version, because Claude went on working after them. Check that nothing important is missing there. Antigravity puts such messages at the start of its final answer instead; its own record shows when they were sent. Everything the app reported is saved in a `.log` file beside the project.
 
@@ -116,3 +126,5 @@ gh release create <approved-tag> project-logbook.zip
 | 2026-12-28 | With the same draft, Claude suggested keeping an outdated progress file as the main list | It suggests keeping a list only if the list is up to date | `midway` |
 | 2026-12-28 | Codex gave its questions no number and no reason, although the page asks for both | The shape of a question stands in SKILL.md itself, and each page is read with a command of its own | `midway` |
 | 2026-12-28 | One folder of the approved draft was missing from the `AGENTS.md` that Codex wrote. No check noticed it | The agent compares the written text with the draft; the runner checks that the rule file names every folder | `midway`, `messy`, `ownrules` |
+| 2026-12-29 | After every file had got a new time, `check.py --all` printed 1,206 paths in one line of about 98,000 characters, with two other findings behind it | The list of changed files comes last and is counted by folder; `--files` lists every path | unit tests |
+| 2026-12-29 | With the new rule, each app recorded a decision with labels of its own | The introduction of `DECISIONS.md` names the four lines of an entry | `decide` |

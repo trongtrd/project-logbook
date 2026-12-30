@@ -148,7 +148,7 @@ Compare the answer with the plan you approved.
 | `AGENTS.md` | The goal, folders, limits and working steps that every AI follows. It changes only when you change a rule. |
 | `CLAUDE.md` | One line, `@AGENTS.md`, so that Claude reads the same rules. |
 | `00_admin/STATUS.md` | Where the project stands now: current files, next steps, open questions. Rewritten, not extended. |
-| `00_admin/DECISIONS.md` | Decisions you made that still apply, with the reason and date. |
+| `00_admin/DECISIONS.md` | Decisions you made that still apply, with your own words, the reason and date. |
 | `00_admin/sessions/` | One short note for each session that changed files: what was done, checked and left open. |
 | `00_admin/check.py` | A small script that looks for unfinished sessions and files changed since the last note. It only reads. |
 | `00_admin/SESSIONS.md` | Only in projects that were already under way: the working steps for each session. `AGENTS.md` then holds your own rules and leads to this file. |
@@ -166,7 +166,7 @@ Only `00_admin` is fixed. In a new project, the other folders depend on your wor
 <summary>Technical details of the check</summary>
 
 - **Python:** The script needs Python 3.8 or later. Without it, the AI can only do part of the check by hand. If the output has no line that starts with `Checked:`, the check did not run to the end.
-- **Save times:** The script can miss deleted or renamed files and copies that keep an older date. Git and cloud sync can cause false alarms. Since version 1.2, files saved within 60 seconds of the latest note are listed as possible outside edits. Add `--all` to see every path.
+- **Save times:** The script can miss deleted or renamed files and copies that keep an older date. Git and cloud sync can cause false alarms. Since version 1.2, files saved within 60 seconds of the latest note are listed as possible outside edits. More than 30 such files are counted by folder. Add `--files` to see every path.
 - **What else it looks for:** common conflict copies made by cloud sync, records that have grown too long, and accented letters damaged on Windows. Sync services name their conflict copies differently, so some can be missed.
 - **What it skips:** It samples text from up to ten recent documents and three session notes. It leaves out hidden folders, folders you excluded and common software library folders.
 

@@ -43,7 +43,7 @@ Leave out a point for which you found nothing.
 
 State the languages, apps, computers and time zone as assumptions, as step 2 of SKILL.md says.
 
-Record only what the user has confirmed or left uncorrected. A decision made by someone else keeps that person's name.
+Record only what the user has confirmed or left uncorrected. A decision made by someone else keeps that person's name. For each decision, note the sentence in which it stands, word for word, and the file.
 
 ## 4. Show the changes
 
@@ -86,7 +86,7 @@ Ask for approval in a paragraph of its own. Done when the user has said yes to t
 2. Copy each rule file that you will change to `00_admin/archive/`, with `before-logbook` and the date in its name.
 3. Create `00_admin/sessions/`, its `_template.md` and the open setup note, which names every planned change. If setup stops here, the next agent resumes from this note.
 4. Insert the logbook part above the first line of the user's text with your editing tool. If the text has to move from `CLAUDE.md` to `AGENTS.md`, copy the file first. Never type the user's text again, and never send it through a PowerShell pipe.
-5. Write `SESSIONS.md`, `STATUS.md` and `DECISIONS.md`, and copy `scripts/check.py` unchanged. `STATUS.md` holds the confirmed products with their deadlines, the next steps and the open questions. `DECISIONS.md` holds the confirmed decisions with their source.
+5. Write `SESSIONS.md`, `STATUS.md` and `DECISIONS.md`, and copy `scripts/check.py` unchanged. `STATUS.md` holds the confirmed products with their deadlines, the next steps and the open questions. `DECISIONS.md` holds the confirmed decisions. An entry that comes from a document quotes its sentence in the original language and names the file, after the label "Source". An entry that comes from the user's answer quotes that answer, after the label "User's words".
 6. Remove every `{placeholder}` except in `_template.md`, and close the setup note.
 
 ## 6. Check

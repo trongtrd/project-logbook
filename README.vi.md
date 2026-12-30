@@ -148,7 +148,7 @@ Mở lại đúng thư mục đó trong một phiên chat mới, hoặc bằng �
 | `AGENTS.md` | Mục tiêu, thư mục, giới hạn và các bước làm việc mà mọi AI phải theo. Chỉ thay đổi khi bạn đổi quy tắc. |
 | `CLAUDE.md` | Đúng một dòng `@AGENTS.md`, để Claude đọc cùng bộ quy tắc. |
 | `00_admin/STATUS.md` | Hiện trạng dự án: tệp đang dùng, bước tiếp theo, câu hỏi còn bỏ ngỏ. Được viết lại chứ không ghi nối thêm. |
-| `00_admin/DECISIONS.md` | Những quyết định của bạn còn hiệu lực, kèm lý do và ngày chốt. |
+| `00_admin/DECISIONS.md` | Những quyết định của bạn còn hiệu lực, kèm nguyên văn lời bạn, lý do và ngày chốt. |
 | `00_admin/sessions/` | Mỗi phiên có sửa tệp để lại một nhật ký ngắn: đã làm gì, đã kiểm tra gì, còn lại gì. |
 | `00_admin/check.py` | Một script nhỏ để tìm phiên còn dang dở và tệp đã thay đổi từ nhật ký gần nhất. Chỉ đọc, không sửa tệp. |
 | `00_admin/SESSIONS.md` | Chỉ có ở dự án đang làm dở khi thêm Project Logbook: các bước làm việc trong mỗi phiên. Khi đó `AGENTS.md` chứa quy tắc riêng của bạn và dẫn đến tệp này. |
@@ -166,7 +166,7 @@ Chỉ `00_admin` là cố định. Ở dự án mới, các thư mục khác tù
 <summary>Chi tiết kỹ thuật của việc rà soát</summary>
 
 - **Python:** Script cần Python 3.8 trở lên. Nếu máy không có, AI chỉ kiểm tra thủ công được một phần. Kết quả không có dòng bắt đầu bằng `Checked:` nghĩa là việc rà soát chưa chạy xong.
-- **Thời điểm lưu:** Script có thể bỏ sót tệp bị xóa, đổi tên hoặc bản sao vẫn giữ ngày cũ. Git và phần mềm đồng bộ đám mây có thể gây báo nhầm. Từ phiên bản 1.2, tệp lưu trong vòng 60 giây so với nhật ký gần nhất được liệt kê là có thể đã sửa bên ngoài. Thêm `--all` để xem mọi đường dẫn.
+- **Thời điểm lưu:** Script có thể bỏ sót tệp bị xóa, đổi tên hoặc bản sao vẫn giữ ngày cũ. Git và phần mềm đồng bộ đám mây có thể gây báo nhầm. Từ phiên bản 1.2, tệp lưu trong vòng 60 giây so với nhật ký gần nhất được liệt kê là có thể đã sửa bên ngoài. Nếu có hơn 30 tệp như vậy, script chỉ đếm theo thư mục. Thêm `--files` để xem mọi đường dẫn.
 - **Những dấu hiệu khác được tìm:** các dạng bản sao xung đột thường gặp khi đồng bộ đám mây, hồ sơ đã quá dài và chữ có dấu bị hỏng trên Windows. Mỗi dịch vụ đồng bộ đặt tên bản sao xung đột một kiểu nên vẫn có thể sót.
 - **Phạm vi:** Script đọc mẫu nhiều nhất mười tài liệu gần đây và ba nhật ký phiên. Thư mục ẩn, thư mục bạn đã loại trừ và các thư mục thư viện phần mềm phổ biến được bỏ qua.
 

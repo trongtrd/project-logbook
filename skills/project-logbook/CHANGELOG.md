@@ -2,6 +2,11 @@
 
 The newest version comes first. A number with three parts, such as 1.3.1, changes only the skill and leaves the rules of every project as they are. An entry lists what a project set up with the version before must change. The new text is in `assets/AGENTS.md`, `assets/sessions/_template.md` and `scripts/check.py`. In a project with `00_admin/SESSIONS.md`, the session rules stand in that file and the new text is in `assets/SESSIONS.md` and `assets/START_HERE.md`.
 
+## 1.4 (2026-12-30)
+
+- **During a session, decisions:** the agent quotes the sentence in which the user made a decision. Without such a sentence, the point goes under "Questions for the user" in `STATUS.md`. The introduction of `00_admin/DECISIONS.md` names the lines of an entry, and one of them holds the quote. Entries from before the update stay as they are.
+- **Check script:** the list of changed files comes last, with one line for each file. More than 30 files are counted by folder, and `--files` lists every path. After Git or a sync program had given every file a new time, `--all` had printed about 98,000 characters for 1,206 files, with other findings hidden behind them.
+
 ## 1.3.1 (2026-12-28)
 
 Nothing to change in a project that already has a logbook: its rules and its check script stay at 1.3. Only the conversation during `setup` is new. The agent now says that it uses `project-logbook`, shows the project and its folders before it asks, and asks one complete question in each message. `references/conversation.md` and `references/conversation.vi.md` hold the model.
